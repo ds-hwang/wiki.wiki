@@ -162,7 +162,7 @@ void RenderThreadImpl::OnCreateNewView(const ViewMsg_New_Params& params) {
 ### Browser process
 * Only Aura makes HW surface for browser process
 ```
-
+adadasd
 ```
 
 
