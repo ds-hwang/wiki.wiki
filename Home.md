@@ -1,4 +1,4 @@
 # Chromium
 ## Graphics
-[[Compositor of either renderer and browser]]
-[[GLSurface of either render and browser process]]
+* [[Compositor of either renderer and browser]]
+* [[GLSurface of either render and browser process]]
