@@ -284,8 +284,238 @@ RenderWidget::CreateGraphicsContext3D(
 ## How impl thread get ownership of gl context.
 
 
+```
+// in impl thread
+void Scheduler::ProcessScheduledActions() {
+  ...
+    action = state_machine_.NextAction();
+  ...
+    switch (action) {
+  ...
+      case SchedulerStateMachine::ACTION_BEGIN_OUTPUT_SURFACE_CREATION:
+        client_->ScheduledActionBeginOutputSurfaceCreation();
+        break;
+  ...
+}
 
+void ThreadProxy::ScheduledActionBeginOutputSurfaceCreation() {
+  ...
+  Proxy::MainThreadTaskRunner()->PostTask(
+      FROM_HERE,
+      base::Bind(&ThreadProxy::CreateAndInitializeOutputSurface,
+                 main_thread_weak_ptr_));
+}
 
+in main thread
+void ThreadProxy::CreateAndInitializeOutputSurface() {
+  ...
+  layer_tree_host_->DidLoseOutputSurface();
+  output_surface_creation_callback_.Reset(base::Bind(
+      &ThreadProxy::DoCreateAndInitializeOutputSurface,
+      base::Unretained(this)));
+  output_surface_creation_callback_.callback().Run();
+}
+
+void ThreadProxy::DoCreateAndInitializeOutputSurface() {
+  ...
+  scoped_ptr<OutputSurface> output_surface = first_output_surface_.Pass();
+  if (!output_surface)
+    // when reusing compositor
+    output_surface = layer_tree_host_->CreateOutputSurface();
+
+  RendererCapabilities capabilities;
+  bool success = !!output_surface;
+  if (!success) {
+    OnOutputSurfaceInitializeAttempted(false, capabilities);
+    return;
+  }
+
+  scoped_refptr<ContextProvider> offscreen_context_provider;
+  // if filter exists,
+  if (created_offscreen_context_provider_) {
+    offscreen_context_provider =
+        layer_tree_host_->client()->OffscreenContextProvider();
+    success = !!offscreen_context_provider.get();
+    if (!success) {
+      OnOutputSurfaceInitializeAttempted(false, capabilities);
+      return;
+    }
+  }
+
+  success = false;
+  {
+    // Make a blocking call to InitializeOutputSurfaceOnImplThread. The results
+    // of that call are pushed into the success and capabilities local
+    // variables.
+    CompletionEvent completion;
+    DebugScopedSetMainThreadBlocked main_thread_blocked(this);
+
+    Proxy::ImplThreadTaskRunner()->PostTask(
+        FROM_HERE,
+        base::Bind(&ThreadProxy::InitializeOutputSurfaceOnImplThread,
+                   impl_thread_weak_ptr_,
+                   &completion,
+                   base::Passed(&output_surface),
+                   offscreen_context_provider,
+                   &success,
+                   &capabilities));
+    // Main thread waits for impl thread done.
+    completion.Wait();
+  }
+
+  OnOutputSurfaceInitializeAttempted(success, capabilities);
+}
+
+in impl thread
+void ThreadProxy::InitializeOutputSurfaceOnImplThread(
+    CompletionEvent* completion,
+    scoped_ptr<OutputSurface> output_surface,
+    scoped_refptr<ContextProvider> offscreen_context_provider,
+    bool* success,
+    RendererCapabilities* capabilities) {
+  ...
+  *success = layer_tree_host_impl_->InitializeRenderer(output_surface.Pass());
+  ...
+}
+
+bool LayerTreeHostImpl::InitializeRenderer(
+    scoped_ptr<OutputSurface> output_surface) {
+  ...
+  // Note: order is important here.
+  renderer_.reset();
+  tile_manager_.reset();
+  resource_provider_.reset();
+  output_surface_.reset();
+  // Create or Own above important instances in reverse order
+
+  if (!output_surface->BindToClient(this))
+    return false;
+
+  scoped_ptr<ResourceProvider> resource_provider =
+      ResourceProvider::Create(output_surface.get(),
+                               shared_bitmap_manager_,
+                               settings_.highp_threshold_min,
+                               settings_.use_rgba_4444_textures,
+                               settings_.texture_id_allocation_chunk_size);
+  if (!resource_provider)
+    return false;
+
+  if (output_surface->capabilities().deferred_gl_initialization)
+    EnforceZeroBudget(true);
+
+  bool skip_gl_renderer = false;
+  CreateAndSetRenderer(
+      output_surface.get(), resource_provider.get(), skip_gl_renderer);
+
+  if (!renderer_)
+    return false;
+
+  if (settings_.impl_side_painting) {
+    CreateAndSetTileManager(resource_provider.get(),
+                            output_surface->context_provider().get(),
+                            GetRendererCapabilities().using_map_image);
+  }
+
+  // Setup BeginImplFrameEmulation if it's not supported natively
+  if (!settings_.begin_impl_frame_scheduling_enabled) {
+    const base::TimeDelta display_refresh_interval =
+      base::TimeDelta::FromMicroseconds(
+          base::Time::kMicrosecondsPerSecond /
+          settings_.refresh_rate);
+
+    output_surface->InitializeBeginImplFrameEmulation(
+        proxy_->ImplThreadTaskRunner(),
+        settings_.throttle_frame_production,
+        display_refresh_interval);
+  }
+
+  int max_frames_pending =
+      output_surface->capabilities().max_frames_pending;
+  if (max_frames_pending <= 0)
+    max_frames_pending = OutputSurface::DEFAULT_MAX_FRAMES_PENDING;
+  output_surface->SetMaxFramesPending(max_frames_pending);
+
+  resource_provider_ = resource_provider.Pass();
+  output_surface_ = output_surface.Pass();
+
+  client_->OnCanDrawStateChanged(CanDraw());
+
+  return true;
+}
+```
+
+* Q: Why this complex ownership transfer of OutputSurface is needed? 
+ * A: unfortunately, connecting GPU Process IPC is possible in only main thread.
+* Note
+ * TileManager in LayerTreeHostImpl is created if impl-side painting.
+ * LayerTreeHost owns PrioritizedResourceManager if not impl-side painting.
+ * ResourceProvider in LayerTreeHostImpl is null if software rendering mode.
+ * Renderer consists of GLRenderer, SoftwareRenderer and DelegatingRenderer
+* Important relationship
+ * LayerTreeHostImpl : RendererClient -> Renderer
+ * LayerTreeHostImpl : TileManagerClient -> TileManager
+ * LayerTreeHostImpl : OutputSurfaceClient -> OutputSurface
+
+### Complexity originated by Android SynchronousCompositor
+LayerTreeHostImpl, OutputSurface and etc.. has special methods only for Android. Ignore it when reading code.
+
+* How to go through this fxxx code. When SynchronousCompositorFactory::GetInstance() exists,
+ * AwContents -> InProcessViewRenderer -...-> SynchronousCompositor -> SynchronousCompositorOutputSurface
+
+```
+scoped_ptr<cc::OutputSurface> RenderWidget::CreateOutputSurface(bool fallback) {
+#if defined(OS_ANDROID)
+  if (SynchronousCompositorFactory* factory =
+      SynchronousCompositorFactory::GetInstance()) {
+    return factory->CreateOutputSurface(routing_id());
+  }
+#endif
+  ...
+}
+
+scoped_refptr<cc::ContextProvider>
+RenderThreadImpl::SharedMainThreadContextProvider() {
+  DCHECK(IsMainThread());
+#if defined(OS_ANDROID)
+  if (SynchronousCompositorFactory* factory =
+      SynchronousCompositorFactory::GetInstance())
+    return factory->GetOffscreenContextProviderForMainThread();
+#endif
+  ...
+}
+```
+
+* What kind of methods exists
+```
+// Use ContextProviderInProcess instead of ContextProviderCommandBuffer
+// Call OutputSurface::InitializeAndSetContext3d()
+bool SynchronousCompositorOutputSurface::InitializeHwDraw(
+    scoped_refptr<gfx::GLSurface> surface,
+    scoped_refptr<cc::ContextProvider> offscreen_context_provider) {
+  DCHECK(CalledOnValidThread());
+  DCHECK(HasClient());
+  DCHECK(!context_provider_);
+  DCHECK(surface);
+
+  scoped_refptr<cc::ContextProvider> onscreen_context_provider =
+      webkit::gpu::ContextProviderInProcess::Create(
+          CreateWebGraphicsContext3D(surface), "SynchronousCompositor");
+  return InitializeAndSetContext3d(onscreen_context_provider,
+                                   offscreen_context_provider);
+}
+
+// Only here use LayerTreeHostImpl::DeferredInitialize(). Time to blame.
+bool OutputSurface::InitializeAndSetContext3d(
+  ..
+    if (client_->DeferredInitialize(offscreen_context_provider))
+  ..
+}
+
+// Only here use LayerTreeHostImpl::ReleaseGL(). Time to blame.
+void SynchronousCompositorOutputSurface::ReleaseHwDraw() {
+  cc::OutputSurface::ReleaseGL();
+}
+```
 
 
 # Create GLContext and GLSurface
