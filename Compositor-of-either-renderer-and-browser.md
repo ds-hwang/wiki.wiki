@@ -486,6 +486,7 @@ RenderThreadImpl::SharedMainThreadContextProvider() {
 ```
 
 * What kind of methods exists
+
 ```
 // Use ContextProviderInProcess instead of ContextProviderCommandBuffer
 // Call OutputSurface::InitializeAndSetContext3d()
@@ -517,52 +518,5 @@ void SynchronousCompositorOutputSurface::ReleaseHwDraw() {
 }
 ```
 
+# Dive into LayerTreeHostImpl
 
-# Create GLContext and GLSurface
-
-## Which GLSurface is used in each case.
-
-summary Surface type
-GTK
-
-### 1. Renderer Process
-* GTK
-XWindow surface. See http://luxtella.blogspot.com/2013/05/how-gpu-process-draws-contents-on.html
-```
-gfx::GLSurfaceHandle RenderWidgetHostViewGtk::GetCompositingSurface() {
-  if (compositing_surface_ == gfx::kNullPluginWindow) {
-    GtkNativeViewManager* manager = GtkNativeViewManager::GetInstance();
-    gfx::NativeViewId view_id = GetNativeViewId();
-  }
-  return gfx::GLSurfaceHandle(compositing_surface_, gfx::NATIVE_TRANSPORT);
-}
-```
-This surface type
-
-* Aura
-
-LayerTreeHost want OutputSurface
-
-
-
-## How compositor know surface?
-
-LayerTreeHost requests client to create OutputSurface.
-Browser process : LayerTreeHost -> RenderWidgetCompositor -> RenderWidget::CreateOutputSurface
-
-Renderer process: LayerTreeHost -> Compositor -> GpuProcessTransportFactory::CreateOutputSurface
-
-In browser process when Aura is turned on
-
-When platform surface is created
-
-[Desktop]RootWindowHostX11 creates xwindow (a.k.a AcceleratedWidget)
-RootWindow get AcceleratedWidget using RootWindowHost::GetAcceleratedWidget()
-RootWindow pass AcceleratedWidget to ui::Compositor
-
-
-
-
-
-
-OutputSurface and ImageTransportSurface
