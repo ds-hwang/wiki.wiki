@@ -1,0 +1,219 @@
+# Where to create HW Surface and How to use it and Where to create GLSurface
+## Where need it
+### Render process
+* Where create surface_id()?
+```
+scoped_ptr<WebGraphicsContext3DCommandBufferImpl>
+RenderWidget::CreateGraphicsContext3D(
+    const WebKit::WebGraphicsContext3D::Attributes& attributes) {
+  ...
+  scoped_ptr<WebGraphicsContext3DCommandBufferImpl> context(
+      new WebGraphicsContext3DCommandBufferImpl(
+          surface_id(), // <- HERE
+          GetURLForGraphicsContext3D(),
+          gpu_channel_host.get(),
+          swap_client,
+          attributes,
+          false /* bind generates resources */,
+          limits));
+  return context.Pass();
+}
+```
+
+### Browser process
+* Where create data->surface_id?
+```
+scoped_ptr<cc::OutputSurface> GpuProcessTransportFactory::CreateOutputSurface(
+    ui::Compositor* compositor) {
+  PerCompositorData* data = per_compositor_data_[compositor];
+  ...
+  if (!command_line->HasSwitch(switches::kUIEnableSoftwareCompositing)) {
+    context_provider = ContextProviderCommandBuffer::Create(
+        GpuProcessTransportFactory::CreateContextCommon(
+            swap_client_weak_ptr,
+            data->surface_id), // <- HERE
+            "Compositor");
+  }
+  ...
+}
+```
+
+## Where create surface_id?
+### render process
+* in browser process, creating RenderWidgetHost
+ * demonstrate how RenderWidget is created. 
+ * [How content shell start](http://luxtella.blogspot.com/2013/05/chromium-launching-process.html)
+ * [How render process is created](http://luxtella.blogspot.com/2013/05/chromium-render-process.html)
+ * [How GLXSurface is created with GTK_TOOLKIT option](http://luxtella.blogspot.com/2013/05/how-gpu-process-draws-contents-on.html)
+
+```
+// surface_id and routing_id are just seq.
+RenderWidgetHostImpl::RenderWidgetHostImpl(RenderWidgetHostDelegate* delegate,
+                                           RenderProcessHost* process,
+                                           int routing_id,
+                                           bool hidden)
+    : view_(NULL),
+      ...
+      last_input_number_(0) {
+  if (routing_id_ == MSG_ROUTING_NONE) {
+    routing_id_ = process_->GetNextRoutingID();
+    surface_id_ = GpuSurfaceTracker::Get()->AddSurfaceForRenderer(
+        process_->GetID(),
+        routing_id_);
+  } else {
+  ...
+}
+
+// Create HW surface and map to surface_id
+void RenderWidgetHostImpl::Init() {
+  ...
+  GpuSurfaceTracker::Get()->SetSurfaceHandle(
+      surface_id_, GetCompositingSurface());
+  ...
+}
+
+gfx::GLSurfaceHandle RenderWidgetHostImpl::GetCompositingSurface() {
+  if (view_)
+    return view_->GetCompositingSurface();
+  return gfx::GLSurfaceHandle();
+}
+
+with Aura
+gfx::GLSurfaceHandle RenderWidgetHostViewAura::GetCompositingSurface() {
+  if (shared_surface_handle_.is_null()) {
+    ImageTransportFactory* factory = ImageTransportFactory::GetInstance();
+    shared_surface_handle_ = factory->CreateSharedSurfaceHandle();
+    if (!shared_surface_handle_.is_null())
+      factory->AddObserver(this);
+  }
+  return shared_surface_handle_;
+}
+
+// Make GLSurfaceHandle with gfx::kNullPluginWindow & gfx::TEXTURE_TRANSPORT
+gfx::GLSurfaceHandle GpuProcessTransportFactory::CreateSharedSurfaceHandle() {
+  scoped_refptr<cc::ContextProvider> provider =
+      SharedMainThreadContextProvider();
+  if (!provider.get())
+    return gfx::GLSurfaceHandle();
+  typedef WebGraphicsContext3DCommandBufferImpl WGC3DCBI;
+  WGC3DCBI* context = static_cast<WGC3DCBI*>(provider->Context3d());
+  gfx::GLSurfaceHandle handle = gfx::GLSurfaceHandle(
+      gfx::kNullPluginWindow, gfx::TEXTURE_TRANSPORT);
+  handle.parent_gpu_process_id = context->GetGPUProcessID();
+  handle.parent_client_id = context->GetChannelID();
+  return handle;
+}
+
+With GTK_TOOLKIT
+gfx::GLSurfaceHandle RenderWidgetHostViewGtk::GetCompositingSurface() {
+  if (compositing_surface_ == gfx::kNullPluginWindow) {
+    GtkNativeViewManager* manager = GtkNativeViewManager::GetInstance();
+    gfx::NativeViewId view_id = GetNativeViewId();
+
+    if (!manager->GetPermanentXIDForId(&compositing_surface_, view_id)) {
+      DLOG(ERROR) << "Can't find XID for view id " << view_id;
+    }
+  }
+  return gfx::GLSurfaceHandle(compositing_surface_, gfx::NATIVE_TRANSPORT);
+}
+
+// Time to create RenderView in render process
+bool RenderViewHostImpl::CreateRenderView(
+    const string16& frame_name,
+    int opener_route_id,
+    int32 max_page_id) {
+  ...
+
+  ViewMsg_New_Params params;
+  ...
+  params.view_id = GetRoutingID();
+  params.surface_id = surface_id();
+  ...
+  Send(new ViewMsg_New(params));
+  ...
+  return true;
+}
+
+In render process. Now RenderViewImpl : RenderWidget knows surface_id.
+void RenderThreadImpl::OnCreateNewView(const ViewMsg_New_Params& params) {
+  EnsureWebKitInitialized();
+  // When bringing in render_view, also bring in webkit's glue and jsbindings.
+  RenderViewImpl::Create(
+      params.opener_route_id,
+      params.renderer_preferences,
+      params.web_preferences,
+      params.view_id,
+      params.main_frame_routing_id,
+      params.surface_id,
+      ...
+      params.allow_partial_swap);
+}
+```
+
+* NOTE
+ * AURA : HW surface of RenderWidget is just texture
+ * GTK  : HW surface of RenderWidget is GLXSurface backed by XWindow
+
+* QUESTION: How Render process create GLSurface by just sequence surface_id
+ * A: It is because Render process always create CommandBufferProxyImpl via render process -> browser process -> gpu process.
+ * A: In more detail, see below How WebGraphicsContext3DCommandBufferImpl connects GPU Process.
+
+### Browser process
+* Only Aura makes HW surface for browser process
+
+
+
+
+# What's happen near GPU side
+## How WebGraphicsContext3DCommandBufferImpl connects GPU Process
+### Render process
+
+### Browser process
+
+
+## Which GLSurface is used in each case.
+
+summary Surface type
+GTK
+
+### 1. Renderer Process
+* GTK
+XWindow surface. See [How Gpu process draws contents on the surface of Browser process's window in chromium.(http://luxtella.blogspot.com/2013/05/how-gpu-process-draws-contents-on.html)
+```
+gfx::GLSurfaceHandle RenderWidgetHostViewGtk::GetCompositingSurface() {
+  if (compositing_surface_ == gfx::kNullPluginWindow) {
+    GtkNativeViewManager* manager = GtkNativeViewManager::GetInstance();
+    gfx::NativeViewId view_id = GetNativeViewId();
+  }
+  return gfx::GLSurfaceHandle(compositing_surface_, gfx::NATIVE_TRANSPORT);
+}
+```
+This surface type
+
+* Aura
+
+LayerTreeHost want OutputSurface
+
+
+
+## How compositor know surface?
+
+LayerTreeHost requests client to create OutputSurface.
+Browser process : LayerTreeHost -> RenderWidgetCompositor -> RenderWidget::CreateOutputSurface
+
+Renderer process: LayerTreeHost -> Compositor -> GpuProcessTransportFactory::CreateOutputSurface
+
+In browser process when Aura is turned on
+
+When platform surface is created
+
+[Desktop]RootWindowHostX11 creates xwindow (a.k.a AcceleratedWidget)
+RootWindow get AcceleratedWidget using RootWindowHost::GetAcceleratedWidget()
+RootWindow pass AcceleratedWidget to ui::Compositor
+
+
+
+
+
+
+OutputSurface and ImageTransportSurface
