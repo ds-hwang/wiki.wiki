@@ -1,4 +1,5 @@
-# Where to create HW Surface and How to use it and Where to create GLSurface
+# Who, why, how create HW Surface
+Where to create HW Surface and How to use it and Where to create GLSurface
 ## Where need it
 ### Render process
 * Where create surface_id()?
@@ -160,12 +161,73 @@ void RenderThreadImpl::OnCreateNewView(const ViewMsg_New_Params& params) {
 
 ### Browser process
 * Only Aura makes HW surface for browser process
+```
 
+```
 
 
 
 # What's happen near GPU side
 ## How WebGraphicsContext3DCommandBufferImpl connects GPU Process
+
+### Common part
+```
+bool WebGraphicsContext3DCommandBufferImpl::InitializeCommandBuffer(
+    bool onscreen) {
+  ...
+  // Create a proxy to a command buffer in the GPU process.
+  if (onscreen) {
+    command_buffer_.reset(host_->CreateViewCommandBuffer(
+        surface_id_,
+        share_group,
+        attribs,
+        active_url_,
+        gpu_preference_));
+  } else {
+    command_buffer_.reset(host_->CreateOffscreenCommandBuffer(
+        gfx::Size(1, 1),
+        share_group,
+        attribs,
+        active_url_,
+        gpu_preference_));
+  }
+  ...
+  // Initialize the command buffer.
+  return command_buffer_->Initialize();
+}
+
+
+CommandBufferProxyImpl* GpuChannelHost::CreateViewCommandBuffer(
+    int32 surface_id,
+    CommandBufferProxyImpl* share_group,
+    const std::vector<int32>& attribs,
+    const GURL& active_url,
+    gfx::GpuPreference gpu_preference) {
+  TRACE_EVENT1("gpu",
+               "GpuChannelHost::CreateViewCommandBuffer",
+               "surface_id",
+               surface_id);
+
+  GPUCreateCommandBufferConfig init_params;
+  init_params.share_group_id =
+      share_group ? share_group->GetRouteID() : MSG_ROUTING_NONE;
+  init_params.attribs = attribs;
+  init_params.active_url = active_url;
+  init_params.gpu_preference = gpu_preference;
+  int32 route_id = factory_->CreateViewCommandBuffer(surface_id, init_params);
+  if (route_id == MSG_ROUTING_NONE)
+    return NULL;
+
+  CommandBufferProxyImpl* command_buffer =
+      new CommandBufferProxyImpl(this, route_id);
+  AddRoute(route_id, command_buffer->AsWeakPtr());
+
+  AutoLock lock(context_lock_);
+  proxies_[route_id] = command_buffer;
+  return command_buffer;
+}
+
+```
 ### Render process
 
 ### Browser process
