@@ -517,6 +517,3 @@ void SynchronousCompositorOutputSurface::ReleaseHwDraw() {
   cc::OutputSurface::ReleaseGL();
 }
 ```
-
-# Dive into LayerTreeHostImpl
-
