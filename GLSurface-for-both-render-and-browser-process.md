@@ -1,5 +1,5 @@
 # Who, why, how create HW Surface
-Where to create HW Surface and How to use it and Where to create GLSurface
+Where to create HW Surface and How to use it.
 ## Where need it
 ### Render process
 * Where create surface_id()?
@@ -246,6 +246,10 @@ GpuProcessTransportFactory::CreatePerCompositorData(
 
 # What's happen near GPU side
 ## How WebGraphicsContext3DCommandBufferImpl connects GPU Process
+* Where/How to create GLSurface from HW Surface.
+* As a results
+ * Browser process send the HW Surface handle to GPU process
+ * GPU process creates GLSurface from HW Surface.
 
 ### Common part
 ```
