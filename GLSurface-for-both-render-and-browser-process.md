@@ -153,7 +153,7 @@ void RenderThreadImpl::OnCreateNewView(const ViewMsg_New_Params& params) {
 
 * NOTE
  * AURA : HW surface of RenderWidget is just texture
- * GTK  : HW surface of RenderWidget is GLXSurface backed by XWindow
+ * GTK  : HW surface of RenderWidget is XWindow
 
 * QUESTION: How Render process create GLSurface by just sequence surface_id
  * A: It is because Render process always create CommandBufferProxyImpl via render process -> browser process -> gpu process.
@@ -162,10 +162,87 @@ void RenderThreadImpl::OnCreateNewView(const ViewMsg_New_Params& params) {
 ### Browser process
 * Only Aura makes HW surface for browser process
 ```
-adadasd
+// if aura content_shell, (don't explain how chromium work because it's more complex)
+void DesktopNativeWidgetAura::InitNativeWidget(
+    const Widget::InitParams& params) {
+  ...
+  aura::RootWindow::CreateParams rw_params(params.bounds);
+  desktop_root_window_host_->Init(content_window_, params, &rw_params);
+
+  root_window_.reset(new aura::RootWindow(rw_params));
+  ...
+}
+
+RootWindow::RootWindow(const CreateParams& params)
+    : Window(NULL),
+      host_(CreateHost(this, params)),
+      ...
+      held_event_factory_(this) {
+  compositor_.reset(new ui::Compositor(host_->GetAcceleratedWidget()));
+  ...
+}
+
+// if aura chrome
+gfx::AcceleratedWidget RootWindowHostX11::GetAcceleratedWidget() {
+  return xwindow_;
+}
+//or if aura content_shell
+gfx::AcceleratedWidget DesktopRootWindowHostX11::GetAcceleratedWidget() {
+  return xwindow_;
+}
+
+Compositor::Compositor(gfx::AcceleratedWidget widget)
+    : root_layer_(NULL),
+      widget_(widget),
+      ...
+      schedule_draw_factory_(this) {
+  ...
+}
+
+// Time to create OutputSurface
+scoped_ptr<cc::OutputSurface> GpuProcessTransportFactory::CreateOutputSurface(
+    ui::Compositor* compositor) {
+  PerCompositorData* data = per_compositor_data_[compositor];
+  if (!data)
+    data = CreatePerCompositorData(compositor);
+  ...
+  CommandLine* command_line = CommandLine::ForCurrentProcess();
+  if (!command_line->HasSwitch(switches::kUIEnableSoftwareCompositing)) {
+    context_provider = ContextProviderCommandBuffer::Create(
+        GpuProcessTransportFactory::CreateContextCommon(
+            swap_client_weak_ptr,
+            data->surface_id),
+            "Compositor");
+  }
+  ..
+}
+
+GpuProcessTransportFactory::PerCompositorData*
+GpuProcessTransportFactory::CreatePerCompositorData(
+    ui::Compositor* compositor) {
+  ...
+  gfx::AcceleratedWidget widget = compositor->widget();
+  GpuSurfaceTracker* tracker = GpuSurfaceTracker::Get();
+
+  PerCompositorData* data = new PerCompositorData;
+  data->surface_id = tracker->AddSurfaceForNativeWidget(widget);
+  ...
+  tracker->SetSurfaceHandle(
+      data->surface_id,
+      gfx::GLSurfaceHandle(widget, gfx::NATIVE_DIRECT));
+
+  per_compositor_data_[compositor] = data;
+
+  return data;
+}
 ```
 
+* NOTE: HW Surface of aura browser process is XWindow
 
+### Summary
+* GTK  Render Process : XWindow with gfx::NATIVE_TRANSPORT
+* Aura Render Process : nothing with gfx::TEXTURE_TRANSPORT
+* Aura Browser Process: XWindow with gfx::NATIVE_DIRECT
 
 # What's happen near GPU side
 ## How WebGraphicsContext3DCommandBufferImpl connects GPU Process
