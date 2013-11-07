@@ -277,86 +277,340 @@ bool WebGraphicsContext3DCommandBufferImpl::InitializeCommandBuffer(
   return command_buffer_->Initialize();
 }
 
-
 CommandBufferProxyImpl* GpuChannelHost::CreateViewCommandBuffer(
     int32 surface_id,
     CommandBufferProxyImpl* share_group,
     const std::vector<int32>& attribs,
     const GURL& active_url,
     gfx::GpuPreference gpu_preference) {
-  TRACE_EVENT1("gpu",
-               "GpuChannelHost::CreateViewCommandBuffer",
-               "surface_id",
-               surface_id);
-
-  GPUCreateCommandBufferConfig init_params;
-  init_params.share_group_id =
-      share_group ? share_group->GetRouteID() : MSG_ROUTING_NONE;
-  init_params.attribs = attribs;
-  init_params.active_url = active_url;
-  init_params.gpu_preference = gpu_preference;
+  ...
+  // connect gpu process and get route_id. This impl is different between browser and render process
   int32 route_id = factory_->CreateViewCommandBuffer(surface_id, init_params);
   if (route_id == MSG_ROUTING_NONE)
     return NULL;
 
+  // make CommandBufferProxyImpl using route_id
   CommandBufferProxyImpl* command_buffer =
       new CommandBufferProxyImpl(this, route_id);
-  AddRoute(route_id, command_buffer->AsWeakPtr());
-
-  AutoLock lock(context_lock_);
-  proxies_[route_id] = command_buffer;
-  return command_buffer;
+  ...
 }
 
+// Offscreen logic is the same between browser and render process.
+CommandBufferProxyImpl* GpuChannelHost::CreateOffscreenCommandBuffer(
+    const gfx::Size& size,
+    CommandBufferProxyImpl* share_group,
+    const std::vector<int32>& attribs,
+    const GURL& active_url,
+    gfx::GpuPreference gpu_preference) {
+  ...
+  int32 route_id;
+  if (!Send(new GpuChannelMsg_CreateOffscreenCommandBuffer(size,
+                                                           init_params,
+                                                           &route_id))) {
+    return NULL;
+  }
+  ...
+  CommandBufferProxyImpl* command_buffer =
+      new CommandBufferProxyImpl(this, route_id);
+  ...
+}
+
+in GPU process for offscreen
+void GpuChannel::OnCreateOffscreenCommandBuffer(
+    const gfx::Size& size,
+    const GPUCreateCommandBufferConfig& init_params,
+    int32* route_id) {
+  ...
+  *route_id = GenerateRouteID();
+
+  scoped_ptr<GpuCommandBufferStub> stub(new GpuCommandBufferStub(
+      this,
+      share_group,
+      gfx::GLSurfaceHandle(),
+      ...
+      *route_id,
+      ...
+      init_params.active_url));
+  ...
+  router_.AddRoute(*route_id, stub.get());
+  stubs_.AddWithID(stub.release(), *route_id);
+  ...
+}
 ```
+
+* More detail for GPU process
+ * [How Gpu process draws contents on the surface of Browser process's window in chromium.](http://luxtella.blogspot.com/2013/05/how-gpu-process-draws-contents-on.html)
+ * [GPU Process analysis: hello_triangle_exe (GPU Process on single process and single thread)](http://luxtella.blogspot.com/2013/06/gpu-process-analysis-hellotriangleexe.html)
+ * [How GPU Process work in multi process](http://luxtella.blogspot.com/2013/07/how-gpu-process-work-in-multi-process.html)
+
+
 ### Render process
+Render process need to pass through browser process because render process does not know HW Surface handle.
+```
+// in render process
+int32 RenderThreadImpl::CreateViewCommandBuffer(
+      int32 surface_id, const GPUCreateCommandBufferConfig& init_params) {
+  ...
+  int32 route_id = MSG_ROUTING_NONE;
+  IPC::Message* message = new GpuHostMsg_CreateViewCommandBuffer(
+      surface_id,
+      init_params,
+      &route_id);
+
+  // Allow calling this from the compositor thread.
+  thread_safe_sender()->Send(message);
+
+  return route_id;
+}
+
+// in io thread in browser process
+void GpuMessageFilter::OnCreateViewCommandBuffer(
+    int32 surface_id,
+    const GPUCreateCommandBufferConfig& init_params,
+    IPC::Message* reply) {
+  ...
+  gfx::GLSurfaceHandle compositing_surface;
+
+  int renderer_id = 0;
+  int render_widget_id = 0;
+  bool result = surface_tracker->GetRenderWidgetIDForSurface(
+      surface_id, &renderer_id, &render_widget_id);
+  ...
+  // Get HW Surface via surface_id
+    compositing_surface = surface_tracker->GetSurfaceHandle(surface_id);
+
+  ... // error handling for gpu process die
+
+  host->CreateViewCommandBuffer(
+      compositing_surface,
+      surface_id,
+      render_process_id_,
+      init_params,
+      base::Bind(&GpuMessageFilter::CreateCommandBufferCallback,
+                 weak_ptr_factory_.GetWeakPtr(),
+                 reply));
+}
+
+void GpuProcessHost::CreateViewCommandBuffer(
+    const gfx::GLSurfaceHandle& compositing_surface,
+    int surface_id,
+    int client_id,
+    const GPUCreateCommandBufferConfig& init_params,
+    const CreateCommandBufferCallback& callback) {
+  ..
+  // Request GPU process to make route_id for GPUChannel. send surface_id and HW Surface handle!!
+  // NOTE!! How to receive? this is on io thread. io thread MUST not be blocked. GPU process will send ACK msg.
+  // At that time, callback will run to notify render process.
+      Send(new GpuMsg_CreateViewCommandBuffer(
+          compositing_surface, surface_id, client_id, init_params))) {
+    create_command_buffer_requests_.push(callback);
+    surface_refs_.insert(std::make_pair(surface_id,
+        GpuSurfaceTracker::GetInstance()->GetSurfaceRefForSurface(surface_id)));
+  ..
+}
+
+// in GPU process
+void GpuChannelManager::OnCreateViewCommandBuffer(
+    const gfx::GLSurfaceHandle& window,
+    int32 surface_id,
+    int32 client_id,
+    const GPUCreateCommandBufferConfig& init_params) {
+  DCHECK(surface_id);
+  int32 route_id = MSG_ROUTING_NONE;
+
+  // NOTE!!: get gpu_channel using render_process_id. render process uses only one gpu_channel_host.
+  GpuChannelMap::const_iterator iter = gpu_channels_.find(client_id);
+  if (iter != gpu_channels_.end()) {
+    iter->second->CreateViewCommandBuffer(
+        window, surface_id, init_params, &route_id);
+  }
+
+  // NOTE!!: and Send route_id to browser process. remember browser process is waiting for it.
+  Send(new GpuHostMsg_CommandBufferCreated(route_id));
+}
+
+void GpuChannel::CreateViewCommandBuffer(
+    const gfx::GLSurfaceHandle& window,
+    int32 surface_id,
+    const GPUCreateCommandBufferConfig& init_params,
+    int32* route_id) {
+  ...
+  // Similar to GpuChannel::OnCreateOffscreenCommandBuffer()
+  *route_id = GenerateRouteID();
+  scoped_ptr<GpuCommandBufferStub> stub(
+      new GpuCommandBufferStub(this,
+                               share_group,
+                               window,
+                               ...
+                               *route_id,
+                               surface_id,
+                               ...
+                               init_params.active_url));
+  ...
+  router_.AddRoute(*route_id, stub.get());
+  stubs_.AddWithID(stub.release(), *route_id);
+}
+
+// in io thread in browser process
+void GpuProcessHost::OnCommandBufferCreated(const int32 route_id) {
+  ...
+  CreateCommandBufferCallback callback =
+      create_command_buffer_requests_.front();
+  create_command_buffer_requests_.pop();
+  callback.Run(route_id);
+}
+
+void GpuMessageFilter::CreateCommandBufferCallback(
+    IPC::Message* reply, int32 route_id) {
+  DCHECK(BrowserThread::CurrentlyOn(BrowserThread::IO));
+  GpuHostMsg_CreateViewCommandBuffer::WriteReplyParams(reply, route_id);
+  Send(reply);
+}
+
+// in render process
+int32 RenderThreadImpl::CreateViewCommandBuffer(
+      int32 surface_id, const GPUCreateCommandBufferConfig& init_params) {
+  // NOTE!!: sync GpuHostMsg_CreateViewCommandBuffer msg return!!
+  int32 route_id = MSG_ROUTING_NONE;
+  IPC::Message* message = new GpuHostMsg_CreateViewCommandBuffer(
+      surface_id,
+      init_params,
+      &route_id);
+
+  // Allow calling this from the compositor thread.
+  thread_safe_sender()->Send(message);
+
+  return route_id;
+}
+```
 
 ### Browser process
-
-
-## Which GLSurface is used in each case.
-
-summary Surface type
-GTK
-
-### 1. Renderer Process
-* GTK
-XWindow surface. See [How Gpu process draws contents on the surface of Browser process's window in chromium.(http://luxtella.blogspot.com/2013/05/how-gpu-process-draws-contents-on.html)
 ```
-gfx::GLSurfaceHandle RenderWidgetHostViewGtk::GetCompositingSurface() {
-  if (compositing_surface_ == gfx::kNullPluginWindow) {
-    GtkNativeViewManager* manager = GtkNativeViewManager::GetInstance();
-    gfx::NativeViewId view_id = GetNativeViewId();
-  }
-  return gfx::GLSurfaceHandle(compositing_surface_, gfx::NATIVE_TRANSPORT);
+// in main thread of browser process
+int32 BrowserGpuChannelHostFactory::CreateViewCommandBuffer(
+      int32 surface_id,
+      const GPUCreateCommandBufferConfig& init_params) {
+  CreateRequest request;
+  // Request IO thread and wait.
+  GetIOLoopProxy()->PostTask(FROM_HERE, base::Bind(
+        &BrowserGpuChannelHostFactory::CreateViewCommandBufferOnIO,
+        base::Unretained(this),
+        &request,
+        surface_id,
+        init_params));
+  ...
+  request.event.Wait();
+  return request.route_id;
+}
+
+// in io thread
+void BrowserGpuChannelHostFactory::CreateViewCommandBufferOnIO(
+    CreateRequest* request,
+    int32 surface_id,
+    const GPUCreateCommandBufferConfig& init_params) {
+  GpuProcessHost* host = GpuProcessHost::FromID(gpu_host_id_);
+  ...
+  gfx::GLSurfaceHandle surface =
+      GpuSurfaceTracker::Get()->GetSurfaceHandle(surface_id);
+  // gpu_client_id_ is browser process id (seq.)
+  host->CreateViewCommandBuffer(
+      surface,
+      surface_id,
+      gpu_client_id_,
+      init_params,
+      base::Bind(&BrowserGpuChannelHostFactory::CommandBufferCreatedOnIO,
+                 request));  // wow. partial binding!!
+}
+
+/*
+ * Same to render process 
+ * from GpuProcessHost::CreateViewCommandBuffer() to gpu process to receive ACK msg
+ */
+
+// in io thread in browser process
+void GpuProcessHost::OnCommandBufferCreated(const int32 route_id) {
+  ...
+  CreateCommandBufferCallback callback =
+      create_command_buffer_requests_.front();
+  create_command_buffer_requests_.pop();
+  callback.Run(route_id);
+}
+
+void BrowserGpuChannelHostFactory::CommandBufferCreatedOnIO(
+    CreateRequest* request, int32 route_id) {
+  request->route_id = route_id;
+  request->event.Signal();
 }
 ```
-This surface type
 
-* Aura
+## GpuCommandBufferStub
+* represent GraphicsContext3D in gpu process
+* See [How Gpu process draws contents on the surface of Browser process's window in chromium.](http://luxtella.blogspot.com/2013/05/how-gpu-process-draws-contents-on.html)
+* See [GPU Command Buffer](http://www.chromium.org/developers/design-documents/gpu-command-buffer)
+```
+gpu::gles2::GLES2DecoderImpl::DoBindTexture()
+gpu::gles2::GLES2DecoderImpl::HandleBindTexture()
+gpu::gles2::GLES2DecoderImpl::DoCommand()
+gpu::CommandParser::ProcessCommand()
+gpu::GpuScheduler::PutChanged()
+gpu::CommandBufferService::Flush()
+content::GpuCommandBufferStub::OnAsyncFlush()
+_ZN30GpuCommandBufferMsg_AsyncFlush8DispatchIN7content20GpuCommandBufferStubES2_MS2_FvijEEEbPKN3IPC7MessageEPT_PT0_T1_.isra.51
+content::GpuCommandBufferStub::OnMessageReceived()
+content::MessageRouter::RouteMessage()
+content::GpuChannel::HandleMessage()
+...
+```
 
-LayerTreeHost want OutputSurface
+## How to create GLSurface
 
+```
+void GpuCommandBufferStub::OnInitialize(
+    base::SharedMemoryHandle shared_state_handle,
+    IPC::Message* reply_message) {
+  ...
+  if (!handle_.is_null()) {
+    ...
+    surface_ = ImageTransportSurface::CreateSurface(  // CreateViewCommandBuffer!!!
+        channel_->gpu_channel_manager(),
+        this,
+        handle_);
+  } else {
+    GpuChannelManager* manager = channel_->gpu_channel_manager();
+    surface_ = manager->GetDefaultOffscreenSurface();  // CreateOffscreenCommandBuffer!!!
+  }
+  ...
+}
 
+scoped_refptr<gfx::GLSurface> ImageTransportSurface::CreateSurface(
+    GpuChannelManager* manager,
+    GpuCommandBufferStub* stub,
+    const gfx::GLSurfaceHandle& handle) {
+  scoped_refptr<gfx::GLSurface> surface;
+  if (handle.transport_type == gfx::TEXTURE_TRANSPORT)
+    surface = new TextureImageTransportSurface(manager, stub, handle); // AURA RENDER PROCESS!!!!! do you remember?
+  else
+    surface = CreateNativeSurface(manager, stub, handle);  // Aura browser process, GTK Render process!!!
 
-## How compositor know surface?
+  if (!surface.get() || !surface->Initialize())
+    return NULL;
+  return surface;
+}
 
-LayerTreeHost requests client to create OutputSurface.
-Browser process : LayerTreeHost -> RenderWidgetCompositor -> RenderWidget::CreateOutputSurface
+scoped_refptr<gfx::GLSurface> ImageTransportSurface::CreateNativeSurface(
+    GpuChannelManager* manager,
+    GpuCommandBufferStub* stub,
+    const gfx::GLSurfaceHandle& handle) {
+  DCHECK(handle.handle);
+  DCHECK(handle.transport_type == gfx::NATIVE_DIRECT ||   // Aura browser process!!!
+         handle.transport_type == gfx::NATIVE_TRANSPORT);  // GTK render process!!!
+  scoped_refptr<gfx::GLSurface> surface =
+      gfx::GLSurface::CreateViewGLSurface(handle.handle);
+  if (!surface.get())
+    return surface;
+  return scoped_refptr<gfx::GLSurface>(new PassThroughImageTransportSurface(
+      manager, stub, surface.get(), handle.is_transport()));
+}
+```
 
-Renderer process: LayerTreeHost -> Compositor -> GpuProcessTransportFactory::CreateOutputSurface
-
-In browser process when Aura is turned on
-
-When platform surface is created
-
-[Desktop]RootWindowHostX11 creates xwindow (a.k.a AcceleratedWidget)
-RootWindow get AcceleratedWidget using RootWindowHost::GetAcceleratedWidget()
-RootWindow pass AcceleratedWidget to ui::Compositor
-
-
-
-
-
-
-OutputSurface and ImageTransportSurface
+FIN.
