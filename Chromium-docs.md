@@ -1,6 +1,12 @@
 ## GPU roadmap in Chromium
 * [GPU architecture roadmap by Chromium-dev](http://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome/gpu-architecture-roadmap)
 
+## Basics
+* [GPU Accelerated Compositing in Chrome](http://dev.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome)
+* [Compositor Thread Architecture](http://dev.chromium.org/developers/design-documents/compositor-thread-architecture)
+* [Multithreaded Rasterization](http://www.chromium.org/developers/design-documents/impl-side-painting)
+* [Chromium Graphics](http://www.chromium.org/developers/design-documents/chromium-graphics)
+
 ## Work in progress
 * [The Future Design of Blink Compositing Updates](https://docs.google.com/a/intel.com/document/d/16beTnE-ovImtDgNZElo7PR0VzNyz3zGuJFiGf1TMTiE/edit)
 * [Ubercompositor](https://docs.google.com/a/intel.com/document/d/1ziMZtS5Hf8azogi2VjSE6XPaMwivZSyXAIIp0GgInNA/edit#)
@@ -12,15 +18,21 @@
  * [Phase 2](https://docs.google.com/document/d/1VJf2busac85FRQYXhn8hdc-x4yp77JUroTrY-_sj5Ck/edit)
  * [BufferedInputRouter (Defunct)](https://docs.google.com/a/intel.com/document/d/1CAOBAiodu8HojJX7x5aTYZq0EORGmXZoNPxUhuToG_I/edit#heading=h.30fbj1j9p434)
 * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
-
+* [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
 * [Synchronous compositing for WebView](https://docs.google.com/a/intel.com/document/d/1AD5zswEy9Noi6ThAuKgbtSq_nwL55RDWuuVqeEVXoXs/edit)
 
-## Done
-* [GPU Accelerated Compositing in Chrome](http://dev.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome)
-* [Compositor Thread Architecture](http://dev.chromium.org/developers/design-documents/compositor-thread-architecture)
-* [Multithreaded Rasterization](http://www.chromium.org/developers/design-documents/impl-side-painting)
-* [Chromium Graphics](http://www.chromium.org/developers/design-documents/chromium-graphics)
+## Blink
+* [The Future Design of Blink Compositing Updates](https://docs.google.com/document/d/16beTnE-ovImtDgNZElo7PR0VzNyz3zGuJFiGf1TMTiE/edit#heading=h.8yfxxrv2a8s4)
+* [Compositing in Blink / WebCore](https://docs.google.com/presentation/d/1dDE5u76ZBIKmsqkWi2apx3BqV8HOcNf4xxBdyNywZR8/edit#slide=id.p)
+* [Autosizing Behavior Proposals](https://docs.google.com/a/intel.com/document/d/1ZDTJ--IX7qI5QuKMo6aItaZeRuRQajj4GEIB4bCNd-Y/edit)
+* [State of Fonts & International Layout in Blink](https://docs.google.com/document/d/10k5kK_9DAZFkHDK_tGgFiXzyvBu6uZFdPwxShIi5pTk/edit)
 
+### Done
+* [A Layer-based Solution for Fixed Position Elements and Scrollbars Under Pinch Zoom](https://docs.google.com/document/d/1KewSqexq4Pd99RUFB-yVoUIJocB1RDyQvcTLi9uOV8E/edit#heading=h.pz46bvwwfbf7)
+* [High-DPI, Subpixel Text Positioning, Hinting](https://docs.google.com/document/d/1wpzgGMqXgit6FBVaO76epnnFC_rQPdVKswrDQWyqO1M/edit#heading=h.bjsw53t8jqke)
+
+## Skia
+* [Path Ops](https://docs.google.com/presentation/d/1UtkdHuq_OXjbRAf4z7pEN8N7qtOUSVmVjvVKChySOys/edit#slide=id.p)
