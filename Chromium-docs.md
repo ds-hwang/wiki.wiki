@@ -5,6 +5,7 @@
 * [GPU Accelerated Compositing in Chrome](http://dev.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome)
 * [Compositor Thread Architecture](http://dev.chromium.org/developers/design-documents/compositor-thread-architecture)
 * [Multithreaded Rasterization](http://www.chromium.org/developers/design-documents/impl-side-painting)
+* [Video Playback and Compositor](http://www.chromium.org/developers/design-documents/video-playback-and-compositor)
 * [Chromium Graphics](http://www.chromium.org/developers/design-documents/chromium-graphics)
 
 ## Work in progress
