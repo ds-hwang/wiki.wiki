@@ -141,10 +141,103 @@ void CompositorImpl::SetVisible(bool visible) {
 
 # Android Webview
 * It's single process hacking.
+
 ## Class diagram
 * from [Deview 2013 mobile browser internals and trends_20131022](http://www.slideshare.net/deview/deview-2013-mobile-browser-internals-and-trends20131022)
+![chrome_webview](https://raw.github.com/ds-hwang/wiki/master/Clank-vs-Android-Webview-based-on-Chromium-vs-Aura/chrome_webview.png)
 
+* Which classes does Android Webview need?
+ * wholly different from Clank
+ * use android_webview namespace while Clank use android namespace.
 
+```
+// in android_webview_jni_registrar.cc
+static base::android::RegistrationMethod kWebViewRegisteredMethods[] = {
+  // Register JNI for android_webview classes.
+  { "AndroidProtocolHandler", RegisterAndroidProtocolHandler },
+  { "AwAutofillManagerDelegate", RegisterAwAutofillManagerDelegate },
+  { "AwContents", RegisterAwContents },
+  { "AwContentsClientBridge", RegisterAwContentsClientBridge },
+  { "AwContentsIoThreadClientImpl", RegisterAwContentsIoThreadClientImpl },
+  { "AwDevToolsServer", RegisterAwDevToolsServer },
+  { "AwFormDatabase", RegisterAwFormDatabase },
+  { "AwPicture", RegisterAwPicture },
+  { "AwSettings", RegisterAwSettings },
+  { "AwHttpAuthHandler", RegisterAwHttpAuthHandler },
+  { "AwQuotaManagerBridge", RegisterAwQuotaManagerBridge },
+  { "AwResource", AwResource::RegisterAwResource },
+  { "AwWebContentsDelegate", RegisterAwWebContentsDelegate },
+  { "CookieManager", RegisterCookieManager },
+  { "InterceptedRequestDataImpl", RegisterInterceptedRequestData },
+  { "InputStream", RegisterInputStream },
+  { "JavaBrowserViewRendererHelper", RegisterJavaBrowserViewRendererHelper },
+};
+```
+
+## How about Compositor or something.
+* In conclusion, WebView has no browser side compositor.
+* WebView has only one WebContents instance.
+* InProcessViewRenderer can draw by HW and SW. SW is needed for thumbnail (block API backward compatibility).
+
+* Important class relationship
+ * AwContents owns WebContents
+ * AwContents -> InProcessViewRenderer -> SynchronousCompositor -> SynchronousCompositorOutputSurface
+
+* SynchronousCompositorOutputSurface is back door that WebView gets contents image.
+ * SynchronousCompositorOutputSurface is created in render thread but mainly used in UI thread.
+ * because UI thread is impl thread!!
+
+* In render thread. see [[Compositor of both render and browser process]]
+ * RenderWidget -> RenderWidgetCompositor -> LayerTreeHost -> ThreadProxy
+* In Impl thread,
+  * ThreadProxy -> LayerTreeHostImpl -> SynchronousCompositorOutputSurface
+
+### Some code
+you can feel darn.
+```
+AwContents::AwContents(scoped_ptr<WebContents> web_contents)
+    : web_contents_(web_contents.Pass()),
+      browser_view_renderer_(
+          new InProcessViewRenderer(this, java_renderer_helper(),
+                                    web_contents_.get())) {
+  ...
+}
+
+void InProcessViewRenderer::DidInitializeCompositor(
+    content::SynchronousCompositor* compositor) {
+  TRACE_EVENT0("android_webview",
+               "InProcessViewRenderer::DidInitializeCompositor");
+  DCHECK(compositor && compositor_ == NULL);
+  compositor_ = compositor;
+  hardware_initialized_ = false;
+  hardware_failed_ = false;
+}
+
+scoped_ptr<cc::OutputSurface> RenderWidget::CreateOutputSurface(bool fallback) {
+#if defined(OS_ANDROID)
+  if (SynchronousCompositorFactory* factory =
+      SynchronousCompositorFactory::GetInstance()) {
+    return factory->CreateOutputSurface(routing_id());
+  }
+#endif
+  ...
+}
+
+scoped_refptr<cc::ContextProvider>
+RenderThreadImpl::OffscreenCompositorContextProvider() {
+  DCHECK(IsMainThread());
+
+#if defined(OS_ANDROID)
+  if (SynchronousCompositorFactory* factory =
+      SynchronousCompositorFactory::GetInstance()) {
+    if (compositor_message_loop_proxy_)
+      return factory->GetOffscreenContextProviderForCompositorThread();
+    return factory->GetOffscreenContextProviderForMainThread();
+  }
+#endif
+  ...
+}
+```
 
 # Renference
 * [WebView for Android](https://developers.google.com/chrome/mobile/docs/webview/overview)
@@ -152,4 +245,3 @@ void CompositorImpl::SetVisible(bool visible) {
 * [Google Chrome for Android](https://developers.google.com/chrome/mobile/docs/overview)
 * [Synchronous compositing for WebView (private)](https://docs.google.com/a/intel.com/document/d/1AD5zswEy9Noi6ThAuKgbtSq_nwL55RDWuuVqeEVXoXs/edit)
 * [Issue 179436: Merge renderer compositor and browser UI thread for Android WebView](https://code.google.com/p/chromium/issues/detail?id=179436)
-
