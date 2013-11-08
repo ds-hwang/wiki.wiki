@@ -13,7 +13,7 @@ I was very confused when I read Android chromium code, because there are two pat
  * It uses SynchronousBlahBlah terms. e.g. SynchronousRendererCompositor, SynchronousCompositor, etc..
 
 * This doc has prerequisites
- * Aura compositor. [Compositor of both render and browser process](https://github.com/ds-hwang/wiki/wiki/Compositor-of-both-render-and-browser-process)
+ * Aura compositor. [[Compositor of both render and browser process]]
 
 # Clank (a.k.a chrome for android)
 ## Which cpp instances does Clank need?
