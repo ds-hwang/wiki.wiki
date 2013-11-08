@@ -192,6 +192,10 @@ static base::android::RegistrationMethod kWebViewRegisteredMethods[] = {
 * In Impl thread,
   * ThreadProxy -> LayerTreeHostImpl -> SynchronousCompositorOutputSurface
 
+### Zero-copy
+* map-image seems to be only supported to Android Webview, because it support only single process mode.
+* See [Multi-process GpuMemoryBuffer support](https://code.google.com/p/chromium/issues/detail?id=261649)
+
 ### Some code
 you can feel darn.
 ```
