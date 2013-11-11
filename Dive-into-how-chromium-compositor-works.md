@@ -266,3 +266,197 @@ bool PictureLayer::Update(ResourceUpdateQueue* queue,
 }
 
 ```
+
+## Draw seq.
+```
+SchedulerStateMachine::Action SchedulerStateMachine::NextAction() const {
+  ...
+  if (ShouldDraw()) {
+    if (readback_state_ == READBACK_STATE_WAITING_FOR_DRAW_AND_READBACK)
+      return ACTION_DRAW_AND_READBACK;
+    else if (PendingDrawsShouldBeAborted())
+      return ACTION_DRAW_AND_SWAP_ABORT;
+    else if (forced_redraw_state_ == FORCED_REDRAW_STATE_WAITING_FOR_DRAW)
+      return ACTION_DRAW_AND_SWAP_FORCED;
+    else
+      return ACTION_DRAW_AND_SWAP_IF_POSSIBLE;
+  }
+  ...
+}
+
+void Scheduler::ProcessScheduledActions() {
+  ...
+      case SchedulerStateMachine::ACTION_DRAW_AND_SWAP_IF_POSSIBLE:
+        DrawAndSwapIfPossible();
+        break;
+      case SchedulerStateMachine::ACTION_DRAW_AND_SWAP_FORCED:
+        DrawAndSwapForced();
+        break;
+  ...
+}
+
+DrawSwapReadbackResult ThreadProxy::ScheduledActionDrawAndSwapIfPossible() {
+  TRACE_EVENT0("cc", "ThreadProxy::ScheduledActionDrawAndSwap");
+  bool forced_draw = false;
+  bool swap_requested = true;
+  bool readback_requested = false;
+  return DrawSwapReadbackInternal(
+      forced_draw, swap_requested, readback_requested);
+}
+// or
+DrawSwapReadbackResult ThreadProxy::ScheduledActionDrawAndSwapForced() {
+  TRACE_EVENT0("cc", "ThreadProxy::ScheduledActionDrawAndSwapForced");
+  bool forced_draw = true;
+  bool swap_requested = true;
+  bool readback_requested = false;
+  return DrawSwapReadbackInternal(
+      forced_draw, swap_requested, readback_requested);
+}
+
+DrawSwapReadbackResult ThreadProxy::DrawSwapReadbackInternal(
+    bool forced_draw,
+    bool swap_requested,
+    bool readback_requested) {
+  DrawSwapReadbackResult result;
+  result.did_draw = false;
+  result.did_swap = false;
+  result.did_readback = false;
+  DCHECK(IsImplThread());
+  DCHECK(layer_tree_host_impl_.get());
+  if (!layer_tree_host_impl_)
+    return result;
+
+  DCHECK(layer_tree_host_impl_->renderer());
+  if (!layer_tree_host_impl_->renderer())
+    return result;
+
+  base::TimeTicks start_time = base::TimeTicks::HighResNow();
+  base::TimeDelta draw_duration_estimate = DrawDurationEstimate();
+  base::AutoReset<bool> mark_inside(&inside_draw_, true);
+
+  // Advance our animations.
+  base::TimeTicks monotonic_time =
+      layer_tree_host_impl_->CurrentFrameTimeTicks();
+  base::Time wall_clock_time = layer_tree_host_impl_->CurrentFrameTime();
+
+  // TODO(enne): This should probably happen post-animate.
+  if (layer_tree_host_impl_->pending_tree())
+    layer_tree_host_impl_->pending_tree()->UpdateDrawProperties();
+  layer_tree_host_impl_->Animate(monotonic_time, wall_clock_time);
+
+  // This method is called on a forced draw, regardless of whether we are able
+  // to produce a frame, as the calling site on main thread is blocked until its
+  // request completes, and we signal completion here. If CanDraw() is false, we
+  // will indicate success=false to the caller, but we must still signal
+  // completion to avoid deadlock.
+
+  // We guard PrepareToDraw() with CanDraw() because it always returns a valid
+  // frame, so can only be used when such a frame is possible. Since
+  // DrawLayers() depends on the result of PrepareToDraw(), it is guarded on
+  // CanDraw() as well.
+
+  bool drawing_for_readback =
+      readback_requested && !!readback_request_on_impl_thread_;
+  bool can_do_readback = layer_tree_host_impl_->renderer()->CanReadPixels();
+
+  LayerTreeHostImpl::FrameData frame;
+  bool draw_frame = false;
+
+  if (layer_tree_host_impl_->CanDraw() &&
+      (!drawing_for_readback || can_do_readback)) {
+    // If it is for a readback, make sure we draw the portion being read back.
+    gfx::Rect readback_rect;
+    if (drawing_for_readback)
+      readback_rect = readback_request_on_impl_thread_->rect;
+
+    if (layer_tree_host_impl_->PrepareToDraw(&frame, readback_rect) ||
+        forced_draw)
+      draw_frame = true;
+  }
+
+  if (draw_frame) {
+    layer_tree_host_impl_->DrawLayers(
+        &frame,
+        scheduler_on_impl_thread_->LastBeginImplFrameTime());
+    result.did_draw = true;
+  }
+  layer_tree_host_impl_->DidDrawAllLayers(frame);
+
+  bool start_ready_animations = draw_frame;
+  layer_tree_host_impl_->UpdateAnimationState(start_ready_animations);
+
+  // Check for a pending CompositeAndReadback.
+  if (drawing_for_readback) {
+    DCHECK(!swap_requested);
+    result.did_readback = false;
+    if (draw_frame && !layer_tree_host_impl_->IsContextLost()) {
+      layer_tree_host_impl_->Readback(readback_request_on_impl_thread_->pixels,
+                                      readback_request_on_impl_thread_->rect);
+      result.did_readback = true;
+    }
+    readback_request_on_impl_thread_->success = result.did_readback;
+    readback_request_on_impl_thread_->completion.Signal();
+    readback_request_on_impl_thread_ = NULL;
+  } else if (draw_frame) {
+    DCHECK(swap_requested);
+    result.did_swap = layer_tree_host_impl_->SwapBuffers(frame);
+
+    // We don't know if we have incomplete tiles if we didn't actually swap.
+    if (result.did_swap) {
+      DCHECK(!frame.has_no_damage);
+      SetSwapUsedIncompleteTileOnImplThread(frame.contains_incomplete_tile);
+    }
+  }
+
+  // Tell the main thread that the the newly-commited frame was drawn.
+  if (next_frame_is_newly_committed_frame_on_impl_thread_) {
+    next_frame_is_newly_committed_frame_on_impl_thread_ = false;
+    Proxy::MainThreadTaskRunner()->PostTask(
+        FROM_HERE,
+        base::Bind(&ThreadProxy::DidCommitAndDrawFrame, main_thread_weak_ptr_));
+  }
+
+  if (draw_frame) {
+    CheckOutputSurfaceStatusOnImplThread();
+
+    base::TimeDelta draw_duration = base::TimeTicks::HighResNow() - start_time;
+    draw_duration_history_.InsertSample(draw_duration);
+    base::TimeDelta draw_duration_overestimate;
+    base::TimeDelta draw_duration_underestimate;
+    if (draw_duration > draw_duration_estimate)
+      draw_duration_underestimate = draw_duration - draw_duration_estimate;
+    else
+      draw_duration_overestimate = draw_duration_estimate - draw_duration;
+    UMA_HISTOGRAM_CUSTOM_TIMES("Renderer.DrawDuration",
+                               draw_duration,
+                               base::TimeDelta::FromMilliseconds(1),
+                               base::TimeDelta::FromMilliseconds(100),
+                               50);
+    UMA_HISTOGRAM_CUSTOM_TIMES("Renderer.DrawDurationUnderestimate",
+                               draw_duration_underestimate,
+                               base::TimeDelta::FromMilliseconds(1),
+                               base::TimeDelta::FromMilliseconds(100),
+                               50);
+    UMA_HISTOGRAM_CUSTOM_TIMES("Renderer.DrawDurationOverestimate",
+                               draw_duration_overestimate,
+                               base::TimeDelta::FromMilliseconds(1),
+                               base::TimeDelta::FromMilliseconds(100),
+                               50);
+  }
+
+  return result;
+}
+
+
+.
+.
+.
+
+void TiledLayerImpl::AppendQuads(QuadSink* quad_sink,
+                                 AppendQuadsData* append_quads_data) {
+  DCHECK(tiler_);
+  DCHECK(!tiler_->has_empty_bounds());
+  DCHECK(!visible_content_rect().IsEmpty());
+  ...
+}
+```
