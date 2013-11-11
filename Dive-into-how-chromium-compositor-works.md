@@ -29,7 +29,9 @@ void ThreadProxy::BeginMainFrame(
  * Call the requestAnimationFrame callback
  * Perform any pending layout (namely, HTML layout)
  * Paint any layers that need to be painted (software rasterization)
-
+  // Paint layers!!!
+  bool updated = layer_tree_host_->UpdateLayers(queue.get());
+  ...
   {
     ...
     CompletionEvent completion;
@@ -148,6 +150,118 @@ void LayerTreeHost::FinishCommitOnImplThread(LayerTreeHostImpl* host_impl) {
     TreeSynchronizer::PushProperties(root_layer(), sync_tree->root_layer());
   }
   ...
+}
+
+```
+
+
+## Paint seq.
+
+```
+// on main
+void ThreadProxy::BeginMainFrame(
+    scoped_ptr<BeginMainFrameAndCommitState> begin_main_frame_state) {
+  ...
+  scoped_ptr<ResourceUpdateQueue> queue =
+      make_scoped_ptr(new ResourceUpdateQueue);
+
+  bool updated = layer_tree_host_->UpdateLayers(queue.get());
+  ...
+}
+
+bool LayerTreeHost::UpdateLayers(Layer* root_layer,
+                                 ResourceUpdateQueue* queue) {
+  ...
+  PaintLayerContents(
+      update_list, queue, &did_paint_content, &need_more_updates);
+  ...
+  return did_paint_content;
+}
+
+void LayerTreeHost::PaintLayerContents(
+    const RenderSurfaceLayerList& render_surface_layer_list,
+    ResourceUpdateQueue* queue,
+    bool* did_paint_content,
+    bool* need_more_updates) {
+  // PrioritizeTextures by occlusion, viewport and etc..
+  PrioritizeTextures(render_surface_layer_list,
+                     occlusion_tracker.overdraw_metrics());
+  ...
+  for (LayerIteratorType it) {
+   ...
+    if (it.represents_target_render_surface()) {
+      // PAINT Mask
+      PaintMasksForRenderSurface(
+          *it, queue, did_paint_content, need_more_updates);
+    } else if (it.represents_itself() && !it->draw_properties().skip_drawing) {
+      ...
+      // HERE!!!
+      *did_paint_content |= it->Update(queue, &occlusion_tracker);
+      *need_more_updates |= it->NeedMoreUpdates();
+    }
+
+    occlusion_tracker.LeaveLayer(it);
+  }
+  ...
+}
+
+bool ContentLayer::Update(ResourceUpdateQueue* queue,
+                          const OcclusionTracker* occlusion) {
+  {
+    base::AutoReset<bool> ignore_set_needs_commit(&ignore_set_needs_commit_,
+                                                  true);
+
+    CreateUpdaterIfNeeded();
+    UpdateCanUseLCDText();
+  }
+
+  bool updated = TiledLayer::Update(queue, occlusion);
+  return updated;
+}
+// or
+bool PictureLayer::Update(ResourceUpdateQueue* queue,
+                          const OcclusionTracker* occlusion) {
+  // Do not early-out of this function so that PicturePile::Update has a chance
+  // to record pictures due to changing visibility of this layer.
+
+  TRACE_EVENT1("cc", "PictureLayer::Update",
+               "source_frame_number",
+               layer_tree_host()->source_frame_number());
+
+  update_source_frame_number_ = layer_tree_host()->source_frame_number();
+  bool updated = Layer::Update(queue, occlusion);
+
+  pile_->Resize(paint_properties().bounds);
+
+  // Calling paint in WebKit can sometimes cause invalidations, so save
+  // off the invalidation prior to calling update.
+  pending_invalidation_.Swap(&pile_invalidation_);
+  pending_invalidation_.Clear();
+
+  gfx::Rect visible_layer_rect = gfx::ScaleToEnclosingRect(
+      visible_content_rect(), 1.f / contents_scale_x());
+  if (layer_tree_host()->settings().using_synchronous_renderer_compositor) {
+    // Workaround for http://crbug.com/235910 - to retain backwards compat
+    // the full page content must always be provided in the picture layer.
+    visible_layer_rect = gfx::Rect(bounds());
+  }
+  devtools_instrumentation::ScopedLayerTask paint_layer(
+      devtools_instrumentation::kPaintLayer, id());
+  updated |= pile_->Update(client_,
+                           SafeOpaqueBackgroundColor(),
+                           contents_opaque(),
+                           pile_invalidation_,
+                           visible_layer_rect,
+                           rendering_stats_instrumentation());
+  if (updated) {
+    SetNeedsPushProperties();
+  } else {
+    // If this invalidation did not affect the pile, then it can be cleared as
+    // an optimization.
+    pile_invalidation_.Clear();
+  }
+
+  return updated;
 }
 
 ```
