@@ -124,48 +124,27 @@ void ThreadProxy::ReadyToFinalizeTextureUpdates() {
 void ThreadProxy::ScheduledActionCommit() {
   TRACE_EVENT0("cc", "ThreadProxy::ScheduledActionCommit");
   DCHECK(IsImplThread());
-  DCHECK(commit_completion_event_on_impl_thread_);
-  DCHECK(current_resource_update_controller_on_impl_thread_);
-
-  // Complete all remaining texture updates.
-  current_resource_update_controller_on_impl_thread_->Finalize();
-  current_resource_update_controller_on_impl_thread_.reset();
-
-  inside_commit_ = true;
+  ...
   layer_tree_host_impl_->BeginCommit();
   layer_tree_host_->BeginCommitOnImplThread(layer_tree_host_impl_.get());
   layer_tree_host_->FinishCommitOnImplThread(layer_tree_host_impl_.get());
   layer_tree_host_impl_->CommitComplete();
-  inside_commit_ = false;
-
-  SetInputThrottledUntilCommitOnImplThread(false);
-
-  UpdateBackgroundAnimateTicking();
-
-  next_frame_is_newly_committed_frame_on_impl_thread_ = true;
-
-  if (layer_tree_host_->settings().impl_side_painting &&
-      commit_waits_for_activation_) {
-    // For some layer types in impl-side painting, the commit is held until
-    // the pending tree is activated.  It's also possible that the
-    // pending tree has already activated if there was no work to be done.
-    TRACE_EVENT_INSTANT0("cc", "HoldCommit", TRACE_EVENT_SCOPE_THREAD);
-    completion_event_for_commit_held_on_tree_activation_ =
-        commit_completion_event_on_impl_thread_;
-    commit_completion_event_on_impl_thread_ = NULL;
-  } else {
-    commit_completion_event_on_impl_thread_->Signal();
-    commit_completion_event_on_impl_thread_ = NULL;
-  }
-
-  commit_waits_for_activation_ = false;
-
-  commit_complete_time_ = base::TimeTicks::HighResNow();
-  begin_main_frame_to_commit_duration_history_.InsertSample(
-      commit_complete_time_ - begin_main_frame_sent_time_);
-
+  ...
   // SetVisible kicks off the next scheduler action, so this must be last.
   scheduler_on_impl_thread_->SetVisible(layer_tree_host_impl_->visible());
+}
+
+void LayerTreeHost::FinishCommitOnImplThread(LayerTreeHostImpl* host_impl) {
+  DCHECK(proxy_->IsImplThread());
+  ...
+  if (needs_full_tree_sync_)
+    sync_tree->SetRootLayer(TreeSynchronizer::SynchronizeTrees(
+        root_layer(), sync_tree->DetachLayerTree(), sync_tree));
+  {
+    TRACE_EVENT0("cc", "LayerTreeHost::PushProperties");
+    TreeSynchronizer::PushProperties(root_layer(), sync_tree->root_layer());
+  }
+  ...
 }
 
 ```
