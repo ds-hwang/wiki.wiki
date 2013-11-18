@@ -20,6 +20,9 @@
  * [BufferedInputRouter (Defunct)](https://docs.google.com/a/intel.com/document/d/1CAOBAiodu8HojJX7x5aTYZq0EORGmXZoNPxUhuToG_I/edit#heading=h.30fbj1j9p434)
 * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
 * [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
+* Hybrid Accelerated Rasterization
+ * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
+ * [Phase2](https://docs.google.com/a/intel.com/document/d/1ZWOgutW0RxsTj7oatw7W04sdv_AnKZnMt3z3KikoDQo/edit#heading=h.w4tmmds36w6q)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
