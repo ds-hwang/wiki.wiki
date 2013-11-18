@@ -33,7 +33,6 @@
 * [Compositing in Blink / WebCore](https://docs.google.com/presentation/d/1dDE5u76ZBIKmsqkWi2apx3BqV8HOcNf4xxBdyNywZR8/edit#slide=id.p)
 * [Autosizing Behavior Proposals](https://docs.google.com/a/intel.com/document/d/1ZDTJ--IX7qI5QuKMo6aItaZeRuRQajj4GEIB4bCNd-Y/edit)
 * [State of Fonts & International Layout in Blink](https://docs.google.com/document/d/10k5kK_9DAZFkHDK_tGgFiXzyvBu6uZFdPwxShIi5pTk/edit)
-* [Short term RenderObject::Paint() Improvements](https://docs.google.com/a/chromium.org/document/d/1XBs870vLhJaDRAenV8wWyLU6viPOc9-nrNMKHq8S89M/edit#)
 
 ### Done
 * [A Layer-based Solution for Fixed Position Elements and Scrollbars Under Pinch Zoom](https://docs.google.com/document/d/1KewSqexq4Pd99RUFB-yVoUIJocB1RDyQvcTLi9uOV8E/edit#heading=h.pz46bvwwfbf7)
@@ -41,3 +40,6 @@
 
 ## Skia
 * [Path Ops](https://docs.google.com/presentation/d/1UtkdHuq_OXjbRAf4z7pEN8N7qtOUSVmVjvVKChySOys/edit#slide=id.p)
+* Improve SkPicture perf
+ * [Short term RenderObject::Paint() Improvements](https://docs.google.com/a/chromium.org/document/d/1XBs870vLhJaDRAenV8wWyLU6viPOc9-nrNMKHq8S89M/edit#)
+ * [SkPicture Caching in Blink](https://docs.google.com/a/chromium.org/document/d/1ElXQH1hyDg-3b9VZ-7tGJb0AKkfjFFnGuEulRLLCfsU/edit#heading=h.9hq0c4uzy61o)
