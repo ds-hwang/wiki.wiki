@@ -30,6 +30,7 @@
 
 ## Blink
 * [The Future Design of Blink Compositing Updates](https://docs.google.com/document/d/16beTnE-ovImtDgNZElo7PR0VzNyz3zGuJFiGf1TMTiE/edit#heading=h.8yfxxrv2a8s4)
+ * [Patch Roadmap for Squashing](https://docs.google.com/a/intel.com/document/d/1eYVFvIO9JiXFXIPu1Dr7aAxX1uW5mCyhmW0ZDP4Ya98/edit)
 * [Compositing in Blink / WebCore](https://docs.google.com/presentation/d/1dDE5u76ZBIKmsqkWi2apx3BqV8HOcNf4xxBdyNywZR8/edit#slide=id.p)
 * [Autosizing Behavior Proposals](https://docs.google.com/a/intel.com/document/d/1ZDTJ--IX7qI5QuKMo6aItaZeRuRQajj4GEIB4bCNd-Y/edit)
 * [State of Fonts & International Layout in Blink](https://docs.google.com/document/d/10k5kK_9DAZFkHDK_tGgFiXzyvBu6uZFdPwxShIi5pTk/edit)
