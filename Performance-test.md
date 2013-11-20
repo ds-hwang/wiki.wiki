@@ -2,7 +2,7 @@
 ## telemetry test
 * [Telemetry: Run Benchmarks Locally](http://www.chromium.org/developers/telemetry/run_locally#TOC-Commands-to-Run-Benchmarks)
  * `> tools/perf/run_measurement --browser=canary smoothness tools/perf/page_sets/top_25.json`
- * only googler can run above instruction. but don't worry, you can do it locally.
+ * only googler can run above instruction. but don't worry, you can do it locally. see below.
 * [Permission error when running telemetry test](https://groups.google.com/a/chromium.org/forum/#!topic/chromium-dev/7EmH-pb7IA4)
  * you can mirror `> tools/perf/record_wpr tools/perf/page_sets/top_25.json`
  * however, currently, only googler can do it.
