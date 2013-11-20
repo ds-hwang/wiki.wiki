@@ -170,3 +170,43 @@ ui::EventType GetTouchEventType(const base::NativeEvent& native_event) {
   return ui::ET_UNKNOWN;
 }
 ```
+
+# Gesture
+```
+ui::GestureSequence::ProcessTouchEventForGesture()
+ui::GestureRecognizerImpl::ProcessTouchEventForGesture()
+aura::RootWindow::ProcessedTouchEvent()
+content::RenderWidgetHostViewAura::ProcessAckedTouchEvent()
+content::RenderWidgetHostImpl::OnTouchEventAck()
+content::ImmediateInputRouter::OnTouchEventAck()
+content::TouchEventQueue::PopTouchEventToClient()
+content::TouchEventQueue::ProcessTouchAck()
+content::ImmediateInputRouter::ProcessInputEventAck()
+content::ImmediateInputRouter::OnInputEventAck()
+content::ImmediateInputRouter::OnMessageReceived()
+content::RenderWidgetHostImpl::OnMessageReceived()
+content::RenderViewHostImpl::OnMessageReceived()
+content::RenderProcessHostImpl::OnMessageReceived()
+IPC::ChannelProxy::Context::OnDispatchMessage()
+base::internal::Invoker<>::Run()
+base::MessageLoop::RunTask()
+base::MessageLoop::DeferOrRunPendingTask()
+base::MessageLoop::DoWork()
+base::MessagePumpGlib::HandleDispatch()
+base::(anonymous namespace)::WorkSourceDispatch()
+g_main_context_dispatch
+g_main_context_iterate.clone.5
+g_main_context_iteration
+base::MessagePumpGlib::RunWithDispatcher()
+base::MessagePumpGlib::Run()
+base::MessageLoop::RunInternal()
+base::RunLoop::Run()
+content::BrowserMainLoop::MainMessageLoopRun()
+content::BrowserMainLoop::RunMainMessageLoopParts()
+content::BrowserMainRunnerImpl::Run()
+content::BrowserMain()
+content::RunNamedProcessTypeMain()
+content::ContentMainRunnerImpl::Run()
+content::ContentMain()
+main
+```
