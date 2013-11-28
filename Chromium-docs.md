@@ -47,3 +47,6 @@
 
 ## Mozilla
 * [Gralloc](https://wiki.mozilla.org/Platform/GFX/Gralloc)
+
+## OpenGL
+* [GL NV Path Rendering](http://developer.download.nvidia.com/assets/gamedev/files/GL_NV_path_rendering.txt)
