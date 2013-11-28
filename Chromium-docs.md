@@ -44,3 +44,6 @@
 * Improve SkPicture perf
  * [Short term RenderObject::Paint() Improvements](https://docs.google.com/a/chromium.org/document/d/1XBs870vLhJaDRAenV8wWyLU6viPOc9-nrNMKHq8S89M/edit#)
  * [SkPicture Caching in Blink](https://docs.google.com/a/chromium.org/document/d/1ElXQH1hyDg-3b9VZ-7tGJb0AKkfjFFnGuEulRLLCfsU/edit#heading=h.9hq0c4uzy61o)
+
+## Mozilla
+* [Gralloc](https://wiki.mozilla.org/Platform/GFX/Gralloc)
