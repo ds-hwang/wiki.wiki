@@ -60,6 +60,10 @@ ScalingTests/TabCapturePerformanceTest.
   Performance/5
 ```
 
+## Frame rate test
+* http://www.chromium.org/developers/testing/frame-rate-test
+
+
 # Chrome Performance Dashboard
 * chromium perf bot measures performance
 * [Chrome Performance Dashboard](https://chromeperf.appspot.com/report?masters=ChromiumPerf&bots=linux-release&tests=cc_perftests%2F10_10_layer_tree&rev=235280&checked=core)
