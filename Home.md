@@ -6,7 +6,7 @@
 * [[Chromium docs]]
 
 ## Blink
-* [[Blink Compositor and Animations]]
+
 
 ## Android
 * [[Clank (a.k.a chrome for android) vs Android Webview based on Chromium vs Aura]]
@@ -19,3 +19,7 @@
 
 ## Others
 * [[Fight proxy]]
+
+## WorkingNote
+* [[Blink Compositor and Animations]]
+* [[Input event handler]]
