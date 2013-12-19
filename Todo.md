@@ -20,7 +20,7 @@ apitrace: tracing to /media/dshwang/ExtHDD/exthdd/practices/egl/samples/eglretra
 error: unavailable function glXGetProcAddressARB
 ```
 
- * tizen fail
+* tizen fail
 ```
 sh-4.1# ./apitrace/apitrace trace --api egl ./xwalk/xwalk ./aquarium/aquarium.html --no-sandbox --in-process-gpu --temp-profile
 apitrace: loaded
