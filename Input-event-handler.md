@@ -1,4 +1,48 @@
-# event thread
+# Browser process
+* receive events
+```
+base::debug::StackTrace::StackTrace()
+content::InputRouterImpl::SimulateTouchGestureWithMouse()
+content::InputRouterImpl::SendMouseEvent()
+content::RenderWidgetHostImpl::ForwardMouseEventWithLatencyInfo()
+content::RenderWidgetHostImpl::ForwardMouseEvent()
+content::RenderViewHostImpl::ForwardMouseEvent()
+content::RenderWidgetHostViewAura::OnMouseEvent()
+ui::EventTarget::OnEvent()
+ui::EventDispatcher::DispatchEvent()
+ui::EventDispatcher::ProcessEvent()
+ui::EventDispatcherDelegate::DispatchEventToTarget()
+ui::EventDispatcherDelegate::DispatchEvent()
+aura::RootWindow::DispatchMouseEventToTarget()
+aura::RootWindow::DispatchMouseEventImpl()
+aura::RootWindow::OnHostMouseEventImpl()
+aura::RootWindow::OnHostMouseEvent()
+views::DesktopRootWindowHostX11::Dispatch()
+base::MessagePumpX11::Dispatch()
+base::MessagePumpX11::ProcessXEvent()
+base::MessagePumpX11::DispatchXEvents()
+base::(anonymous namespace)::XSourceDispatch()
+g_main_context_dispatch
+<unknown>
+g_main_context_iteration
+base::MessagePumpGlib::RunWithDispatcher()
+base::MessageLoop::RunInternal()
+base::RunLoop::Run()
+content::BrowserMainLoop::MainMessageLoopRun()
+content::BrowserMainLoop::RunMainMessageLoopParts()
+content::BrowserMainRunnerImpl::Run()
+ShellBrowserMain()
+content::ShellMainDelegate::RunProcess()
+content::RunNamedProcessTypeMain()
+content::ContentMainRunnerImpl::Run()
+content::ContentMain()
+main
+__libc_start_main
+```
+
+# Render process
+## event thread
+
 * receive events
 ```
 content::InputEventFilter::OnMessageReceived()
@@ -19,8 +63,8 @@ base::(anonymous namespace)::ThreadFunc()
 start_thread
 ```
 
-# impl thread
-## pinch simulation
+## impl thread
+### pinch simulation
 * --force-compositing-mode --enable-threaded-compositing --simulate-touch-screen-with-mouse --enable-pinch
 ```
 cc::LayerTreeHostImpl::ScrollBegin()
@@ -40,7 +84,7 @@ base::(anonymous namespace)::ThreadFunc()
 start_thread
 ```
 
-# XI2.1 pinch zoom in tizen
+### XI2.1 pinch zoom in tizen
 * same to above, but more detail.
 ```
 [0515/125850:FATAL:layer_tree_host_impl.cc(1956)] Check failed: !CurrentlyScrollingLayer().
