@@ -216,6 +216,11 @@
 ```
 
 ### delegated rendering
+
+
+
+
+
 ```
 r: webgl i [25521:25521:0103/165037:355404572169:.cc(3761)] INSERT sync_point:38 pid:25521
 prepare tex:65 sync:38
