@@ -277,9 +277,9 @@ r: a2dc i [7797:7797:0107/180346:705393643985:.cc(3761)] INSERT sync_point:512 p
 prepare 512
 r: deleg i [7797:7808:0107/180346:705393644533:.cc(3761)] INSERT sync_point:513 pid:7797
 b: a2dc w [7774:7774:0107/180346:705393644931:.h(1743)] WAIT sync_point:512 pid:7774
-b: deleg-r i [7774:7774:0107/180346:705393645074:.cc(3761)] INSERT sync_point:514 pid:7774
+b: comp i [7774:7774:0107/180346:705393645074:.cc(3761)] INSERT sync_point:514 pid:7774
 release 514
-r: deleg w [7797:7797:0107/180346:705393660405:.h(1743)] WAIT sync_point:514 pid:7797
+r: comp w [7797:7797:0107/180346:705393660405:.h(1743)] WAIT sync_point:514 pid:7797
 ```
 
 * a2dc notify texture ready to compositor.
@@ -340,7 +340,7 @@ r: deleg w [7797:7797:0107/180346:705393660405:.h(1743)] WAIT sync_point:514 pid
  [0x7fa2ad9dede5] __libc_start_main
 ```
 
- * browser::delegated-reverse insert sync point
+ * browser::compositor insert sync point
 ```
  [0x7f90096d8978] gpu::gles2::GLES2Implementation::InsertSyncPointCHROMIUM()
  [0x7f90138efed8] cc::ResourceProvider::DeleteAndReturnUnusedResourcesToChild()
@@ -364,7 +364,7 @@ r: deleg w [7797:7797:0107/180346:705393660405:.h(1743)] WAIT sync_point:514 pid
  [0x7f900e0b7de5] __libc_start_main
 ```
 
- * renderer::delegated-reverse wait sync point
+ * renderer::compositor wait sync point
 ```
  [0x7f20ab074a02] gpu::gles2::GLES2Implementation::WaitSyncPointCHROMIUM()
  [0x7f20b4956b7d] WebCore::Canvas2DLayerBridge::prepareMailbox()
