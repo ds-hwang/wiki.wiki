@@ -113,6 +113,16 @@
 
 ## sync point
 ### direct rendering
+```
+r: a2dc i INSERT sync_point:330 pid:8234
+prepare 330
+r: comp i INSERT sync_point:331 pid:8234
+release 331
+r: a2dc w WAIT sync_point:330 pid:8234
+b: aura i INSERT sync_point:332 pid:8212
+r: comp w WAIT sync_point:331 pid:8234
+```
+
 * webgl (or a2dc) notify texture ready to compositor.
  * insert
 ```
@@ -215,9 +225,162 @@
  [0x7f25a26aede5] __libc_start_main
 ```
 
+* Optional: browser(Aura) notify DidCommit to RenderWidgetHostViewAura::OnSwapCompositorFrame()
+ * insert
+```
+ [0x7fbad5304978] gpu::gles2::GLES2Implementation::InsertSyncPointCHROMIUM()
+ [0x7fbadaedadfc] content::GpuProcessTransportFactory::InsertSyncPoint()
+ [0x7fbadb14863b] content::(anonymous namespace)::AcknowledgeBufferForGpu()
+ [0x7fbadb14844d] base::internal::Invoker<>::Run()
+ [0x7fbadb14c5f6] content::RenderWidgetHostViewAura::RunOnCommitCallbacks()
+ [0x7fbadb14c655] content::RenderWidgetHostViewAura::OnCompositingDidCommit()
+ [0x7fbad5e7dc32] ui::Compositor::DidCommit()
+ [0x7fbadf575385] cc::SingleThreadProxy::DoCommit()
+ [0x7fbadf5758e8] cc::SingleThreadProxy::CommitAndComposite()
+ [0x7fbadf575aed] cc::SingleThreadProxy::CompositeImmediately()
+ [0x7fbad5e8012a] ui::Compositor::Draw()
+ [0x7fbadf6b8c18] base::MessageLoop::RunTask()
+ ...
+ [0x7fbad9ce3de5] __libc_start_main
+```
+ * wait
+ * Only MailboxCompositorOutputSurface DO wait.
+```
+void CompositorOutputSurface::SwapBuffers(cc::CompositorFrame* frame) {
+  if (use_swap_compositor_frame_message_) {
+    Send(new ViewHostMsg_SwapCompositorFrame(routing_id_,
+                                             output_surface_id_,
+                                             *frame));
+    DidSwapBuffers();
+    return;
+  }
+  ...
+}
+
+void RenderWidgetHostViewAura::OnSwapCompositorFrame(
+    uint32 output_surface_id,
+    scoped_ptr<cc::CompositorFrame> frame) {
+  ...
+  if (frame->delegated_frame_data) {
+    ...
+    return;
+  }
+  ...
+  factory->WaitSyncPoint(frame->gl_frame_data->sync_point);
+  ...
+}
+```
+
 ### delegated rendering
+```
+r: a2dc i [7797:7797:0107/180346:705393643985:.cc(3761)] INSERT sync_point:512 pid:7797
+prepare 512
+r: deleg i [7797:7808:0107/180346:705393644533:.cc(3761)] INSERT sync_point:513 pid:7797
+b: a2dc w [7774:7774:0107/180346:705393644931:.h(1743)] WAIT sync_point:512 pid:7774
+b: deleg-r i [7774:7774:0107/180346:705393645074:.cc(3761)] INSERT sync_point:514 pid:7774
+release 514
+r: deleg w [7797:7797:0107/180346:705393660405:.h(1743)] WAIT sync_point:514 pid:7797
+```
 
+* a2dc notify texture ready to compositor.
+ * renderer::a2dc insert sync point
+```
+ [0x7f1fc48a8978] gpu::gles2::GLES2Implementation::InsertSyncPointCHROMIUM()
+ [0x7f1fce18aa84] WebCore::Canvas2DLayerBridge::prepareMailbox()
+ [0x7f1fc6b32b51] webkit::WebExternalTextureLayerImpl::PrepareTextureMailbox()
+ [0x7f1fcea56409] cc::TextureLayer::Update()
+ [0x7f1fceaf140c] cc::LayerTreeHost::PaintLayerContents()
+ [0x7f1fceaf1877] cc::LayerTreeHost::UpdateLayers()
+ [0x7f1fceaf2588] cc::LayerTreeHost::UpdateLayers()
+ [0x7f1fceb2356e] cc::ThreadProxy::BeginMainFrame()
+ [0x7f1fceb26fe8] base::internal::RunnableAdapter<>::Run()
+ [0x7f1fceb27095] base::internal::InvokeHelper<>::MakeItSo()
+ [0x7f1fceb27135] base::internal::Invoker<>::Run()
+ [0x7f1fcec5cc18] base::MessageLoop::RunTask()
+ ...
+ [0x7f1fc9287de5] __libc_start_main
+```
 
+ * renderer::delegated insert sync point : USELESS
+```
+ [0x7f1fc48a8978] gpu::gles2::GLES2Implementation::InsertSyncPointCHROMIUM()
+ [0x7f1fceabce4a] cc::ResourceProvider::PrepareSendToParent()
+ [0x7f1fcea606e0] cc::DelegatingRenderer::DrawFrame()
+ [0x7f1fceb09488] cc::LayerTreeHostImpl::DrawLayers()
+ [0x7f1fceb2472e] cc::ThreadProxy::DrawSwapReadbackInternal()
+ [0x7f1fceb2530f] cc::ThreadProxy::ScheduledActionDrawAndSwapIfPossible()
+ [0x7f1fceadc5d2] cc::Scheduler::DrawAndSwapIfPossible()
+ [0x7f1fceadd2a8] cc::Scheduler::ProcessScheduledActions()
+ [0x7f1fceadd5c9] cc::Scheduler::OnBeginImplFrameDeadline()
+ [0x7f1fcec5cc18] base::MessageLoop::RunTask()
+ ...
+ [0x7f1fc93609cd] clone
+```
+
+ * browser::a2dc wait sync point
+```
+ [0x7fa2a8fffa02] gpu::gles2::GLES2Implementation::WaitSyncPointCHROMIUM()
+ [0x7fa2b3218f4e] cc::ResourceProvider::ReceiveFromChild()
+ [0x7fa2b318cce9] cc::DelegatedRendererLayerImpl::SetFrameData()
+ [0x7fa2b31898c7] cc::DelegatedRendererLayer::PushPropertiesTo()
+ [0x7fa2b327e987] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7fa2b327e8ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7fa2b327e8ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7fa2b327e8ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7fa2b327e8ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7fa2b327e8ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7fa2b327ea17] cc::TreeSynchronizer::PushProperties()
+ [0x7fa2b32474cf] cc::LayerTreeHost::FinishCommitOnImplThread()
+ [0x7fa2b327033b] cc::SingleThreadProxy::DoCommit()
+ [0x7fa2b32708e8] cc::SingleThreadProxy::CommitAndComposite()
+ [0x7fa2b3270aed] cc::SingleThreadProxy::CompositeImmediately()
+ [0x7fa2a9b7b12a] ui::Compositor::Draw()
+ [0x7fa2b33b3c18] base::MessageLoop::RunTask()
+ ...
+ [0x7fa2ad9dede5] __libc_start_main
+```
+
+ * browser::delegated-reverse insert sync point
+```
+ [0x7f90096d8978] gpu::gles2::GLES2Implementation::InsertSyncPointCHROMIUM()
+ [0x7f90138efed8] cc::ResourceProvider::DeleteAndReturnUnusedResourcesToChild()
+ [0x7f90138f0751] cc::ResourceProvider::DeclareUsedResourcesFromChild()
+ [0x7f9013865ed5] cc::DelegatedRendererLayerImpl::SetFrameData()
+ [0x7f90138628c7] cc::DelegatedRendererLayer::PushPropertiesTo()
+ [0x7f9013957987] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7f90139578ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7f90139578ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7f90139578ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7f90139578ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7f90139578ca] cc::TreeSynchronizer::PushPropertiesInternal<>()
+ [0x7f9013957a17] cc::TreeSynchronizer::PushProperties()
+ [0x7f90139204cf] cc::LayerTreeHost::FinishCommitOnImplThread()
+ [0x7f901394933b] cc::SingleThreadProxy::DoCommit()
+ [0x7f90139498e8] cc::SingleThreadProxy::CommitAndComposite()
+ [0x7f9013949aed] cc::SingleThreadProxy::CompositeImmediately()
+ [0x7f900a25412a] ui::Compositor::Draw()
+ [0x7f9013a8cc18] base::MessageLoop::RunTask()
+ ...
+ [0x7f900e0b7de5] __libc_start_main
+```
+
+ * renderer::delegated-reverse wait sync point
+```
+ [0x7f20ab074a02] gpu::gles2::GLES2Implementation::WaitSyncPointCHROMIUM()
+ [0x7f20b4956b7d] WebCore::Canvas2DLayerBridge::prepareMailbox()
+ [0x7f20ad2feb51] webkit::WebExternalTextureLayerImpl::PrepareTextureMailbox()
+ [0x7f20b5222409] cc::TextureLayer::Update()
+ [0x7f20b52bd40c] cc::LayerTreeHost::PaintLayerContents()
+ [0x7f20b52bd877] cc::LayerTreeHost::UpdateLayers()
+ [0x7f20b52be588] cc::LayerTreeHost::UpdateLayers()
+ [0x7f20b52ef56e] cc::ThreadProxy::BeginMainFrame()
+ [0x7f20b52f2fe8] base::internal::RunnableAdapter<>::Run()
+ [0x7f20b52f3095] base::internal::InvokeHelper<>::MakeItSo()
+ [0x7f20b52f3135] base::internal::Invoker<>::Run()
+ [0x7f20b5428c18] base::MessageLoop::RunTask()
+ ...
+ [0x7f20afa53de5] __libc_start_main
+```
 
 
 
