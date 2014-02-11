@@ -1,9 +1,10 @@
 * register
 ```
- base::debug::StackTrace::StackTrace()
  content::RenderWidgetHostViewAura::CopyFromCompositingSurface()
  content::RenderWidgetHostImpl::CopyFromBackingStore()
  content::NavigationEntryScreenshotManager::TakeScreenshotImpl()
+ content::NavigationControllerImpl::TakeScreenshot()
+ content::WebContentsImpl::DidNavigate()
  content::RenderViewHostImpl::OnNavigate()
  _ZN7content18RenderViewHostImpl17OnMessageReceivedERKN3IPC7MessageE.part.340
  _ZN7content21RenderProcessHostImpl17OnMessageReceivedERKN3IPC7MessageE.part.199
