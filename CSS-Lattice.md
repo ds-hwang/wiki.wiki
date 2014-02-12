@@ -25,12 +25,12 @@
 #particles {
   lattice: 40 40;
   lattice-attach: attach;
-  lattice-entries: entry(1, 1, matrix(1,0,2,0,1,3)) entry(1, 2, scale(2, 3));
+  lattice-entries: entry(0, 0, (0.1,0.1,0), (0.2,0.1,0), (0.1,0.3,0)) entry(0, 1, (0.2,0.1,0), (0.3,0.1,0), (0.2,0.3,0));
   transition: lattice-entries ease-in-out 2s;
 }
 
 #particles:hover {
-  lattice-entries: entry(1, 1, matrix(1,0,0,0,2,3)) entry(1, 2, scale(4, 3));
+  lattice-entries: entry(0, 0, (0.1,0.2,0.2), (0.2,0.1,-0.1), (0.1,0.3,0)) entry(0, 1, (0.2,0.3,0), (0.3,0.2,0.2), (0.2,0.4,0));
 }
 </style>
 </head>
