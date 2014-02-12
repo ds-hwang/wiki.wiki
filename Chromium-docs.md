@@ -53,18 +53,5 @@
 ## Mozilla
 * [Gralloc](https://wiki.mozilla.org/Platform/GFX/Gralloc)
 
-## Adobe
-* CSS Shader
- * [blink-dev : Intent to Implement: CSS Custom Filters (aka CSS Shaders)](https://groups.google.com/a/chromium.org/forum/?fromgroups=#!topic/blink-dev/cl05kpmPTRs)
- * [Filter Effects Module Level 1](https://dvcs.w3.org/hg/FXTF/raw-file/tip/filters/index.html#custom-filter)
- * [Introducing CSS shaders: Cinematic effects for the web](http://www.adobe.com/devnet/html5/articles/css-shaders.html)
- * [Getting started with CSS custom filters](http://alteredqualia.com/css-shaders/article/)
- * [Custom Filters Implementation Proposal in Chromium](https://docs.google.com/a/intel.com/document/d/1plAtevLg4179nEP32oOjeGI9SDxaGfy1TgnBPpPR2-c/edit)
- * [CSS Custom Filters Shader Validation and Rewriting](https://docs.google.com/a/intel.com/document/d/1Iq1-q3rTyOjVJA0hLp8GQDKgFTdSoLeF_5QhcWvEGTg/edit#heading=h.eejzm8x1ha1f)
- * [CSS Custom Filters Concerns and Resolutions for the Chromium Implementation](https://docs.google.com/a/intel.com/document/d/1qDGmAIXdShzO7J9o6_lrCENGgkq-gKWcOiGqERppHCo/edit)
- * [Shader Control Flow Analysis](https://code.google.com/p/mvujovic/wiki/ShaderControlFlowAnalysis)
- * [CSS Shaders Security](http://www.w3.org/Graphics/fx/wiki/CSS_Shaders_Security)
-
-
 ## OpenGL
 * [GL NV Path Rendering](http://developer.download.nvidia.com/assets/gamedev/files/GL_NV_path_rendering.txt)
