@@ -27,6 +27,7 @@
   lattice-attach: attach;
   lattice-entries: entry(0, 0, (0.1,0.1,0), (0.2,0.1,0), (0.1,0.3,0)) entry(0, 1, (0.2,0.1,0), (0.3,0.1,0), (0.2,0.3,0));
   transition: lattice-entries ease-in-out 2s;
+  backface-visibility: hidden;
 }
 
 #particles:hover {
