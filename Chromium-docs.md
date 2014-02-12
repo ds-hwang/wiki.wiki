@@ -38,6 +38,11 @@
 ### Done
 * [A Layer-based Solution for Fixed Position Elements and Scrollbars Under Pinch Zoom](https://docs.google.com/document/d/1KewSqexq4Pd99RUFB-yVoUIJocB1RDyQvcTLi9uOV8E/edit#heading=h.pz46bvwwfbf7)
 * [High-DPI, Subpixel Text Positioning, Hinting](https://docs.google.com/document/d/1wpzgGMqXgit6FBVaO76epnnFC_rQPdVKswrDQWyqO1M/edit#heading=h.bjsw53t8jqke)
+* [Inflating Animation and Scrolling Bounds](https://docs.google.com/a/intel.com/document/d/11z382olEzbtTRa2J-QL433DMQV-uucT6Dh4vXr2FK8A/edit#)
+* [Scrolling: How are we doing today?](https://docs.google.com/a/intel.com/document/d/19oq5ARkUqp5F4OeWIa7qxHTsPef2x17Br8bMVz4jkI4/edit)
+* [Improving JavaScript-driven CSS Transition Chaining](https://docs.google.com/a/intel.com/document/d/1xoKuAD98bq2nIbziW-EKMXFPQlaTt8qBVRBi9fInS7Q/edit#heading=h.mf995qkli9bj)
+* [Video Shutdown Paths](https://docs.google.com/a/intel.com/document/d/1rq0NfYG_cHUSLF9Gl_YmMsWEbvwRf-vPNL0CqXZtTfc/edit#heading=h.8lwplouqnhc6)
+* [Design Doc: Responding to Low VRAM Situations in Chromium](https://docs.google.com/a/intel.com/document/d/1uqPJof84dhw6WGcdZKmUGwbYa89ZEy4xKSGLTMNW07k/edit)
 
 ## Skia
 * [Path Ops](https://docs.google.com/presentation/d/1UtkdHuq_OXjbRAf4z7pEN8N7qtOUSVmVjvVKChySOys/edit#slide=id.p)
@@ -47,6 +52,18 @@
 
 ## Mozilla
 * [Gralloc](https://wiki.mozilla.org/Platform/GFX/Gralloc)
+
+## Adobe
+* CSS Shader
+ * [blink-dev : Intent to Implement: CSS Custom Filters (aka CSS Shaders)](https://groups.google.com/a/chromium.org/forum/?fromgroups=#!topic/blink-dev/cl05kpmPTRs)
+ * [Filter Effects Module Level 1](https://dvcs.w3.org/hg/FXTF/raw-file/tip/filters/index.html#custom-filter)
+ * [Custom Filters Implementation Proposal in Chromium](https://docs.google.com/a/intel.com/document/d/1plAtevLg4179nEP32oOjeGI9SDxaGfy1TgnBPpPR2-c/edit)
+ * [CSS Custom Filters Shader Validation and Rewriting](https://docs.google.com/a/intel.com/document/d/1Iq1-q3rTyOjVJA0hLp8GQDKgFTdSoLeF_5QhcWvEGTg/edit#heading=h.eejzm8x1ha1f)
+ * [CSS Custom Filters Concerns and Resolutions for the Chromium Implementation](https://docs.google.com/a/intel.com/document/d/1qDGmAIXdShzO7J9o6_lrCENGgkq-gKWcOiGqERppHCo/edit)
+ * [Shader Control Flow Analysis](https://code.google.com/p/mvujovic/wiki/ShaderControlFlowAnalysis)
+ * [CSS Shaders Security](http://www.w3.org/Graphics/fx/wiki/CSS_Shaders_Security)
+
+
 
 ## OpenGL
 * [GL NV Path Rendering](http://developer.download.nvidia.com/assets/gamedev/files/GL_NV_path_rendering.txt)
