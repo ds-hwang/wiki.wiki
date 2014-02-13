@@ -17,6 +17,70 @@
 * however, trivial transform animation can be done in cc.
 
 ## expected example
+### CSS Vertex filter
+```
+<html>
+<head>                                                      
+    ...   
+<style>
+#shaded {
+    filter: vertex(url('wobble.asm')                               /* wobble effect */
+                   40 40,                                         /* mesh lines/cols */
+                   amplitude 60,                                  /* wobble strength */
+                   amount 0.0);                                   /* effect amount */
+    transition: filter ease-in-out 2s;
+    ...;
+}
+
+#shaded:hover {
+    filter: vertex(url('wobble.asm')
+                   40 40, 
+                   amplitude 60, 
+                   amount 1.0);
+}
+</style>
+</head>
+<body>
+    <div id="shaded">
+        <div id="multi-col">
+            <h2>The Creative Web</h2>
+            <!-- Same as previous example -->
+        </div>
+    </div>
+</body>
+</html>
+```
+* asm source
+```
+void wobble(stdlib, a_position, amplitude, amount) {
+    "use asm";
+    const float rotate = 20.0;
+    vec4 pos = vec4(a_position, 1.0);
+
+    float r = 1.0 - abs((amount - 0.5) / 0.5);
+    float a = r * rotate * PI / 180.0;
+
+    mat4 rotateX(float a) {...}
+    mat4 rotateY(float a) {...}
+    mat4 rotateZ(float a) {...}
+
+    mat4 rotX = rotateX(a);
+    mat4 rotY = rotateY(a / 4.0);
+    mat4 rotZ = rotateZ(a / 8.0);
+
+    float dx = 0.01 * cos(3.0 * PI * (pos.x + amount)) * r;
+    float dy = 0.01 * cos(3.0 * PI * (pos.y + amount)) * r;
+    float dz = 0.1 * cos(3.0 * PI * (pos.x + pos.y + amount)) * r;
+
+    pos.x += dx;
+    pos.y += dy;
+    pos.z += dz;
+
+    return rotZ * rotY * rotX * pos;
+}
+```
+
+### CSS Lattice
 ```
 <html>
 <head>                                                      
