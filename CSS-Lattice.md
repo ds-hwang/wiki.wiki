@@ -18,6 +18,7 @@
 
 ## expected example
 ### CSS Vertex filter
+* asm is executed in RAF in isolate javascript context in main thread.
 ```
 <html>
 <head>                                                      
