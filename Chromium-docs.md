@@ -39,6 +39,7 @@
 * [A Layer-based Solution for Fixed Position Elements and Scrollbars Under Pinch Zoom](https://docs.google.com/document/d/1KewSqexq4Pd99RUFB-yVoUIJocB1RDyQvcTLi9uOV8E/edit#heading=h.pz46bvwwfbf7)
 * [High-DPI, Subpixel Text Positioning, Hinting](https://docs.google.com/document/d/1wpzgGMqXgit6FBVaO76epnnFC_rQPdVKswrDQWyqO1M/edit#heading=h.bjsw53t8jqke)
 * [Inflating Animation and Scrolling Bounds](https://docs.google.com/a/intel.com/document/d/11z382olEzbtTRa2J-QL433DMQV-uucT6Dh4vXr2FK8A/edit#)
+* [Accelerated overflow scrolling](https://docs.google.com/a/intel.com/document/d/1Ln57_v6_4RmuuvtWnpsfBOUeDFrPsYNFW13dwuQ8UD8/edit)
 * [Scrolling: How are we doing today?](https://docs.google.com/a/intel.com/document/d/19oq5ARkUqp5F4OeWIa7qxHTsPef2x17Br8bMVz4jkI4/edit)
 * [Improving JavaScript-driven CSS Transition Chaining](https://docs.google.com/a/intel.com/document/d/1xoKuAD98bq2nIbziW-EKMXFPQlaTt8qBVRBi9fInS7Q/edit#heading=h.mf995qkli9bj)
 * [Video Shutdown Paths](https://docs.google.com/a/intel.com/document/d/1rq0NfYG_cHUSLF9Gl_YmMsWEbvwRf-vPNL0CqXZtTfc/edit#heading=h.8lwplouqnhc6)
