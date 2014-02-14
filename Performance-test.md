@@ -72,7 +72,7 @@ ScalingTests/TabCapturePerformanceTest.
 # Let's run perf test locally.
 * blink_perf
  * run all `> tools/perf/run_measurement  blink_perf third_party/WebKit/PerformanceTests/`
- * run single test `> tools/perf/run_measurement  blink_perf third_party/WebKit/PerformanceTests/Canvas/draw-dynamic-webgl-to-hw-accelerated-canvas-2d.html`
+ * run single test `> tools/perf/run_measurement  blink_perf --browser=content-shell-release third_party/WebKit/PerformanceTests/Canvas/draw-dynamic-webgl-to-hw-accelerated-canvas-2d.html`
 * cc_perftests
  * all `> ./out/Release/cc_perftests`
  * some `> ./out/Release/cc_perftests --gtest_filter="LayerTreeHostPerfTestJsonReader.*"`
