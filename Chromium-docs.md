@@ -23,6 +23,8 @@
 * Hybrid Accelerated Rasterization
  * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
  * [Phase2](https://docs.google.com/a/intel.com/document/d/1ZWOgutW0RxsTj7oatw7W04sdv_AnKZnMt3z3KikoDQo/edit#heading=h.w4tmmds36w6q)
+* [Zero-Copy Design](https://docs.google.com/a/intel.com/drawings/d/1lNiHCdW4057Ke_0GNhtlmDjAKo9do7HXe_dbVWktasg/edit?pli=1)
+* [Tile Prioritization Design](https://docs.google.com/a/intel.com/document/d/1tkwOlSlXiR320dFufuA_M-RF9L5LxFWmZFg5oW35rZk/edit#heading=h.9xrmglkazq29)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
