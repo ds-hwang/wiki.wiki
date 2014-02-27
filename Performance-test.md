@@ -6,6 +6,8 @@
 * [Permission error when running telemetry test](https://groups.google.com/a/chromium.org/forum/#!topic/chromium-dev/7EmH-pb7IA4)
  * you can mirror `> tools/perf/record_wpr tools/perf/page_sets/top_25.json`
  * however, currently, only googler can do it.
+* So all you can do is to use live sites
+ * `> tools/perf/run_measurement --browser=content-shell-release smoothness tools/perf/page_sets/top_25.json --allow-live-sites`
 
 ## perf test
 * [Browser Tests](http://www.chromium.org/developers/testing/browser-tests)
