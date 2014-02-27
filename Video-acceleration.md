@@ -41,10 +41,11 @@ __libc_start_main
 
 * media thread in render process
 ```
-content::CommandBufferProxyImpl::CreateVideoDecoder()
+content::GpuVideoDecodeAcceleratorHost::GpuVideoDecodeAcceleratorHost()
+content::CommandBufferProxyImpl::CreateVideoDecoder() // Send GpuCommandBufferMsg_CreateVideoDecoder to gpu process
 content::GpuChannelHost::CreateVideoDecoder()
 content::RendererGpuVideoAcceleratorFactories::CreateVideoDecodeAccelerator()
-media::GpuVideoDecoder::Initialize()
+media::GpuVideoDecoder::Initialize() // own vda_ as GpuVideoDecodeAcceleratorHost
 media::DecoderSelector<>::DoInitializeDecoder()
 media::DecoderSelector<>::InitializeDecoder()
 media::DecoderSelector<>::SelectDecoder()
