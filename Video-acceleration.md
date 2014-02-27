@@ -95,14 +95,14 @@ __libc_start_main
 * `export GYP_DEFINES='proprietary_codecs=1 ffmpeg_branding=Chrome'`
 * add following patch
 ```
-commit 831fd149761b59b77d334a2970fb1a6b1d7e3ff1
+commit 2624e07b1af7e29f6e78be29475975f9567ff1c8
 Author: Dongseong Hwang <dongseong.hwang@intel.com>
 Date:   Mon Feb 24 16:50:53 2014 +0200
 
     Enable Video acceleration
 
 diff --git a/content/common/gpu/media/gpu_video_decode_accelerator.cc b/content/common/gpu/media/gpu_video_decode_accelerator.cc
-index bd1dc5f..c1da493 100644
+index 9ec8139..02bb92d 100644
 --- a/content/common/gpu/media/gpu_video_decode_accelerator.cc
 +++ b/content/common/gpu/media/gpu_video_decode_accelerator.cc
 @@ -28,7 +28,7 @@
@@ -114,7 +114,7 @@ index bd1dc5f..c1da493 100644
  #include "content/common/gpu/media/vaapi_video_decode_accelerator.h"
  #include "ui/gl/gl_context_glx.h"
  #include "ui/gl/gl_implementation.h"
-@@ -285,7 +285,7 @@ void GpuVideoDecodeAccelerator::Initialize(
+@@ -284,7 +284,7 @@ void GpuVideoDecodeAccelerator::Initialize(
                                       make_context_current_,
                                       device.Pass(),
                                       io_message_loop_));
@@ -123,6 +123,27 @@ index bd1dc5f..c1da493 100644
    if (gfx::GetGLImplementation() != gfx::kGLImplementationDesktopGL) {
      VLOG(1) << "HW video decode acceleration not available without "
                 "DesktopGL (GLX).";
+diff --git a/content/common/sandbox_linux/bpf_gpu_policy_linux.cc b/content/common/sandbox_linux/bpf_gpu_policy_linux.cc
+index 2460f02..e99f583 100644
+--- a/content/common/sandbox_linux/bpf_gpu_policy_linux.cc
++++ b/content/common/sandbox_linux/bpf_gpu_policy_linux.cc
+@@ -75,7 +75,7 @@ inline bool IsArchitectureArm() {
+ bool IsAcceleratedVideoDecodeEnabled() {
+   // Accelerated video decode is currently enabled on Chrome OS,
+   // but not on Linux: crbug.com/137247.
+-  bool is_enabled = IsChromeOS();
++  bool is_enabled = true;
+ 
+   const CommandLine& command_line = *CommandLine::ForCurrentProcess();
+   is_enabled &=
+@@ -222,6 +222,7 @@ bool GpuProcessPolicy::PreSandboxHook() {
+       } else if (IsArchitectureI386()) {
+         I965DrvVideoPath = "/usr/lib/va/drivers/i965_drv_video.so";
+       }
++      I965DrvVideoPath = "/usr/lib/x86_64-linux-gnu/dri/i965_drv_video.so";
+ 
+       dlopen(I965DrvVideoPath, RTLD_NOW|RTLD_GLOBAL|RTLD_NODELETE);
+       dlopen("libva.so.1", RTLD_NOW|RTLD_GLOBAL|RTLD_NODELETE);
 diff --git a/content/content_common.gypi b/content/content_common.gypi
 index ec4cd69..fd7aa63 100644
 --- a/content/content_common.gypi
@@ -137,10 +158,10 @@ index ec4cd69..fd7aa63 100644
          'common/gpu/media/h264_dpb.cc',
          'common/gpu/media/h264_dpb.h',
 diff --git a/content/content_tests.gypi b/content/content_tests.gypi
-index cbc4686..e69d4f6 100644
+index 2316a4e..3d4750f 100644
 --- a/content/content_tests.gypi
 +++ b/content/content_tests.gypi
-@@ -1330,7 +1330,7 @@
+@@ -1333,7 +1333,7 @@
            },
          ]
      }],
@@ -150,7 +171,7 @@ index cbc4686..e69d4f6 100644
            {
              'target_name': 'vaapi_h264_decoder_unittest',
 diff --git a/media/filters/gpu_video_decoder.cc b/media/filters/gpu_video_decoder.cc
-index 91deae8..c6dd51a 100644
+index 364640a..930910e 100644
 --- a/media/filters/gpu_video_decoder.cc
 +++ b/media/filters/gpu_video_decoder.cc
 @@ -154,7 +154,7 @@ void GpuVideoDecoder::Initialize(const VideoDecoderConfig& config,
