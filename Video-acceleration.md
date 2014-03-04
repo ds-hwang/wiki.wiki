@@ -203,3 +203,4 @@ index fcd4827..c4745c2 100644
 * [Video & compositor](http://www.chromium.org/developers/design-documents/video-playback-and-compositor)
 * [Media](http://www.chromium.org/audio-video)
 * [Video](http://www.chromium.org/developers/design-documents/video)
+* [LinuxHWVideoDecode](https://code.google.com/p/chromium/wiki/LinuxHWVideoDecode)
