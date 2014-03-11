@@ -73,10 +73,10 @@ ScalingTests/TabCapturePerformanceTest.
 
 # Let's run perf test locally.
 * gpu test
- * `> ./content/test/gpu/run_gpu_test.py --browser=content-shell-debug  run context_lost`
+ * `> ./content/test/gpu/run_gpu_test.py --browser=content-shell-release run context_lost`
 * blink_perf
- * run all `> tools/perf/run_measurement  blink_perf third_party/WebKit/PerformanceTests/`
- * run single test `> tools/perf/run_measurement  blink_perf --browser=content-shell-release third_party/WebKit/PerformanceTests/Canvas/draw-dynamic-webgl-to-hw-accelerated-canvas-2d.html`
+ * run all `> tools/perf/run_measurement --browser=content-shell-release blink_perf third_party/WebKit/PerformanceTests/`
+ * run single test `> tools/perf/run_measurement --browser=content-shell-release blink_perf --browser=content-shell-release third_party/WebKit/PerformanceTests/Canvas/draw-dynamic-webgl-to-hw-accelerated-canvas-2d.html`
 * cc_perftests
  * all `> ./out/Release/cc_perftests`
  * some `> ./out/Release/cc_perftests --gtest_filter="LayerTreeHostPerfTestJsonReader.*"`
