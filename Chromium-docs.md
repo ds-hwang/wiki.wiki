@@ -29,7 +29,7 @@
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
-* [Synchronous compositing for WebView](https://docs.google.com/a/intel.com/document/d/1AD5zswEy9Noi6ThAuKgbtSq_nwL55RDWuuVqeEVXoXs/edit)
+* [Synchronous compositing for WebView](https://docs.google.com/a/intel.com/document/d/1jw9Xyuovw32NR73u6uQEVk7-fxNtpS7QWAoDMJhF5W8/edit)
 
 ## Blink
 * [The Future Design of Blink Compositing Updates](https://docs.google.com/document/d/16beTnE-ovImtDgNZElo7PR0VzNyz3zGuJFiGf1TMTiE/edit#heading=h.8yfxxrv2a8s4)
