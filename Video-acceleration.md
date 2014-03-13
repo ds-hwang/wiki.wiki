@@ -1,7 +1,7 @@
 # Class diagram
 ![](https://lh5.googleusercontent.com/AvKsmAQ2zo1X-40GA1d8e9Nb5o5Qn5IGGcytXaDPuYWgS-RY_V9SOzNdbFnZ0jnywb99m821436KnMXo5Z5G8xTMiHMgvebU1qwt7cHa3upPERKUj7ogrqX8)
 
-![StreamTexture creation](https://chromium.googlecode.com/issues/attachment?aid=2827000018000&name=HTMLVideoArchAndroid_New.png&token=1CQf8sSqgDysA0YX21VAccd8YNw%3A1394655362300&inline=1)
+![StreamTexture creation](https://raw.github.com/ds-hwang/wiki/master/Video-acceleration/HTMLVideoArchAndroid_New.png)
 * [StreamTexture does not display in ubercomp](https://code.google.com/p/chromium/issues/detail?id=282700)
 
 # Initialization
