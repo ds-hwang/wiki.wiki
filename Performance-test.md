@@ -18,48 +18,6 @@
 * Test list
 ```
 src(master)> ./out/Release/performance_browser_tests --gtest_list_tests
-ThroughputTestSW.
-  DISABLED_TestURL
-  CanvasDemoSW
-  DISABLED_CompositingHugeDivSW
-  DrawImageShadowSW
-  CanvasToCanvasDrawSW
-  DISABLED_CanvasTextSW
-  CanvasFillPathSW
-  CanvasSingleImageSW
-  CanvasManyImagesSW
-ThroughputTestGPU.
-  DISABLED_TestURL
-  Particles
-  CanvasDemoGPU
-  DISABLED_CompositingHugeDivGPU
-  DrawImageShadowGPU
-  CanvasToCanvasDrawGPU
-  CanvasTextGPU
-  CanvasFillPathGPU
-  CanvasSingleImageGPU
-  CanvasManyImagesGPU
-ThroughputTestThread.
-  Particles
-  CanvasDemoGPU
-  DISABLED_DrawImageShadowGPU
-  CanvasManyImagesGPU
-TabCapturePerformanceTest.
-  Performance/0
-  Performance/1
-  Performance/2
-  Performance/3
-  Performance/4
-  Performance/5
-  Performance/6
-  Performance/7
-ScalingTests/TabCapturePerformanceTest.
-  Performance/0
-  Performance/1
-  Performance/2
-  Performance/3
-  Performance/4
-  Performance/5
 ```
 
 ## Frame rate test
@@ -74,6 +32,7 @@ ScalingTests/TabCapturePerformanceTest.
 # Let's run perf test locally.
 * gpu test: content_shell is useless in this test.
  * `> ./content/test/gpu/run_gpu_test.py --browser=release run context_lost`
+ * [webgl conformance tests](http://www.chromium.org/developers/testing/webgl-conformance-tests)
 * blink_perf
  * run all `> tools/perf/run_measurement --browser=content-shell-release blink_perf third_party/WebKit/PerformanceTests/`
  * run single test `> tools/perf/run_measurement --browser=content-shell-release blink_perf third_party/WebKit/PerformanceTests/Canvas/draw-dynamic-webgl-to-hw-accelerated-canvas-2d.html`
@@ -85,40 +44,8 @@ ScalingTests/TabCapturePerformanceTest.
 src(master)> ./out/Release/cc_perftests --gtest_list_tests
 PictureLayerTilingPerfTest.
   Invalidate
-  UpdateTilePriorities
-RasterWorkerPoolPerfTest.
-  BuildTaskGraph
-TileManagerPerfTest.
-  ManageTiles
-WorkerPoolPerfTest.
-  ScheduleTasks
-  ExecuteTasks
-CalcDrawPropsMainTest.
-  TenTen
-  HeavyPage
-  TouchRegionLight
-  TouchRegionHeavy
-CalcDrawPropsImplTest.
-  TenTen
-  HeavyPage
-  TouchRegionLight
-  TouchRegionHeavy
-LayerTreeHostPerfTestJsonReader.
-  TenTenSingleThread
-  TenTenThreadedImplSide
-  TenTenSingleThread_FullDamageEachFrame
-  TenTenThreadedImplSide_FullDamageEachFrame
-  HeavyPageThreadedImplSide
-LayerTreeHostPerfTestLeafInvalidates.
-  TenTenSingleThread
-  TenTenThreadedImplSide
-ScrollingLayerTreePerfTest.
-  LongScrollablePageSingleThread
-  LongScrollablePageThreadedImplSide
-BrowserCompositorInvalidateLayerTreePerfTest.
-  DenseBrowserUI
-PageScaleImplSidePaintingPerfTest.
-  HeavyPage
+  UpdateTilePriorities\
+...
 ```
 
 * others
