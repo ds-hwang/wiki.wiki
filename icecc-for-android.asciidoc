@@ -18,5 +18,5 @@ export ICECC_VERSION=/home/dshwang/bin/icecc/icecc_environment.tar.gz,/home/dshw
 
 
 # Reference
-* [icecc wiki](https://github.com/icecc/icecream#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
+* (icecc wiki)[https://github.com/icecc/icecream#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream]
 * [icecc android fork](https://github.com/ragner/icecream/wiki/Android-build)
