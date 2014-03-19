@@ -4,12 +4,16 @@
 > cd src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.6/prebuilt/linux-x86_64/bin
 > /usr/lib/icecc/icecc-create-env --gcc /home/dshwang/workspace/chromium/blink/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.6/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc /home/dshwang/workspace/chromium/blink/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.6/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++
 ```
+
 * move right place
 ```
 > mv 3573498574395.tar.gz ~/bin/icecc/arm-linux-androideabi-toolchain.tar.gz
 ```
+
 * set env
-` ICECC_VERSION=/home/dshwang/bin/icecc/icecc_environment.tar.gz,/home/dshwang/bin/icecc/arm-linux-androideabi-toolchain.tar.gz=arm-linux-andideabi `
+```
+export ICECC_VERSION=/home/dshwang/bin/icecc/icecc_environment.tar.gz,/home/dshwang/bin/icecc/arm-linux-androideabi-toolchain.tar.gz=arm-linux-andideabi
+```
 
 
 # Reference
