@@ -1,4 +1,5 @@
 # make toolchain for icecc
+* DON'T FOLLOW. WIP
 
 * make toolchain
 ```
@@ -14,6 +15,8 @@
 * set env
 ```
 export ICECC_VERSION=/home/dshwang/bin/icecc/icecc_environment.tar.gz,/home/dshwang/bin/icecc/arm-linux-androideabi-toolchain.tar.gz=arm-linux-andideabi
+export ICECC_CC=arm-linux-androideabi-gcc
+export ICECC_CXX=arm-linux-androideabi-g++
 ```
 
 
