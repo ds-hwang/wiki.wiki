@@ -28,6 +28,7 @@ export ICECC_CXX=arm-linux-androideabi-g++
 
 * [clang dev](http://llvm.org/apt/)
 * [ubuntu bug for icecc with clang](https://github.com/icecc/icecream/issues/58)
+* [Nico's answer distcc + clang](https://groups.google.com/a/chromium.org/forum/#!topic/clang/WR07rBBzGuk)
 
 
 # Reference
