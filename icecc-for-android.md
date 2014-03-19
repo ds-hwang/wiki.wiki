@@ -19,6 +19,10 @@ export ICECC_CC=arm-linux-androideabi-gcc
 export ICECC_CXX=arm-linux-androideabi-g++
 ```
 
+* make standalone toolchain
+```
+./make-standalone-toolchain.sh --toolchain=arm-linux-androideabi-4.6 --platform=android-14  --system=linux-x86_64 --ndk-dir=/home/dshwang/exthdd/android/android-ndk-r9d
+```
 
 # Reference
 * [icecc wiki](https://github.com/icecc/icecream#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
