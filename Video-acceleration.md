@@ -94,6 +94,23 @@ main
 __libc_start_main
 ```
 
+## Creation of WebMediaPlayer
+```
+#1 0x7fe6ff1a2f8e content::WebMediaPlayerImpl::WebMediaPlayerImpl()
+#2 0x7fe6ff2342d2 content::RenderViewImpl::CreateMediaPlayer()
+#3 0x7fe6ff20601d content::RenderFrameImpl::createMediaPlayer()
+#4 0x7fe70024e4b8 blink::WebMediaPlayerClientImpl::load()
+#5 0x7fe700d686fc WebCore::HTMLMediaElement::loadResource()
+#6 0x7fe700d68bba WebCore::HTMLMediaElement::selectMediaResource()
+#7 0x7fe700d68d7a WebCore::HTMLMediaElement::loadInternal()
+#8 0x7fe700d68e6b WebCore::HTMLMediaElement::loadTimerFired()
+#9 0x7fe703d7c6d9 WebCore::ThreadTimers::sharedTimerFiredInternal()
+#10 0x7fe703d7c882 WebCore::ThreadTimers::sharedTimerFired()
+#11 0x7fe7034f38d1 base::Timer::RunScheduledTask()
+...
+#24 0x7fe704c40c08 ChromeMain
+```
+
 # Enable Intel hw video acceleration
 * `> sudo apt-get install libva*`
 * `export GYP_DEFINES='proprietary_codecs=1 ffmpeg_branding=Chrome'`
