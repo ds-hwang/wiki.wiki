@@ -6,6 +6,60 @@
 ```
 
 # creation
+```
+Create VideoCaptureImpl
+#1 0x7fe6ff18f4a2 content::VideoCaptureImpl::VideoCaptureImpl()
+#2 0x7fe6ff192df3 content::VideoCaptureImplManager::CreateVideoCaptureImpl()
+#3 0x7fe6ff1939d6 content::VideoCaptureImplManager::UseDevice()
+#4 0x7fe6ff2abbcc content::VideoCapturerDelegate::VideoCapturerDelegate()
+#5 0x7fe6ff2a5d3d content::MediaStreamImpl::CreateVideoSource()
+#6 0x7fe6ff2a9ec7 content::MediaStreamImpl::InitializeSourceObject()
+#7 0x7fe6ff2aa447 content::MediaStreamImpl::CreateVideoTracks()
+#8 0x7fe6ff2aa63c content::MediaStreamImpl::OnStreamGenerated()
+#9 0x7fe6ff2a53c5 content::MediaStreamDispatcher::OnStreamGenerated()
+#10 0x7fe6ff2a3c4e content::MediaStreamDispatcher::OnMessageReceived()
+#11 0x7fe6ff23a412 content::RenderViewImpl::OnMessageReceived()
+#12 0x7fe6ff104082 content::MessageRouter::RouteMessage()
+#13 0x7fe6fef9ca0a content::ChildThread::OnMessageReceived()
+...
+#27 0x7fe704c40c08 ChromeMain
+
+Create MediaStreamVideoCapturerSource
+#1 0x7fe6ff2abd78 content::MediaStreamVideoCapturerSource::MediaStreamVideoCapturerSource()
+#2 0x7fe6ff2a5d71 content::MediaStreamImpl::CreateVideoSource()
+#3 0x7fe6ff2a9ec7 content::MediaStreamImpl::InitializeSourceObject()
+#4 0x7fe6ff2aa447 content::MediaStreamImpl::CreateVideoTracks()
+#5 0x7fe6ff2aa63c content::MediaStreamImpl::OnStreamGenerated()
+...
+
+Start Deliver
+#1 0x7fe6ff2aba62 content::VideoCapturerDelegate::StartDeliver()
+#2 0x7fe6ff2ab205 content::MediaStreamVideoCapturerSource::StartSourceImpl()
+#3 0x7fe6ff2ae75c content::MediaStreamVideoSource::OnSupportedFormats()
+#4 0x7fe6ff2abf97 content::VideoCapturerDelegate::GetCurrentSupportedFormats()
+#5 0x7fe6ff2ab0f3 content::MediaStreamVideoCapturerSource::GetCurrentSupportedFormats()
+#6 0x7fe6ff2ae22a content::MediaStreamVideoSource::AddTrack()
+#7 0x7fe6ff2aeb80 content::MediaStreamVideoTrack::CreateVideoTrack()
+#8 0x7fe6ff2a9101 content::MediaStreamImpl::UserMediaRequestInfo::CreateAndStartVideoTrack()
+#9 0x7fe6ff2aa462 content::MediaStreamImpl::CreateVideoTracks()
+#10 0x7fe6ff2aa63c content::MediaStreamImpl::OnStreamGenerated()
+...
+
+Create WebMediaPlayerMS
+#1 0x7fe6ff1a5b17 content::WebMediaPlayerMS::WebMediaPlayerMS()
+#2 0x7fe6ff22a450 content::RenderViewImpl::CreateWebMediaPlayerForMediaStream()
+#3 0x7fe6ff233fd8 content::RenderViewImpl::CreateMediaPlayer()
+#4 0x7fe6ff20601d content::RenderFrameImpl::createMediaPlayer()
+#5 0x7fe70024e4b8 blink::WebMediaPlayerClientImpl::load()
+#6 0x7fe700d686fc WebCore::HTMLMediaElement::loadResource()
+#7 0x7fe700d68bba WebCore::HTMLMediaElement::selectMediaResource()
+#8 0x7fe700d68d7a WebCore::HTMLMediaElement::loadInternal()
+#9 0x7fe700d68e6b WebCore::HTMLMediaElement::loadTimerFired()
+#10 0x7fe703d7c6d9 WebCore::ThreadTimers::sharedTimerFiredInternal()
+#11 0x7fe703d7c882 WebCore::ThreadTimers::sharedTimerFired()
+...
+#25 0x7fe704c40c08 ChromeMain
+```
 
 # frame delivery
 ```
@@ -42,3 +96,9 @@ on capture(main) thread in render process
 ...
 #19 0x7f4060ec4c08 ChromeMain
 ```
+
+# gpu accl point
+* need huge change of VideoCaptureDeviceLinux
+* V4L2 support needed: http://elinux.org/images/4/4a/Video4Linux_Current_Status_and_Future_Work.pdf
+ * Allow easy transfer of buffers from one video device node to another, or to gpu textures or framebuffers) through the new dmabuf API (merged in 3.3). Each buffer will be represented by a file descriptor.
+* android example https://community.freescale.com/thread/309817
