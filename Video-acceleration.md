@@ -1,9 +1,3 @@
-# command line
-* WebRTC
-```
-> chrome --enable-usermedia-screen-capturing --ignore-gpu-blacklist --enable-experimental-web-platform-features
-```
-
 # Class diagram
 ![](https://lh5.googleusercontent.com/AvKsmAQ2zo1X-40GA1d8e9Nb5o5Qn5IGGcytXaDPuYWgS-RY_V9SOzNdbFnZ0jnywb99m821436KnMXo5Z5G8xTMiHMgvebU1qwt7cHa3upPERKUj7ogrqX8)
 
