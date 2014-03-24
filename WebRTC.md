@@ -97,6 +97,24 @@ on capture(main) thread in render process
 #19 0x7f4060ec4c08 ChromeMain
 ```
 
+# RTCVideoDecoder
+```
+Create RTCVideoDecoder
+#1 0x7fe6ff2bda81 content::RTCVideoDecoder::Create()
+#2 0x7fe6ff2c2440 content::RTCVideoDecoderFactory::CreateVideoDecoder()
+#3 0x7fe6ff4242a3 cricket::WebRtcVideoMediaChannel::SetReceiveCodecs()
+#4 0x7fe6ff42470c cricket::WebRtcVideoMediaChannel::SetRecvCodecs()
+#5 0x7fe6ff50e355 cricket::VideoChannel::SetLocalContent_w()
+#6 0x7fe6ff5031f9 talk_base::FunctorMessageHandler<>::OnMessage()
+#7 0x7fe6ff3aa4b8 jingle_glue::JingleThreadWrapper::ProcessPendingSends()
+#8 0x7fe7034a172f base::MessageLoop::RunTask()
+...
+#18 0x7fe6fb05a9cd clone
+
+Create WebMediaPlayerMS
+#1 0x7fe6ff1a5b17 content::WebMediaPlayerMS::WebMediaPlayerMS()
+...
+```
 # gpu accl point
 * need huge change of VideoCaptureDeviceLinux
 * V4L2 support needed: http://elinux.org/images/4/4a/Video4Linux_Current_Status_and_Future_Work.pdf
