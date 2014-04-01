@@ -18,6 +18,16 @@ Aura makes browser process also use compositor. Let's classify which class is us
  * LayerTreeHost -> ThreadProxy : LayerTreeHostImplClient -> LayerTreeHostImpl
  * LayerTreeHost -> ThreadProxy : SchedulerClient -> Scheduler
 
+## Memory management
+* GpuMemoryManager on gpu process has total memory budget 256MB by default. GpuMemoryManager::GetDefaultAvailableGpuMemory()
+* GpuMemoryManager::GetMaximumClientAllocation() allows each page budget by 256MB / 2
+* Somehow, it is sent to render process via ManagedMemoryPolicy struct
+* PrioritizedResourceManager::SetMaxMemoryLimitBytes receives the memory budget.
+
+## command line options
+* --force-gpu-mem-available-mb=1000000000 : extend gpu memory budget
+* --show-composited-layer-borders
+
 # OutputSurface lifecycle
 
 ## Make accelerated surface or disable accelerated compositing
