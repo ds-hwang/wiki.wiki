@@ -4,6 +4,15 @@
 ![StreamTexture creation](https://raw.github.com/ds-hwang/wiki/master/Video-acceleration/HTMLVideoArchAndroid_New.png)
 * [StreamTexture does not display in ubercomp](https://code.google.com/p/chromium/issues/detail?id=282700)
 
+## Android class relationship
+* Browser process
+ * MediaPlayerBridge -(own)> BrowserMediaPlayerManager(IPC) -(own)> MediaResourceGetterImpl -(jni)> MediaResourceGetter.java
+ * i.e. MediaPlayerBridge::ExtractMediaMetadata() -(MediaResourceGetterImpl)> MediaResourceGetter::extractMediaMetadata() ~> MediaPlayerBridge::OnMediaMetadataExtracted() -> BrowserMediaPlayerManager::OnMediaMetadataChanged()
+* Render process
+ * RendererMediaPlayerManager(IPC) -(own)> WebMediaPlayerAndroid
+ * i.e. RendererMediaPlayerManager::OnMediaMetadataChanged() -> WebMediaPlayerAndroid::OnMediaMetadataChanged()
+
+
 # Initialization
 * Intel gpu uses libva, so you need to install libva-intel*
 
