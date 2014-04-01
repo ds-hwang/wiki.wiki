@@ -120,6 +120,48 @@ __libc_start_main
 #24 0x7fe704c40c08 ChromeMain
 ```
 
+# Frame delivery
+```
+// decode on video thread
+media::GpuVideoDecoder::Decode()
+media::DecoderStream<>::Decode()
+media::DecoderStream<>::OnBufferReady()
+base::internal::Invoker<>::Run()
+base::MessageLoop::RunTask()
+...
+clone
+
+// didDecode on video thread
+media::GpuVideoDecoder::EnqueueFrameAndTriggerFrameDelivery() -> call DecoderStream<>::OnDecodeOutputReady()
+media::GpuVideoDecoder::PictureReady()
+content::GpuVideoDecodeAcceleratorHost::OnPictureReady()
+content::GpuVideoDecodeAcceleratorHost::OnMessageReceived()
+base::MessageLoop::RunTask()
+...
+clone
+
+// First frame on video thread
+content::VideoFrameCompositor::Internal::UpdateCurrentFrame()
+content::WebMediaPlayerImpl::FrameReady()
+media::VideoRendererImpl::PaintNextReadyFrame_Locked()
+media::VideoRendererImpl::TransitionToPrerolled_Locked()
+media::VideoRendererImpl::FrameReady()
+media::DecoderStream<>::SatisfyRead()
+media::DecoderStream<>::OnDecodeOutputReady()
+base::internal::Invoker<>::Run()
+...
+clone
+
+// Next frame on video thread
+content::VideoFrameCompositor::Internal::UpdateCurrentFrame()
+content::WebMediaPlayerImpl::FrameReady()
+media::VideoRendererImpl::PaintNextReadyFrame_Locked()
+media::VideoRendererImpl::ThreadMain()
+base::(anonymous namespace)::ThreadFunc()
+start_thread
+clone
+```
+
 # Enable Intel hw video acceleration
 * `> sudo apt-get install libva*`
 * `export GYP_DEFINES='proprietary_codecs=1 ffmpeg_branding=Chrome'`
