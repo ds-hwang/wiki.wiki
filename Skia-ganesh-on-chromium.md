@@ -104,7 +104,7 @@ cc::PixelTest::TearDownRenderer()
 testing::Test::Run()
 ...
 
-// SkCanvas texture leak
+// SkCanvas texture leak because of gr_context_->contextDestroyed()
 GrGLTexID::abandon()
 GrGLRenderTarget::onAbandon()
 GrResource::abandon()
