@@ -19,6 +19,9 @@
  * [Phase 2](https://docs.google.com/document/d/1VJf2busac85FRQYXhn8hdc-x4yp77JUroTrY-_sj5Ck/edit)
  * [BufferedInputRouter (Defunct)](https://docs.google.com/a/intel.com/document/d/1CAOBAiodu8HojJX7x5aTYZq0EORGmXZoNPxUhuToG_I/edit#heading=h.30fbj1j9p434)
  * [How to route input events if iframes span processes](https://docs.google.com/a/intel.com/document/d/1EpF72MSBPLu8s02S1Yc9c4MS88K2174jkp-xBLISK2Y/edit#heading=h.h4a7cxyn1cm0)
+ * [Chrome Frame Synchronization](https://docs.google.com/a/intel.com/presentation/d/1q2WU0LusCyQFKDMjOSWLj3xGeOxMWmLzConrC8euJpA/edit#slide=id.p)
+ * [GPU Service Scheduling Latency](https://docs.google.com/a/intel.com/document/d/1hjVckIpb9WBE7A9HUxAmutRJEgSkZO_JAFfgwOE-8NE/edit#heading=h.8n022yi38aij)
+ * [Scheduler testing using synthetic delays](https://docs.google.com/a/intel.com/document/d/17yhE5Po9By0sCdM1yZT3LiUECaUr_94rQt9j-4tOQIM/edit)
 * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
 * [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
 * Hybrid Accelerated Rasterization
@@ -38,6 +41,10 @@
 * [Compositing in Blink / WebCore](https://docs.google.com/presentation/d/1dDE5u76ZBIKmsqkWi2apx3BqV8HOcNf4xxBdyNywZR8/edit#slide=id.p)
 * [Autosizing Behavior Proposals](https://docs.google.com/a/intel.com/document/d/1ZDTJ--IX7qI5QuKMo6aItaZeRuRQajj4GEIB4bCNd-Y/edit)
 * [State of Fonts & International Layout in Blink](https://docs.google.com/document/d/10k5kK_9DAZFkHDK_tGgFiXzyvBu6uZFdPwxShIi5pTk/edit)
+
+## BlinkOn
+* [2013](https://docs.google.com/a/intel.com/document/d/1SDBS1BUJHdXQCvcDoXT2-8o6ATYMjEe9PI9U2VmoSlc/edit#heading=h.9swi32bvcplx)
+* [2014 2Q](https://docs.google.com/a/intel.com/document/d/1Cd65JxSFqybVfTCCSkz46uEBqV4P2bWJlfJcSJ4qqnI/edit#)
 
 ### Done
 * [A Layer-based Solution for Fixed Position Elements and Scrollbars Under Pinch Zoom](https://docs.google.com/document/d/1KewSqexq4Pd99RUFB-yVoUIJocB1RDyQvcTLi9uOV8E/edit#heading=h.pz46bvwwfbf7)
