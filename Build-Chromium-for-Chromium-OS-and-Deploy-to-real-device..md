@@ -127,4 +127,4 @@ chronos@localhost $ sudo reboot
 ```
 
 # Plz
-Send dongsoeng.hwang(at)intel.com mail if you know better way.
+Send dongseong.hwang(at)intel.com mail if you know better way.
