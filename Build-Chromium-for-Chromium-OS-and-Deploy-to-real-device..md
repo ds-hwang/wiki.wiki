@@ -93,7 +93,7 @@ GYP_GENERATORS=ninja
 * I build as follows
 ```
 $ cd <your src>
-$ export GYP_DEFINES="use_ozone=0 remoting=1 use_brlapi=1 linux_use_gold_flags=1 chromeos=1 target_arch=x64 use_vtable_verify=0 use_xi2_mt=2 use_cups=0 use_evdev_gestures=0 system_libdir=lib use_gnome_keyring=0 linux_link_libbrlapi=1 enable_smooth_scrolling=1 use_cras=1 linux_sandbox_path=/opt/google/chrome/chrome-sandbox linux_use_bundled_binutils=0 swig_defines=-DOS_CHROMEOS clang=0 linux_use_bundled_gold=0 icu_use_data_file_flag=1 remove_webcore_debug_symbols=1 strip_tests=1 internal_pdf=0 sysroot=/build/peppy pkg-config=pkg-config-peppy"
+$ export GYP_DEFINES="use_ozone=0 remoting=1 use_brlapi=1 linux_use_gold_flags=1 chromeos=1 target_arch=x64 use_vtable_verify=0 use_xi2_mt=2 use_cups=0 use_evdev_gestures=0 system_libdir=lib64 use_gnome_keyring=0 linux_link_libbrlapi=1 enable_smooth_scrolling=1 use_cras=1 linux_sandbox_path=/opt/google/chrome/chrome-sandbox linux_use_bundled_binutils=0 swig_defines=-DOS_CHROMEOS clang=0 linux_use_bundled_gold=0 icu_use_data_file_flag=1 remove_webcore_debug_symbols=1 strip_tests=1 internal_pdf=0 sysroot=/build/peppy pkg-config=pkg-config-peppy"
 $ export GYP_GENERATOR_FLAGS=output_dir=out_peppy
 $ export GYP_GENERATORS=ninja
 $ ./build/gyp_chromium
