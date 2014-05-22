@@ -64,7 +64,7 @@ I guess there is better way but it is the best among what I found.
  * If wanna know more, see [Portage Build FAQ](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/portage-build-faq#TOC-What-does-build_packages-actually-d)
 
 * If you want to build your own change, you need to touch cros_workon.
- * I gave up understanding [thid](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
+ * I gave up understanding [this](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
 
 ### Find GYP_DEFINES, which you need
 * [Building Chromium for Chromium OS (simple chrome)](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) explains how to build chromium to x84 generic target.
