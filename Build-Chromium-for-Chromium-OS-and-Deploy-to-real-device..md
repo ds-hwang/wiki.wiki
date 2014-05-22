@@ -68,6 +68,10 @@ I guess there is better way but it is the best among what I found.
  * I gave up understanding [this](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
 
 ### Find GYP_DEFINES, which you need
+#### correct way
+* parse ebuild files in `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome` manually.
+
+#### easy way
 * [Building Chromium for Chromium OS (simple chrome)](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) explains how to build chromium to x84 generic target.
 * I guess that other real device's GYP_DEFINES is almost same to generic's.
 * you can get the GYP_DEFINES as follows
