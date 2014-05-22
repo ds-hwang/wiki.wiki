@@ -5,6 +5,7 @@
  * You need to hack linux filesystem to replace your custom chrome on device, because every mount is read-only.
 * target listener: chromium dev to want to test their changes on real device.
 * why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/arm, not real device. and there is no document about it.
+ * Although Ryan Cui improve [ChromeSDK and --sdk-path option](http://code.metager.de/source/history/google/chromiumos/chromite/lib/gs.py), there is not official document.
 * I explain for peppy (Acer C720/C720P) but it can be applied for [all devices](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices).
 * I made it on Ubuntu 14.04. I guess above 12.04 is fine.
 
