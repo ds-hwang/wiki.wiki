@@ -127,6 +127,7 @@ chronos@localhost $ sudo killall -9 chrome
 
 # copy & reboot
 chronos@localhost $ sudo cp -r /media/removable/chrome /opt/google/
+chronos@localhost $ sudo chmod 4755 /opt/google/chrome/chrome-sandbox
 chronos@localhost $ sudo reboot
 ```
 
