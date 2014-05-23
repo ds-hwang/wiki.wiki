@@ -108,7 +108,7 @@ $ ninja -C out_peppy/Release -j10 chrome chrome_sandbox
  * you can not launch any X11 based executable on shell.
 
 ### Deploy
-#### usb boot
+#### usb boot (fast way)
 * reuse your usb that you flash the image.
 * ROOT-A partition is chromeos's `/`
 * copy your custom chrome to ROOT-A
@@ -119,7 +119,7 @@ sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 ```
 * boot usb chromeos via ctrl+u
 
-#### replace chrome in device
+#### replace chrome in device (permanent way)
 * Make the same layout to `/opt/google/chrome` using your `out_peppy/Release` by yourself. There is not script only for this.
  * you can see the layout in ~/chromiumos/chroot/build/peppy/opt/google/chrome/
 * Copy the dir to usb
