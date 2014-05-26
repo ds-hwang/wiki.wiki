@@ -67,6 +67,7 @@ I guess there is better way but it is the best among what I found.
  * However, chromium provides convenient hack for you to not need to make your own branch.
 
 ### Build
+#### Standard way
 * Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
  * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
  * Create chromium os image from `build_packages` step.
