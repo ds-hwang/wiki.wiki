@@ -1,6 +1,7 @@
 # DEPRECATED
 * See [[Build Chromium for Chromium OS and Deploy to real device.]]
 
+
 * my opinion: It's so burdensome. After this course, you might like Tizen more...
  * Major reasons:
  * you can not launch your custom chrome in command line. What you can do is to replace chrome files and reboot.
