@@ -1,8 +1,7 @@
 * my opinion: It's so burdensome. After this course, you might like Tizen more...
  * Major reasons:
- * you can not launch your custom chrome in command line. What you can do is to replace chrome files and reboot.
- * There is not nice tool to build chromium in chroot.
- * You need to hack linux filesystem to replace your custom chrome on device, because every mount is read-only.
+ * you can not launch your custom chrome in command line. What you can do is to reboot everytime.
+ * Emerge, chromium os and Gentoo build tool, is so slow to build & package.
 * target listener: chromium dev to want to test their changes on real device.
 * why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/amd64/arm, not real device. and there is no document about it.
  * Although Ryan Cui improve [ChromeSDK and --sdk-path option](http://code.metager.de/source/history/google/chromiumos/chromite/lib/gs.py), there is not official document.
@@ -59,88 +58,50 @@ export BOARD=peppy
 I guess there is better way but it is the best among what I found.
 
 ## Build
-### Why it's hard to build
+### Background
 * chrome os build system does not build chromium actually. It just downloads pre-built chromium from gs server during `./build_package`.
  * this file include your chrome. `~/chromiumos/chroot/build/peppy/packages/chromeos-base/chromeos-chrome-37.0.2006.4_rc-r1.tbz2`
  * If wanna know more, see [Portage Build FAQ](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/portage-build-faq#TOC-What-does-build_packages-actually-d)
 
-* If you want to build your own change, you need to touch cros_workon.
- * I gave up understanding [this](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
+* If you want to build your own change, you need to touch [cros_workon](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
+ * However, chromium provides convenient hack for you to not need to make your own branch.
 
-### Find GYP_DEFINES, which you need
-#### correct way
-* parse ebuild files in `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome` manually.
-
-#### easy way
-* [Building Chromium for Chromium OS (simple chrome)](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) explains how to build chromium to amd64 generic target.
-* I guess that other real device's GYP_DEFINES is almost same to generic's.
-* you can get the GYP_DEFINES as follows
+### Build
+* Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
+ * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
+ * Create chromium os image from `build_packages` step.
 ```
-# run at 22/May/2014, you need to get it by yourself
-chromium> cros chrome-sdk --board=amd64-generic --nogoma
-(sdk amd64-generic R37-5863.0.0-b13527) dshwang@dshwang-X230: ~/workspace/chromium $ env | grep GYP
-GYP_DEFINES=use_ozone=0 remoting=1 use_brlapi=1 linux_use_gold_flags=1 chromeos=1 target_arch=x64 use_vtable_verify=0 use_xi2_mt=2 use_cups=0 use_evdev_gestures=0 release_extra_cflags=-g system_libdir=lib64 use_gnome_keyring=0 sysroot=/home/dshwang/workspace/chromium/blink/.cros_cache/chrome-sdk/tarballs/amd64-generic+5863.0.0+sysroot_chromeos-base_chromeos-chrome.tar.xz linux_link_libbrlapi=1 enable_smooth_scrolling=1 use_cras=1 linux_sandbox_path=/opt/google/chrome/chrome-sandbox linux_use_bundled_binutils=0 swig_defines=-DOS_CHROMEOS clang=0 linux_use_bundled_gold=0 icu_use_data_file_flag=1 remove_webcore_debug_symbols=1 strip_tests=1 internal_pdf=0 pkg-config=pkg-config-amd64-generic
-GYP_GENERATOR_FLAGS=output_dir=out_amd64-generic
-GYP_GENERATORS=ninja
+$ export CHROME_ORIGIN=LOCAL_SOURCE
+$ ./build_packages --board=peppy --nowithdebug
+...
 ```
-* change following variables
- * sysroot=/build/peppy
- * pkg-config=pkg-config-peppy
-* so you can get GYP_DEFINES for peppy. See next section.
+ * install & reboot chromebook to test
 
-### Build chromium in chroot
-* you can mount your chromium source into chroot. [How to share files for inside and outside chroot](http://www.chromium.org/chromium-os/tips-and-tricks-for-chromium-os-developers#TOC-How-to-share-files-for-inside-and-outside-chroot)
-* I build as follows
-```
-$ cd <your src>
-$ export GYP_DEFINES="use_ozone=0 remoting=1 use_brlapi=1 linux_use_gold_flags=1 chromeos=1 target_arch=x64 use_vtable_verify=0 use_xi2_mt=2 use_cups=0 use_evdev_gestures=0 system_libdir=lib64 use_gnome_keyring=0 linux_link_libbrlapi=1 enable_smooth_scrolling=1 use_cras=1 linux_sandbox_path=/opt/google/chrome/chrome-sandbox linux_use_bundled_binutils=0 swig_defines=-DOS_CHROMEOS clang=0 linux_use_bundled_gold=0 icu_use_data_file_flag=1 remove_webcore_debug_symbols=1 strip_tests=1 internal_pdf=0 sysroot=/build/peppy pkg-config=pkg-config-peppy"
-$ export GYP_GENERATOR_FLAGS=output_dir=out_peppy
-$ export GYP_GENERATORS=ninja
-$ ./build/gyp_chromium
-$ ninja -C out_peppy/Release -j10 chrome chrome_sandbox
-```
+* You need additional 16GB
+ * out_peppy ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_peppy`
+ * debug symbols ~2G: `~/chromiumos/chroot/build/peppy/usr/lib/debug/opt/google/chrome`
 
-### Why it's hard to deploy
-* [Deploying Chrome to the device](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser#TOC-Deploying-Chrome-to-the-device) doesn't work for some reason.
- * Although my chroot can ssh to device, deploy_chrome script doesn't recognize my device. WTF
-* You need to replace /opt/google/chrome with your built binary. BUT
- * / is mounted as Read-only
- * you can not launch any X11 based executable on shell.
-
-### Deploy
 #### usb boot (fast way)
+* You can build only chromium selectively.
+```
+$ export CHROME_ORIGIN=LOCAL_SOURCE
+$ emerge-peppy chromeos-base/chromeos-chrome
+```
+ * It takes 15 min when you change one line in chromium source code. :(
+
 * reuse your usb that you flash the image.
 * ROOT-A partition is chromeos's `/`
 * copy your custom chrome to ROOT-A
 ```
 sudo mv /media/dshwang/ROOT-A/opt/google/chrome /media/dshwang/ROOT-A/opt/google/chrome_bak
-sudo cp -r <your chrome> /media/dshwang/ROOT-A/opt/google/
+sudo cp -r ~/chromiumos/chroot/build/peppy/opt/google/chrome /media/dshwang/ROOT-A/opt/google/
 sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 ```
 * boot usb chromeos via ctrl+u
 
-#### replace chrome in device (permanent way)
-* Make the same layout to `/opt/google/chrome` using your `out_peppy/Release` by yourself. There is not script only for this.
- * you can see the layout in ~/chromiumos/chroot/build/peppy/opt/google/chrome/
-* Copy the dir to usb
-
-* go to shell in your device
-```
-# remount your root for rw
-chronos@localhost $ sudo mount -o remount,rw /dev/root /
-
-# mount your usb
-chronos@localhost $ sudo mount -t ext4 /dev/sdb1 /media/removable/
-
-# backup your chrome and kill chrome
-chronos@localhost $ sudo mv /opt/google/chrome /opt/google/chrome_bak
-chronos@localhost $ sudo killall -9 chrome
-
-# copy & reboot
-chronos@localhost $ sudo cp -r /media/removable/chrome /opt/google/
-chronos@localhost $ sudo chmod 4755 /opt/google/chrome/chrome-sandbox
-chronos@localhost $ sudo reboot
-```
+#### Faster build hack
+* emerge-peppy takes minimum 15 min. You can build chomium manually in chroot.
+* See [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 # Plz
 Send dongseong.hwang(at)intel.com mail if you know better way.
