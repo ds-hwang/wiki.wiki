@@ -42,7 +42,6 @@
 * Blink RenderLayer
  * [Compositing in Blink / WebCore](https://docs.google.com/presentation/d/1dDE5u76ZBIKmsqkWi2apx3BqV8HOcNf4xxBdyNywZR8/edit#slide=id.p)
  * [Compositing in Blink: Recap, update, and squashing](https://docs.google.com/a/intel.com/presentation/d/1WOhbWLkhMyo4vZUaHq-FO-mt0B2sejXw-lMwohD5iUo/edit#slide=id.g2a949df15_00)
- * [Next-gen Compositing: Squashing](https://docs.google.com/a/intel.com/presentation/d/1WOhbWLkhMyo4vZUaHq-FO-mt0B2sejXw-lMwohD5iUo/edit#slide=id.g2a8a2080a_088)
 * [Autosizing Behavior Proposals](https://docs.google.com/a/intel.com/document/d/1ZDTJ--IX7qI5QuKMo6aItaZeRuRQajj4GEIB4bCNd-Y/edit)
 * [State of Fonts & International Layout in Blink](https://docs.google.com/document/d/10k5kK_9DAZFkHDK_tGgFiXzyvBu6uZFdPwxShIi5pTk/edit)
 
