@@ -1,18 +1,18 @@
-* my opinion: It's so burdensome. After this course, you might like Tizen more...
+* My opinion: It's so burdensome. After this course, you might like Tizen more...
  * Major reasons:
- * you can not launch your custom chrome in command line. What you can do is to reboot everytime.
+ * You can not launch your custom chrome in command line. What you can do is to reboot everytime.
  * Emerge, chromium os and Gentoo build tool, is so slow to build & package.
-* target listener: chromium dev to want to test their changes on real device.
-* why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/amd64/arm, not real device. and there is no document about it.
+* Target listener: chromium dev to want to test their changes on real device.
+* Why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/amd64/arm, not real device. and there is no document about it.
  * Although Ryan Cui improve [ChromeSDK and --sdk-path option](http://code.metager.de/source/history/google/chromiumos/chromite/lib/gs.py), there is not official document.
 * I explain for peppy (Acer C720/C720P) but it can be applied for [all devices](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices).
-* I made it on Ubuntu 14.04. I guess above 12.04 is fine.
+* I made it on Ubuntu 14.04. I guess it could work fine on 12.04
 
 # Build image and flash to the device
-* follow [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories) until installing Chromium OS on your Device. It works well for peppy also.
+* Follow [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories) until installing Chromium OS on your Device. It works well for peppy also.
 * Don't read [Quick Start Guide](http://www.chromium.org/chromium-os/quick-start-guide). It makes you confused.
 * Intel employee: Don't read [Intel 'Getting Started With Chrome OS' Guide](https://otc-chromeos1.jf.intel.com/wiki/getting-started-chromeos.html). The internal repo seems to be not maintained. It wastes my 1 day.
-* you probably runs following commands in chroot.
+* You probably run following commands in chroot.
 ```
 # make your image
 export BOARD=peppy
@@ -46,7 +46,7 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_image.bin
  * Both env variables should be passed to sudo. I don't know why.
 
 ## after repo sync
-* you don't need to setup_board again, although it's really small part.
+* You don't need to run setup_board again, although it's really small part.
 ```
 ~/trunk/src/scripts/update_chroot
 export BOARD=peppy
@@ -55,7 +55,7 @@ export BOARD=peppy
 ```
 
 # Build Chromium and deploy
-I guess there is better way but it is the best among what I found.
+I guess there is a better way but it is the best way among what I found.
 
 ## Build
 ### Background
@@ -76,7 +76,7 @@ $ export CHROME_ORIGIN=LOCAL_SOURCE
 $ ./build_packages --board=peppy --nowithdebug
 ...
 ```
- * install & reboot chromebook to test
+ * Install & reboot chromebook to test
 
 * You need additional 16GB
  * out_peppy ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_peppy`
@@ -90,19 +90,19 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 ```
  * It takes 15 min when you change one line in chromium source code. :(
 
-* reuse your usb that you flash the image.
+* Reuse your usb that you flash the image.
 * ROOT-A partition is chromeos's `/`
-* copy your custom chrome to ROOT-A
+* Copy your custom chrome to ROOT-A
 ```
 sudo mv /media/dshwang/ROOT-A/opt/google/chrome /media/dshwang/ROOT-A/opt/google/chrome_bak
 sudo cp -r ~/chromiumos/chroot/build/peppy/opt/google/chrome /media/dshwang/ROOT-A/opt/google/
 sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 ```
-* boot usb chromeos via ctrl+u
+* Boot usb chromeos via ctrl+u
 
 #### Faster build hack
 * emerge-peppy takes minimum 15 min. You can build chomium manually in chroot.
 * See [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 # Plz
-Send dongseong.hwang(at)intel.com mail if you know better way.
+Send dongseong.hwang(at)intel.com mail if you know a better way.
