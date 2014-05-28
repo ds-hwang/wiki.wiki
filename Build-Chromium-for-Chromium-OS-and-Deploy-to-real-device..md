@@ -15,7 +15,10 @@
 * You probably run following commands in chroot.
 ```
 # make your image
-export BOARD=peppy
+$ cros_sdk 
+Now you're in the chroot environment.
+
+chroot$ export BOARD=peppy
 ./setup_board --board=${BOARD}
 ./set_shared_user_password.sh
 ./build_packages --board=peppy --nowithdebug
