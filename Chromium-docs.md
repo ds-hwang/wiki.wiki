@@ -24,10 +24,12 @@
  * [Scheduler testing using synthetic delays (great seq. diagram)](https://docs.google.com/a/intel.com/document/d/17yhE5Po9By0sCdM1yZT3LiUECaUr_94rQt9j-4tOQIM/edit)
 * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
 * [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
-* Hybrid Accelerated Rasterization
+* Chrome GPU Rasterization
  * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
  * [Phase2](https://docs.google.com/a/intel.com/document/d/1ZWOgutW0RxsTj7oatw7W04sdv_AnKZnMt3z3KikoDQo/edit#heading=h.w4tmmds36w6q)
-* [Zero-Copy Design](https://docs.google.com/a/intel.com/drawings/d/1lNiHCdW4057Ke_0GNhtlmDjAKo9do7HXe_dbVWktasg/edit?pli=1)
+* Zero-Copy
+ * [Zero-Copy Design](https://docs.google.com/a/intel.com/drawings/d/1lNiHCdW4057Ke_0GNhtlmDjAKo9do7HXe_dbVWktasg/edit?pli=1)
+ * [GpuMemoryBuffer](https://docs.google.com/a/intel.com/document/d/1SaTYTBvHWWDKA3MPJPpQ-79RNgdS4Xu4g3KiD39VQjU/edit#heading=h.98tb09wdz4gu)
 * [Tile Prioritization Design](https://docs.google.com/a/intel.com/document/d/1tkwOlSlXiR320dFufuA_M-RF9L5LxFWmZFg5oW35rZk/edit#heading=h.9xrmglkazq29)
 * [Better Video Frame Scheduling](https://docs.google.com/a/intel.com/document/d/1xauQd5Tt2MuM82MAwIqIW7IEkVj4VnjWBB-zUODfERQ/edit?pli=1#heading=h.8st0u1s3qv1g)
 
