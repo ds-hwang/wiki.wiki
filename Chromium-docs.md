@@ -71,4 +71,5 @@
 * [Gralloc](https://wiki.mozilla.org/Platform/GFX/Gralloc)
 
 ## OpenGL
+* [ANGLE](https://docs.google.com/a/intel.com/presentation/d/1CucIsdGVDmdTWRUbg68IxLE5jXwCb2y1E9YVhQo0thg/pub?start=false&loop=false#slide=id.g26efd2cf6_0178)
 * [GL NV Path Rendering](http://developer.download.nvidia.com/assets/gamedev/files/GL_NV_path_rendering.txt)
