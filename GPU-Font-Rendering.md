@@ -3,6 +3,7 @@
 1. Generate glyph contours via Freetype
 1. Generate shadow glyph via [z=min((1-abs(x)),(1-abs(y)))](http://www.wolframalpha.com/input/?i=z%3Dmin%28%281-abs%28x%29%29%2C%281-abs%28y%29%29%29)
  * Above formula avoids edge defeat of SDF, but impossible :-1: via brute-force
+ * Above formula converts circle to rounded rect.
  * [Gaussian z=e^(-x^2 -y^2)](http://www.wolframalpha.com/input/?i=z%3De%5E%28-x%5E2+-y%5E2%29), [Bilinear z=(1-abs(x))(1-abs(y))](http://www.wolframalpha.com/input/?i=z%3D%281-abs%28x%29%29%281-abs%28y%29%29)
 
 # Reference
