@@ -9,6 +9,7 @@
 ## How about using glyph bitmap as SDF?
 1. Generate glyph bitmap via Freetype
 1. Use the bitmap as SDF bitmap.
+1. Need to experiment
 
 # Reference
 * Signed Distance Field
