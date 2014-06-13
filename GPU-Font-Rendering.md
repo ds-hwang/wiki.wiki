@@ -19,4 +19,8 @@
  * [WRATH](https://github.com/nomovok-opensource/wrath)
 * Others
  * [Android Font Rendering](https://medium.com/on-coding/androids-font-renderer-c368bbde87d9)
+* 2D Vector graphics via GPU
  * [Loop-Blinn Rendering Vector Art on the GPU](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch25.html)
+ * [Chapter 22. Fast Prefiltered Lines](http://http.developer.nvidia.com/GPUGems2/gpugems2_chapter22.html)
+ * [OpenGL Tessellation via glu](http://www.songho.ca/opengl/gl_tessellation.html#winding_rules)
+ * [Edge distance AA of WebKit](http://abandonedwig.info/blog/2013/02/24/edge-distance-anti-aliasing.html)
