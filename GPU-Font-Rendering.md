@@ -22,6 +22,8 @@
  * [Vector Texture Maps on the GPU - easy AA](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.2464&rep=rep1&type=pdf)
  * [Vector Texture Maps on the GPU - correct AA](http://alice.loria.fr/publications/papers/2005/VTM/vtm.pdf)
  * [WRATH](https://github.com/nomovok-opensource/wrath)
+* Other Font technique
+ * [Higher Quality 2D Text Rendering](http://jcgt.org/published/0002/01/04/paper.pdf) : it explain how to translate sub-pixel layer by sub-pixel.
 * Others
  * [Android Font Rendering](https://medium.com/on-coding/androids-font-renderer-c368bbde87d9)
 * 2D Vector graphics via GPU
