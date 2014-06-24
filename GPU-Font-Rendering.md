@@ -28,7 +28,8 @@
 * Font general
  * [Adobe: Type rendering on the web series](http://blog.typekit.com/2010/10/05/type-rendering-on-the-web/)
  * [Hinting](https://www.typotheque.com/articles/hinting)
- * [Font Rasterization](http://www.antigrain.com/research/font_rasterization/) : implementation detail.
+ * [Font Rasterization](http://www.antigrain.com/research/font_rasterization/) : subpixel + y-directional hinting.
+ * [Subpixel rendering](https://www.grc.com/cleartype.htm)
 * 2D Vector graphics via GPU
  * [Loop-Blinn Rendering Vector Art on the GPU](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch25.html)
  * [Chapter 22. Fast Prefiltered Lines](http://http.developer.nvidia.com/GPUGems2/gpugems2_chapter22.html)
