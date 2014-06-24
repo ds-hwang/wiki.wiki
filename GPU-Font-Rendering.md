@@ -37,3 +37,4 @@
  * [Edge distance AA of WebKit](http://abandonedwig.info/blog/2013/02/24/edge-distance-anti-aliasing.html)
  * [Distance Approximations for Rasterizing Implicit Curves](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.62.4283&rep=rep1&type=pdf) : sd = f/gradient
  * [Nvidia path extentions paper](https://www.graphics.rwth-aachen.de/media/teaching_files/kilgard_2012_pathrendering.pdf)
+ * [Gamma FAQ](http://www.poynton.com/GammaFAQ.html)
