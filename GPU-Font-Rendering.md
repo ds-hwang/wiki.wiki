@@ -24,8 +24,10 @@
  * [WRATH](https://github.com/nomovok-opensource/wrath)
 * Other Font technique
  * [Higher Quality 2D Text Rendering](http://jcgt.org/published/0002/01/04/paper.pdf) : it explain how to translate sub-pixel layer by sub-pixel.
-* Others
  * [Android Font Rendering](https://medium.com/on-coding/androids-font-renderer-c368bbde87d9)
+* Font general
+ * [Adobe: Type rendering on the web series](http://blog.typekit.com/2010/10/05/type-rendering-on-the-web/)
+ * [Hinting](https://www.typotheque.com/articles/hinting)
 * 2D Vector graphics via GPU
  * [Loop-Blinn Rendering Vector Art on the GPU](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch25.html)
  * [Chapter 22. Fast Prefiltered Lines](http://http.developer.nvidia.com/GPUGems2/gpugems2_chapter22.html)
