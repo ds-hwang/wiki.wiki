@@ -18,6 +18,7 @@
  * [libGDX](https://github.com/libgdx/libgdx/wiki/Distance-field-fonts) implementation detail of valve's paper.
  * [GLyphy](https://code.google.com/p/glyphy/) is a signed-distance-field (SDF) text renderer. [Video](http://vimeo.com/83732058), [Slide](http://behdad.org/glyphy_slides.pdf)
  * [Freetype-gl](https://code.google.com/p/freetype-gl/)
+ * [Anti-aliased Euclidean distance transform](http://vcl.itn.liu.se/publications/2011/GS11/edtaa_preprint.pdf)
 * Vector Texture Maps
  * [Vector Texture Maps on the GPU - easy AA](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.2464&rep=rep1&type=pdf)
  * [Vector Texture Maps on the GPU - correct AA](http://alice.loria.fr/publications/papers/2005/VTM/vtm.pdf)
