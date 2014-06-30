@@ -4,6 +4,7 @@
 # Git
 * https://opensource.intel.com/linux-wiki/Using_git
 * [Using_git_with_a_proxy](http://elinux.org/Using_git_with_a_proxy)
+* [heroku](http://stackoverflow.com/questions/10555546/error-in-git-push-heroku-master-through-ssh-behind-proxy)
 
 # SVN
 * https://groups.google.com/a/chromium.org/forum/#!msg/chromium-dev/czLBQAhdKN4/zojF83P9g_AJ
