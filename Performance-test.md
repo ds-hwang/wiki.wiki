@@ -53,3 +53,9 @@ PictureLayerTilingPerfTest.
 
 ## compare
 * load file:///[chromium]/src/tools/perf/results.html
+
+# Reference
+* [AndroidTestInstructions](https://code.google.com/p/chromium/wiki/AndroidTestInstructions)
+* [Telemetry: Run Benchmarks Locally](http://www.chromium.org/developers/telemetry/run_locally)
+* [Layout Test](https://sites.google.com/a/chromium.org/dev/developers/testing/webkit-layout-tests)
+* [Chrome Performance Dashboard](https://chromeperf.appspot.com/)
