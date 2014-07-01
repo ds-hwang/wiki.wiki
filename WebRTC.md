@@ -115,6 +115,62 @@ Create WebMediaPlayerMS
 #1 0x7fe6ff1a5b17 content::WebMediaPlayerMS::WebMediaPlayerMS()
 ...
 ```
+
+# DesktopCapture
+## creation
+
+```
+// main thread in render process
+#1 0x7f95fb0052fa content::VideoCaptureImplManager::StartCapture()
+#2 0x7f95fb112c60 content::VideoCapturerDelegate::StartCapture()
+#3 0x7f95fb1121a8 content::MediaStreamVideoCapturerSource::StartSourceImpl()
+#4 0x7f95fb1165cd content::MediaStreamVideoSource::OnSupportedFormats()
+#5 0x7f95fb1132a5 content::VideoCapturerDelegate::GetCurrentSupportedFormats()
+#6 0x7f95fb115f2d content::MediaStreamVideoSource::AddTrack()
+#7 0x7f95fb1176a8 content::MediaStreamVideoTrack::MediaStreamVideoTrack()
+#8 0x7f95fb117771 content::MediaStreamVideoTrack::CreateVideoTrack()
+#9 0x7f95fb10fa88 content::MediaStreamImpl::UserMediaRequestInfo::CreateAndStartVideoTrack()
+#10 0x7f95fb110378 content::MediaStreamImpl::CreateVideoTracks()
+#11 0x7f95fb110582 content::MediaStreamImpl::OnStreamGenerated()
+#12 0x7f95fb10be0f content::MediaStreamDispatcher::OnStreamGenerated()
+#13 0x7f95fb10ab8e content::MediaStreamDispatcher::OnMessageReceived()
+#14 0x7f95fb0582e2 content::RenderViewImpl::OnMessageReceived()
+...
+#30 0x7f95fcd4d2f8 ChromeMain
+
+// capture thread
+#1 0x7f4d7530c9a6 content::VideoCaptureImpl::StartCaptureInternal()
+#2 0x7f4d7530e7bd content::VideoCaptureImpl::StartCapture()
+...
+#13 0x7f4d6d47230d clone
+
+// io thread in browser process
+#1 0x7f6ba5b37d85 content::VideoCaptureManager::StartCaptureForClient()
+#2 0x7f6ba5b3260c content::VideoCaptureHost::OnStartCapture()
+#3 0x7f6ba5b31d63 content::VideoCaptureHost::OnMessageReceived()
+...
+#18 0x7f6ba5939ca5 content::BrowserThreadImpl::IOThreadRun()
+...
+#23 0x7f6b9dfa730d clone
+
+// capture thread
+#1 0x7f0f4a7296e3 content::ThreadSafeCaptureOracle::ThreadSafeCaptureOracle()
+#2 0x7f0f4a72a55c content::ContentVideoCaptureDeviceCore::AllocateAndStart()
+#3 0x7f0f4ab4ad9e content::DesktopCaptureDeviceAura::AllocateAndStart()
+#4 0x7f0f4a7a4a0c content::VideoCaptureManager::DoStartDeviceOnDeviceThread()
+...
+#16 0x7f0f42c1530d clone
+
+// main thread
+#1 content::DesktopVideoCaptureMachine::Start() from AllocateAndStart()
+...
+```
+
+## delivery mailbox
+```
+dfsdfs
+```
+
 # gpu accl point
 * need huge change of VideoCaptureDeviceLinux
 * V4L2 support needed: http://elinux.org/images/4/4a/Video4Linux_Current_Status_and_Future_Work.pdf
