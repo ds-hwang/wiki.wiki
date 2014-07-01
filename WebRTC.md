@@ -169,14 +169,14 @@ Create WebMediaPlayerMS
 ## delivery mailbox
 ```
 // cc thread in browser process
-#1 0x7f49fe810f75 cc::PostCopyCallbackToMainThread() -> call SendResult in main thread. see CreateRelayRequest.
+#1 0x7f49fe810f75 cc::PostCopyCallbackToMainThread() -> call SendResult in main thread. see CreateRelayRequest in Layer::PushPropertiesTo()
 #2 0x7f49fe8112a3 base::internal::Invoker<>::Run()
 #3 0x7f49fe838611 cc::CopyOutputRequest::SendResult() -> frame for cppy
 #4 0x7f49fe838914 cc::CopyOutputRequest::SendTextureResult()
 #5 0x7f49fe848ef5 cc::GLRenderer::GetFramebufferPixelsAsync()
 #6 0x7f49fe84957e cc::GLRenderer::CopyCurrentRenderPassToBitmap()
 #7 0x7f49fe83af6d cc::DirectRenderer::DrawFrame()
-#8 0x7f49fe8eaf30 ^Ccc::LayerTreeHostImpl::DrawLayers()
+#8 0x7f49fe8eaf30 cc::LayerTreeHostImpl::DrawLayers()
 #9 0x7f49fe90ae3e cc::ThreadProxy::DrawSwapInternal()
 #10 0x7f49fe90b277 cc::ThreadProxy::ScheduledActionDrawAndSwapIfPossible()
 #11 0x7f49fe8c004e cc::Scheduler::DrawAndSwapIfPossible()
