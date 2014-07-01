@@ -168,7 +168,35 @@ Create WebMediaPlayerMS
 
 ## delivery mailbox
 ```
-dfsdfs
+// cc thread in browser process
+#1 0x7f49fe810f75 cc::PostCopyCallbackToMainThread() -> call SendResult in main thread. see CreateRelayRequest.
+#2 0x7f49fe8112a3 base::internal::Invoker<>::Run()
+#3 0x7f49fe838611 cc::CopyOutputRequest::SendResult() -> frame for cppy
+#4 0x7f49fe838914 cc::CopyOutputRequest::SendTextureResult()
+#5 0x7f49fe848ef5 cc::GLRenderer::GetFramebufferPixelsAsync()
+#6 0x7f49fe84957e cc::GLRenderer::CopyCurrentRenderPassToBitmap()
+#7 0x7f49fe83af6d cc::DirectRenderer::DrawFrame()
+#8 0x7f49fe8eaf30 ^Ccc::LayerTreeHostImpl::DrawLayers()
+#9 0x7f49fe90ae3e cc::ThreadProxy::DrawSwapInternal()
+#10 0x7f49fe90b277 cc::ThreadProxy::ScheduledActionDrawAndSwapIfPossible()
+#11 0x7f49fe8c004e cc::Scheduler::DrawAndSwapIfPossible()
+#12 0x7f49fe8c2748 cc::Scheduler::ProcessScheduledActions()
+#13 0x7f49fe8c3010 cc::Scheduler::OnBeginImplFrameDeadline()
+...
+#23 0x7f49f868e182 start_thread
+
+// main thread
+#1 0x7f8da16fde91 content::(anonymous namespace)::DesktopVideoCaptureMachine::ProcessCopyOutputResponse()
+#2 0x7f8da16fe9ee content::(anonymous namespace)::DesktopVideoCaptureMachine::DidCopyOutput()
+#3 0x7f8da16fd78d base::internal::Invoker<>::Run()
+#4 0x7f8d9fc443f1 cc::CopyOutputRequest::SendResult()
+#5 0x7f8d9fc1cb1e cc::RunCopyCallbackOnMainThread()
+...
+#9 0x7fd8dae98b29 base::MessagePumpGlib::HandleDispatch()
+#10 0x7fd8dae98b6d base::(anonymous namespace)::WorkSourceDispatch()
+#11 0x7fd8d6378e04 g_main_context_dispatch
+...
+#25 0x7f8da33ad2f8 ChromeMain
 ```
 
 # gpu accl point
