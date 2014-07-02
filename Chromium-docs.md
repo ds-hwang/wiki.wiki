@@ -32,6 +32,7 @@
  * [GpuMemoryBuffer](https://docs.google.com/a/intel.com/document/d/1SaTYTBvHWWDKA3MPJPpQ-79RNgdS4Xu4g3KiD39VQjU/edit#heading=h.98tb09wdz4gu)
 * [Tile Prioritization Design](https://docs.google.com/a/intel.com/document/d/1tkwOlSlXiR320dFufuA_M-RF9L5LxFWmZFg5oW35rZk/edit#heading=h.9xrmglkazq29)
 * [Better Video Frame Scheduling](https://docs.google.com/a/intel.com/document/d/1xauQd5Tt2MuM82MAwIqIW7IEkVj4VnjWBB-zUODfERQ/edit?pli=1#heading=h.8st0u1s3qv1g)
+* [Graphics Context Eviction](https://docs.google.com/a/intel.com/document/d/182Z4hVGa_lmDV5gYtzevyEelpgenTouqhLjh0eqkWsg/edit#heading=h.jcrsubd64icn)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
