@@ -2,7 +2,7 @@
 
 * WebRTC
 ```
-> chrome --enable-usermedia-screen-capturing --ignore-gpu-blacklist --enable-experimental-web-platform-features
+> chrome --enable-usermedia-screen-capturing --ignore-gpu-blacklist --enable-experimental-web-platform-features --enable-vaapi-accelerated-video-encode 
 ```
 
 # creation
