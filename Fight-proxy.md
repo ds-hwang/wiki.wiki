@@ -8,3 +8,10 @@
 
 # SVN
 * https://groups.google.com/a/chromium.org/forum/#!msg/chromium-dev/czLBQAhdKN4/zojF83P9g_AJ
+
+# ICECC
+* block zombie
+```
+> telnet 10.237.72.31 8766
+ blockcs <ip>
+```
