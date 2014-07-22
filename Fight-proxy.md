@@ -15,3 +15,7 @@
 > telnet 10.237.72.31 8766
  blockcs <ip>
 ```
+
+# cmd on Windows
+* run cmd as admin mode
+* `> netsh winhttp import proxy ie`
