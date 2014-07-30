@@ -1,0 +1,101 @@
+* This doc is originally written by rakuco, and amended by me.
+
+# Use icecream from git.
+The current stable version does not support the "cross compiling for multiple targets in the same environment" feature that we need here, so you have to clone and build a newer icecc yourself.
+```
+$ git clone https://github.com/icecc/icecream.git
+$ cd icecream
+$ ./autogen.sh
+$ ./configure --prefix=/where/you/want/to/install
+$ make && make install
+```
+
+If you're using a Debian-based distro, or basically any distro that uses sysv rc files to start iceccd and reads icecc.conf to configure the daemon, you can tell it to use your iceccd binary instead of the system-wide one. As root:
+* Stop iceccd if it's running. ``` > sudo service iceccd stop```
+* Edit icecc.conf and add a line like this: ```DAEMON="/path/to/your/new/iceccd"```
+* Restart iceccd. ```> sudo service iceccd start```
+
+# Set up the default compiler paths for icecc to use.
+* The instructions in the link at the beginning describe everything that needs to be done.
+* In short, you have to create symlinks to the icecc binary with the same name as the toolchain binaries in android_tools, and adjust your $PATH so that it comes _before_ the directory with the actual binaries, which also needs to be in $PATH. This is the same thing that needs to be done for your regular GCC binaries, the difference is that this is not done automatically for you.
+* Get native build env: ``` > icecc --build-native ```
+* Edit ~/.bashrc
+```
+export PATH=</where/you/want/to/install>/bin:</where/you/want/to/install>/install/libexec/icecc/bin:$PATH
+export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz
+```
+
+# Set up clang for chromium linux <NOT WORK>
+* Make clang env: ``` > icecc-create-env --clang <your chromium src>/third_party/llvm-build/Release+Asserts/bin/clang```
+* Edit ~/.bashrc
+```
+export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,clang:$ICECCPATH/clang.tar.gz
+```
+* Create symbolic link of clang
+```
+> cd </where/you/want/to/install>/libexec/icecc/bin
+> ln -s </where/you/want/to/install>/bin/icecc clang
+```
+* Add GYP_DEFINE
+```
+export GYP_DEFINES=$GYP_DEFINES' clang=1 make_clang_dir=</where/you/want/to/install>/libexec/icecc'
+```
+
+# Set up the arm cross-compilation paths for icecc to use
+* Make clang env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
+* Edit ~/.bashrc
+```
+export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
+export PATH=$PATH:<your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin
+```
+* Create symbolic link of clang
+```
+> cd </where/you/want/to/install>/libexec/icecc/bin
+> ln -s `which icecc` arm-linux-androideabi-gcc
+> ln -s `which icecc` arm-linux-androideabi-g++
+```
+* Add GYP_DEFINE
+```
+export GYP_DEFINES=$GYP_DEFINES' android_toolchain=</where/you/want/to/install>/libexec/icecc/bin'
+```
+
+# Reference
+* [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
+* [rakuco's script](https://gist.github.com/rakuco/96164b42db3e4600d384)
+```
+# Put this in ~/.zshrc, ~/.bashrc or whatever. It assumes you have android_tools checked out.
+# Double-check if the paths are correct.
+function cr-setup-android-toolchain()
+{
+    if [ "`basename $PWD`" != "src" ]; then
+        echo "Make sure you're at src/."
+        return
+    fi
+ 
+    local chromium_toolchain_path="$PWD/third_party/android_tools/ndk/toolchains/x86-4.6/prebuilt/linux-x86_64/bin"
+    local toolchain_binary_prefix="i686-linux-android"
+    local toolchain_root="$PWD/icecc-android"
+    local toolchain_android_path="$toolchain_root/ia32/android_toolchain"
+ 
+    # Set up our own |android_toolchain| and the icecc symlinks there.
+    mkdir -p $toolchain_android_path
+    pushd -q $toolchain_android_path
+    for f in $chromium_toolchain_path/*; do
+        ln -sf $f
+    done
+    ln -sf `which icecc` "$toolchain_binary_prefix-gcc"
+    ln -sf `which icecc` "$toolchain_binary_prefix-g++"
+    popd -q
+ 
+    # Create native environment tarballs.
+    local envname=`icecc-create-env --gcc /usr/bin/gcc /usr/bin/g++ 5>&1 2>/dev/null | tail -n 1`
+    mv $envname $toolchain_root/native-toolchain.tar.gz
+    envname=`icecc-create-env --gcc $chromium_toolchain_path/${toolchain_binary_prefix}-gcc $chromium_toolchain_path/${toolchain_binary_prefix}-g++ 5>&1 2>/dev/null | tail -n 1`
+    mv $envname $toolchain_android_path/toolchain.tar.gz
+ 
+    export ICECC_VERSION=$toolchain_root/native-toolchain.tar.gz,$toolchain_android_path/toolchain.tar.gz=$toolchain_binary_prefix
+    export PATH=$toolchain_android_path:$chromium_toolchain_path:$PATH
+ 
+    echo "Done. Remember to pass -Dtarget_arch=ia32 -Dandroid_toolchain=${toolchain_android_path} to gyp_xwalk"
+}
+```
