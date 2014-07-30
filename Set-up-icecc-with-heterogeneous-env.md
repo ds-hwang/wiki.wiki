@@ -40,7 +40,7 @@ export PATH=$PATH:<your chromium src>/third_party/llvm-build/Release+Asserts/bin
 ```
 * Add GYP_DEFINE
 ```
-export GYP_DEFINES=$GYP_DEFINES' clang=1 make_clang_dir=</where/you/want/to/install>/libexec/icecc'
+export GYP_DEFINES=$GYP_DEFINES' clang=1 make_clang_dir=</where/you/want/to/install>/libexec/icecc clang_use_chrome_plugins=0'
 ```
 
 # Set up the arm cross-compilation paths for icecc to use
