@@ -29,12 +29,14 @@ export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz
 * Make clang env: ``` > icecc-create-env --clang <your chromium src>/third_party/llvm-build/Release+Asserts/bin/clang```
 * Edit ~/.bashrc
 ```
-export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,clang:$ICECCPATH/clang.tar.gz
+export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/clang.tar.gz=clang
+export PATH=$PATH:<your chromium src>/third_party/llvm-build/Release+Asserts/bin
 ```
 * Create symbolic link of clang
 ```
 > cd </where/you/want/to/install>/libexec/icecc/bin
 > ln -s </where/you/want/to/install>/bin/icecc clang
+> ln -s </where/you/want/to/install>/bin/icecc clang++
 ```
 * Add GYP_DEFINE
 ```
