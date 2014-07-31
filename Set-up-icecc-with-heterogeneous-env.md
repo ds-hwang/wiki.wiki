@@ -53,6 +53,8 @@ export PATH=$PATH:<your src>/third_party/android_tools/ndk/toolchains/arm-linux-
 * Create symbolic link of clang
 ```
 > cd </where/you/want/to/install>/libexec/icecc/bin
+// android build system uses *-strip and etc.
+> for f in <chromium src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/*; do ln -s $f; done;
 > ln -s `which icecc` arm-linux-androideabi-gcc
 > ln -s `which icecc` arm-linux-androideabi-g++
 ```
