@@ -73,13 +73,24 @@ I guess there is a better way but it is the best way among what I found.
 #### Standard way
 * Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
  * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
- * Create chromium os image from `build_packages` step.
+ * Enter chroot with --chrome_root option to inform the location of your chromium checkout.
+```
+$ cd $HOME/cros
+$ cros_sdk --enter --chrome_root=$HOME/chromium
+```
+ * Now that you are inside the chroot. Create chromium os image from `build_packages` step. CHROME_ORIGIN=LOCAL_SOURCE inform chromium os build system to build chromium using your chromium checkout.
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
-$ ./build_packages --board=peppy --nowithdebug
-...
+$ export BOARD=peppy
+$ ./build_packages --board=${BOARD} --nowithdebug
+$ ./build_image --board=${BOARD} --noenable_rootfs_verification dev
+... // more
 ```
  * Install & reboot chromebook to test
+ * If you want to build a single package, instead of running buid_packages you can manually run emerge. For instance the chromium package can be built with:
+```
+$ emerge-peppy chromeos-base/chromeos-chrome﻿
+```
 
 * You need additional 16GB
  * out_peppy ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_peppy`
