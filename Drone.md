@@ -1,5 +1,12 @@
 # Parrot AR Drone2
+## nodejs
 * [node-ar-drone](https://github.com/felixge/node-ar-drone) : father of everything
 * [drone-browser](https://github.com/functino/drone-browser) : father of browserfy
 * [ardrone-webflight](https://github.com/eschnou/ardrone-webflight) : great sum-up
 * [nodecopter-panorama](https://github.com/dawid-sklodowski/nodecopter-panorama) : I need to port it to linux
+
+## native or java
+* [Official AR.drone SDK](https://projects.ardrone.org/projects/show/ardrone-api)
+* [DevFest AR.Drone hacking](https://docs.google.com/a/intel.com/presentation/d/1G43OMDPZxDq-6oxrOYVrg8X8_raFo7GgWMCc83gOApM/edit#slide=id.g104fc2e5_0_33)
+* [javadrone](https://code.google.com/p/javadrone/)
+* [moder.AR.drone](https://github.com/xperimental/moder.AR.drone)
