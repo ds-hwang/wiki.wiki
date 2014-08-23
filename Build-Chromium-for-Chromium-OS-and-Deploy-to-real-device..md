@@ -21,7 +21,7 @@ Now you're in the chroot environment.
 chroot$ export BOARD=peppy
 ./setup_board --board=${BOARD}
 ./set_shared_user_password.sh
-./build_packages --board=peppy --nowithdebug
+./build_packages --board=${BOARD} --nowithdebug
 ./build_image --board=${BOARD} --noenable_rootfs_verification dev
 
 # optional: check if the image is good
