@@ -19,3 +19,6 @@
  * [github](https://github.com/tazsingh/skynet)
  * [youtube](https://www.youtube.com/watch?v=IWhQKjV8A4k)
 
+## interesting
+* https://github.com/brianleroux/phonegap-android-speech-to-ardrone
+* https://github.com/smilk12/AA-UAV
