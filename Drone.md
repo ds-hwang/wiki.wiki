@@ -13,9 +13,9 @@
 
 ## chrome package apps
 * chrome-app-samples/parrot-ar-drone
- * (github)[https://github.com/GoogleChrome/chrome-app-samples/tree/master/parrot-ar-drone]
- * (youtube)[https://www.youtube.com/watch?v=K7sG1dRSn4c]
+ * [github](https://github.com/GoogleChrome/chrome-app-samples/tree/master/parrot-ar-drone)
+ * [youtube]([https://www.youtube.com/watch?v=K7sG1dRSn4c)
 * skynet - toronto
- * (github)[https://github.com/tazsingh/skynet]
- * (youtube)[https://www.youtube.com/watch?v=IWhQKjV8A4k]
+ * [github](https://github.com/tazsingh/skynet)
+ * [youtube](https://www.youtube.com/watch?v=IWhQKjV8A4k)
 
