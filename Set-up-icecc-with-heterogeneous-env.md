@@ -103,3 +103,15 @@ function cr-setup-android-toolchain()
     echo "Done. Remember to pass -Dtarget_arch=ia32 -Dandroid_toolchain=${toolchain_android_path} to gyp_xwalk"
 }
 ```
+
+# clang on icess
+
+* [clang dev](http://llvm.org/apt/)
+* [ubuntu bug for icecc with clang](https://github.com/icecc/icecream/issues/58)
+* [Nico's answer distcc + clang](https://groups.google.com/a/chromium.org/forum/#!topic/clang/WR07rBBzGuk)
+
+
+# Reference
+* [icecc wiki](https://github.com/icecc/icecream#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
+* [icecc android fork](https://github.com/ragner/icecream/wiki/Android-build)
+
