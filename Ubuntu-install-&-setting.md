@@ -20,11 +20,10 @@ export no_proxy=intel.com,.intel.com,10.0.0.0/8,192.168.0.0/16,127.0.0.0/8,local
 .gbs.conf
 .gdbinit
 .gitconfig
-.gyp
+.gyp/
 icecc.conf
 .npmrc
-.ssh
-sudoers
+.ssh/
 .viminfo
 .vimrc
 ```
@@ -33,3 +32,9 @@ sudoers
 * [System monitor](http://www.addictivetips.com/ubuntu-linux-tips/view-network-memory-and-cpu-usage-from-system-tray-in-ubuntu-linux/)
 * [weather](http://www.noobslab.com/2013/01/install-my-weather-indicator-in-ubuntu.html﻿)
 
+# visudo
+* copy ```sudoers sudoers.d/```
+
+# heroku
+* [Getting Started with Node.js on Heroku](https://devcenter.heroku.com/articles/getting-started-with-nodejs#set-up)
+* [Clone the Repository](https://dashboard-next.heroku.com/apps/browsertests/code)
