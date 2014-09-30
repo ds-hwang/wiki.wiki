@@ -20,3 +20,7 @@
 * run cmd as admin mode
 * `> netsh winhttp import proxy ie`
 * [reference](http://winplat.net/post/2012/04/06/Configure-Proxy-settings-for-WinHttp-on-Windows-2008-R2-and-Windows-7.aspx)
+
+# Ubuntu
+* Use dconf-editor
+* [ignore hosts](http://askubuntu.com/questions/435163/how-to-make-ubuntu-honor-ignore-hosts-proxy-settings-for-ipv6)
