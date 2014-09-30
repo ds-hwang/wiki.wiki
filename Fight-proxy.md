@@ -24,3 +24,6 @@
 # Ubuntu
 * Use dconf-editor
 * [ignore hosts](http://askubuntu.com/questions/435163/how-to-make-ubuntu-honor-ignore-hosts-proxy-settings-for-ipv6)
+
+# Intel google apps
+* For some reason, 10.237.68.* ip is needed to initialize chrome account.
