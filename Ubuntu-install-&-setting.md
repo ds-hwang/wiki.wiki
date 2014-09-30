@@ -38,3 +38,6 @@ icecc.conf
 # heroku
 * [Getting Started with Node.js on Heroku](https://devcenter.heroku.com/articles/getting-started-with-nodejs#set-up)
 * [Clone the Repository](https://dashboard-next.heroku.com/apps/browsertests/code)
+
+# wayland
+* ```sudo apt-get install libxkbcommon-dev weston libwayland0```
