@@ -65,6 +65,7 @@
 
 ## Skia
 * [Path Ops](https://docs.google.com/presentation/d/1UtkdHuq_OXjbRAf4z7pEN8N7qtOUSVmVjvVKChySOys/edit#slide=id.p)
+ * [Video](https://www.youtube.com/watch?v=OmfliNQsk88)
 * Improve SkPicture perf
  * [Short term RenderObject::Paint() Improvements](https://docs.google.com/a/chromium.org/document/d/1XBs870vLhJaDRAenV8wWyLU6viPOc9-nrNMKHq8S89M/edit#)
  * [SkPicture Caching in Blink](https://docs.google.com/a/chromium.org/document/d/1ElXQH1hyDg-3b9VZ-7tGJb0AKkfjFFnGuEulRLLCfsU/edit#heading=h.9hq0c4uzy61o)
