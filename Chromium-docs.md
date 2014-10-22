@@ -11,6 +11,7 @@
 ## Work in progress
 * [The Future Design of Blink Compositing Updates](https://docs.google.com/a/intel.com/document/d/16beTnE-ovImtDgNZElo7PR0VzNyz3zGuJFiGf1TMTiE/edit)
 * [Ubercompositor](https://docs.google.com/a/intel.com/document/d/1ziMZtS5Hf8azogi2VjSE6XPaMwivZSyXAIIp0GgInNA/edit#)
+ * [Mac delegated rendering](https://sites.google.com/a/chromium.org/dev/developers/design-documents/chromium-graphics/mac-delegated-rendering)
 * [OutputSurface for ModeSwitching in CC](https://docs.google.com/a/intel.com/document/d/1YcEU09zkVvg86C05MbLjeKFLIG1p693Fl1gwol4wT5c/edit#)
 * [Surfaces](https://docs.google.com/a/intel.com/document/d/1RxbffpK_GxPtZscXgIEN0N9ZT7IC8BObnbx9ynw92qg/edit)
 * [Brainstorming Compositor CPU Cost Reduction](https://docs.google.com/a/intel.com/document/d/1WqxdSB1jnwZZv8crH-TfNLEwl_yYHNI91B2fkBAXMgo/edit#heading=h.55grm19hlikl)
