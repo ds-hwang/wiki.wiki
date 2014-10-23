@@ -28,9 +28,11 @@
 * Chrome GPU Rasterization
  * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
  * [Phase2](https://docs.google.com/a/intel.com/document/d/1ZWOgutW0RxsTj7oatw7W04sdv_AnKZnMt3z3KikoDQo/edit#heading=h.w4tmmds36w6q)
-* Zero-Copy
+* Texture upload
  * [Zero-Copy Design](https://docs.google.com/a/intel.com/drawings/d/1lNiHCdW4057Ke_0GNhtlmDjAKo9do7HXe_dbVWktasg/edit?pli=1)
  * [GpuMemoryBuffer](https://docs.google.com/a/intel.com/document/d/1SaTYTBvHWWDKA3MPJPpQ-79RNgdS4Xu4g3KiD39VQjU/edit#heading=h.98tb09wdz4gu)
+ * [Texture Updates](https://docs.google.com/a/intel.com/document/d/1J4lpHqVw9CmIiM3BeVCRT-SIzDcy-EWfUGBjP0yR_S8/edit#heading=h.5wo9e4f10bv2)
+ * [Partial Texture Updates with Uber+Ganesh](https://docs.google.com/a/intel.com/document/d/1yvSVVgJ8bFyWjXGHpb8wDNtGdx8W5co7W0gbzjdFRj0/edit#heading=h.8if3jf64k65p)
 * [Tile Prioritization Design](https://docs.google.com/a/intel.com/document/d/1tkwOlSlXiR320dFufuA_M-RF9L5LxFWmZFg5oW35rZk/edit#heading=h.9xrmglkazq29)
 * [Better Video Frame Scheduling](https://docs.google.com/a/intel.com/document/d/1xauQd5Tt2MuM82MAwIqIW7IEkVj4VnjWBB-zUODfERQ/edit?pli=1#heading=h.8st0u1s3qv1g)
 * [Graphics Context Eviction](https://docs.google.com/a/intel.com/document/d/182Z4hVGa_lmDV5gYtzevyEelpgenTouqhLjh0eqkWsg/edit#heading=h.jcrsubd64icn)
