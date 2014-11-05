@@ -34,6 +34,7 @@
  * [GpuMemoryBuffer](https://docs.google.com/a/intel.com/document/d/1SaTYTBvHWWDKA3MPJPpQ-79RNgdS4Xu4g3KiD39VQjU/edit#heading=h.98tb09wdz4gu)
  * [Texture Updates](https://docs.google.com/a/intel.com/document/d/1J4lpHqVw9CmIiM3BeVCRT-SIzDcy-EWfUGBjP0yR_S8/edit#heading=h.5wo9e4f10bv2)
  * [Partial Texture Updates with Uber+Ganesh](https://docs.google.com/a/intel.com/document/d/1yvSVVgJ8bFyWjXGHpb8wDNtGdx8W5co7W0gbzjdFRj0/edit#heading=h.8if3jf64k65p)
+ * [Texture Compression in Chromium](https://docs.google.com/a/intel.com/document/d/1WdA0ir5J5gzhJ1yizDOigVG1lIQRolaLtI4CWEWcj5g/edit#heading=h.q5qcdlrj90sz)
 * [Tile Prioritization Design](https://docs.google.com/a/intel.com/document/d/1tkwOlSlXiR320dFufuA_M-RF9L5LxFWmZFg5oW35rZk/edit#heading=h.9xrmglkazq29)
 * [Better Video Frame Scheduling](https://docs.google.com/a/intel.com/document/d/1xauQd5Tt2MuM82MAwIqIW7IEkVj4VnjWBB-zUODfERQ/edit?pli=1#heading=h.8st0u1s3qv1g)
 * [Graphics Context Eviction](https://docs.google.com/a/intel.com/document/d/182Z4hVGa_lmDV5gYtzevyEelpgenTouqhLjh0eqkWsg/edit#heading=h.jcrsubd64icn)
