@@ -39,6 +39,9 @@
 * [Better Video Frame Scheduling](https://docs.google.com/a/intel.com/document/d/1xauQd5Tt2MuM82MAwIqIW7IEkVj4VnjWBB-zUODfERQ/edit?pli=1#heading=h.8st0u1s3qv1g)
 * [Graphics Context Eviction](https://docs.google.com/a/intel.com/document/d/182Z4hVGa_lmDV5gYtzevyEelpgenTouqhLjh0eqkWsg/edit#heading=h.jcrsubd64icn)
 * [Chromium NV_path_rendering integration design](https://docs.google.com/a/intel.com/document/d/1bpmw-VPEdODdtkNLMPUVzliFOMvTNENwuEs5zNOOEDo/edit)
+* [Slimming Paint](https://sites.google.com/a/chromium.org/dev/blink/slimming-paint)
+ * [Design doc](https://docs.google.com/a/intel.com/document/d/1w9vjJSV9Itk9UjhuaOMIIhd_LDYAfHbMepkwV5ZNPUI/edit#heading=h.gcmtb6aof29f)
+ * [Slide on BlinkOn3](https://docs.google.com/a/intel.com/presentation/d/1zpGlx75eTNILTGf3s_F6cQP03OGaN2-HACsZwEobMqY/edit#slide=id.p)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
