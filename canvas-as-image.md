@@ -1,4 +1,8 @@
 ```
+{alpha: false, preserveDrawingBuffer: false, antialias: true}
+```
+
+```
 #1 0x7f334062f54b blink::HTMLCanvasElement::copiedImage()
 #2 0x7f33408799df blink::CSSCanvasValue::image()
 #3 0x7f33408bc48c blink::CSSImageGeneratorValue::image()
