@@ -45,6 +45,7 @@
  * [Slide on BlinkOn3](https://docs.google.com/a/intel.com/presentation/d/1zpGlx75eTNILTGf3s_F6cQP03OGaN2-HACsZwEobMqY/edit#slide=id.p)
  * [Representation and implementation of Paint Lists in Blink](https://docs.google.com/a/intel.com/document/d/1fWvFIY41BJHtB4qBHw3_IZYqScurID4KmE2_a6Be0J4/edit#heading=h.li8ekvua4l0d)
  * [Layerization based on display lists](https://docs.google.com/a/intel.com/document/d/1L6vb9JEPFoyt6eNjVla2AbzSUTGyQT93tQKgE3f1EMc/edit#heading=h.dzvfidxapjif)
+* [UIWorker Explainer VERY WIP](https://docs.google.com/a/intel.com/document/d/1XqGkqqoLIYuotk4uvKMES5BgKSLmirRu0tHZmPoEIbI/edit#)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
