@@ -54,6 +54,12 @@ PictureLayerTilingPerfTest.
 ## compare
 * load file:///[chromium]/src/tools/perf/results.html
 
+# Android test
+```
+> build/android/test_runner.py gtest -s content_browsertests --gtest_filter
+WebRtcBrowserTest*
+```
+
 # Reference
 * [AndroidTestInstructions](https://code.google.com/p/chromium/wiki/AndroidTestInstructions)
 * [Telemetry: Run Benchmarks Locally](http://www.chromium.org/developers/telemetry/run_locally)
