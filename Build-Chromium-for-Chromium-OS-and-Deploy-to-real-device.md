@@ -115,6 +115,12 @@ sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 ```
 * Boot usb chromeos via ctrl+u
 
+### Deploy
+```
+cd %CHROME_DIR%/src
+deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=172.11.11.11
+```
+
 #### Faster build hack
 * emerge-peppy takes minimum 15 min. You can build chomium manually in chroot.
 * See [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
