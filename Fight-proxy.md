@@ -3,6 +3,7 @@
 
 # Git
 * https://opensource.intel.com/linux-wiki/Using_git
+ * add .bashrc `export GIT_PROXY_COMMAND=/home/dshwang/bin/proxy_cmd.py`
 * [Using_git_with_a_proxy](http://elinux.org/Using_git_with_a_proxy)
 * [heroku](http://stackoverflow.com/questions/10555546/error-in-git-push-heroku-master-through-ssh-behind-proxy)
 
