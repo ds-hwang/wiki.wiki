@@ -71,7 +71,7 @@ ICECC[24079] 13:52:14: compiler did not start - compiled on 10.237.72.78
 ICECC[24079] 13:52:14: got exception 23 (10.237.72.78) 
 ```
 
- * A1: purge hardening-wrapper `sudo apt-get purge hardening-wrapper`
+ * A1: purge fucking hardening-wrapper (which wastes my 2 days) `sudo apt-get purge hardening-wrapper hardening-includes`
  * A2: purge clang and all gcc and then reinstall only minimal gcc
  * icecc is fucking sensitive like women.
 
