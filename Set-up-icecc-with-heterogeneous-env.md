@@ -63,6 +63,19 @@ export PATH=$PATH:<your src>/third_party/android_tools/ndk/toolchains/arm-linux-
 export GYP_DEFINES=$GYP_DEFINES' android_toolchain=</where/you/want/to/install>/libexec/icecc/bin'
 ```
 
+# Trouble shooting
+* exception 23
+ * this means that your machine makes wrong toolchain.
+```
+ICECC[24079] 13:52:14: compiler did not start - compiled on 10.237.72.78
+ICECC[24079] 13:52:14: got exception 23 (10.237.72.78) 
+```
+
+ * A1: purge hardening-wrapper `sudo apt-get purge hardening-wrapper`
+ * A2: purge clang and all gcc and then reinstall only minimal gcc
+ * icecc is fucking sensitive like women.
+
+
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
 * [rakuco's script](https://gist.github.com/rakuco/96164b42db3e4600d384)
