@@ -9,7 +9,6 @@ I have experience to build chromium on chrome os and tizen. Yocto is way better.
 
   - [Design](#design) - the architecture behind
   - [Howto](#howto) - set up the system environment, build and run
-  - [Bugs](#bugs) - what's not working that we need still to catch up and improve
 
 # Design
 
