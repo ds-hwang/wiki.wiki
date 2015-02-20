@@ -146,6 +146,8 @@ Before `bitbake` you must exclude icecc toolchain wrapper path(e.g. `/usr/lib/ic
 
 
 ### Icecc trouble shooting
+* icecc you builds by yourself gets along with yocto. don't worry.
+
 * exception 23
  * this means that your machine makes wrong toolchain.
 ```
