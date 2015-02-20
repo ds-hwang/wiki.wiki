@@ -3,6 +3,8 @@
 Let's build Chromium on yocto. Both X11 and GBM are built in this doc.
 Acknowledge: @tmpsantos teach me everything. This doc also is copied from https://github.com/otcshare/meta-crosswalk-embedded
 
+I have experience to build chromium on chrome os and tizen. Yocto is way better. Yocto doesn't use chroot, so you can keep the source in another partition of storage. 
+
 # Contents
 
   - [Design](#design) - the architecture behind
