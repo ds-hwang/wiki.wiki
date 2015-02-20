@@ -1,0 +1,160 @@
+# Introduction
+
+Let's build Chromium on yocto. Both X11 and GBM are built in this doc.
+Acknowledge: @tmpsantos teach me everything. This doc also is copied from https://github.com/otcshare/meta-crosswalk-embedded
+
+# Contents
+
+  - [Design](#design) - the architecture behind
+  - [Howto](#howto) - set up the system environment, build and run
+  - [Bugs](#bugs) - what's not working that we need still to catch up and improve
+
+# Design
+
+* similar to crosswalk
+![Alt text](https://raw.github.com/tiagovignatti/misc/master/yoctocrosswalkembedded-arch.png "Embedded Crosswalk Project architecture overview")
+
+# Howto
+
+**Important caveat: this doc only covers x86 or x64.
+(Intel) and modern hardware containing GPU due the Chromium Ozone-GBM
+architecture. That said, we don't have plans to extend it to any other category of
+devices. For testing, development and deployment we recommend the [MinnowBoard MAX](http://www.minnowboard.org/meet-minnowboard-max/)**.
+
+This guide will help you to build a bootable image with the Chromium. Most of
+the toolchain needed to build comes from Yocto Poky and it's expected to use
+just a few of your system's dependencies. We use Ubuntu 14.04 LTS (Trusty
+Tahr) in particular, but there's no reason to not use any other different
+system. Besides, make sure you have **at least** 45 GB of disk space to store
+all the sources and a few types of images to be built.
+
+Firstly, you will need anyway a couple of your distribution tools and
+development packages:
+
+  ```
+  $ sudo apt-get install gawk wget git-core diffstat unzip texinfo \
+gcc-multilib build-essential chrpath libsdl1.2-dev xterm gyp
+  ```
+
+then download the needed stuff:
+
+  ```
+  $ mkdir yocto
+  $ cd yocto/
+
+  $ git clone http://git.yoctoproject.org/git/poky
+  $ git clone https://github.com/ds-hwang/meta-browser.git
+  ```
+
+* If you want stable branch of poky, checkout `git checkout dizzy`. I usually work on master.
+* jump to its build environment:
+
+  ```
+  $ cd poky/
+  $ source oe-init-build-env
+
+  ```
+
+You had no conf/local.conf file so a configuration file has therefore been
+created for you with some default values, but we need still to add the
+meta-browser layers in conf/bblayers.conf - mind to change
+the lines below with the **full path of the directory you are cloning the
+repos** (in our case it was /media/yocto/) :
+
+  ```
+BBLAYERS ?= " \
+  /media/yocto/poky/meta \
+  /media/yocto/poky/meta-yocto \
+  /media/yocto/poky/meta-yocto-bsp \
+  /media/yocto/meta-browser \
+  "
+  ```
+
+then, set in conf/local.conf the genericx86-64 machine (you could try a
+different architecture but we haven't yet):
+
+  ```
+MACHINE ?= "genericx86-64"
+  ```
+
+then, set chromium configuration:
+
+  ```
+# to use libav
+LICENSE_FLAGS_WHITELIST = "commercial"
+PREFERRED_VERSION_chromium = "local"
+# your local chromium tree
+CHROMIUM_LOCAL_PATH = "/home/dshwang/chromium/src"
+CHROMIUM_OUT_DIR = "out_yocto"
+# if you want to build shared library
+PACKAGECONFIG_append_pn-chromium = " component-build"
+  ```
+
+Now close the file and let's cook the package: 
+  ```
+  $ bitbake chromium
+  ```  
+
+If you want to compile only, you can do it. It's conve
+  ```
+  $ bitbake -c compile chromium
+  ```
+
+You can build whole yocto image including chromium also.
+  ```
+  $ bitbake core-image-sato
+  ```
+
+It will take several hours to download much of the dependencies, build and
+etc. Relax now. If everything goes fine, you will have the following directory
+with the images built in inside:
+  ```
+  $ ls tmp/deploy/images/genericx86-64/*.hddimg
+  $ tmp/deploy/images/genericx86-64/core-image-sato-genericx86-64-20141009113028.hddimg
+  $ tmp/deploy/images/genericx86-64/core-image-sato-genericx86-64.hddimg
+  ```
+
+Make sure you have now inserted a USB flash drive, **checking the correct file
+descriptor** that Linux will be using with the `sudo fdisk -l` command. For
+example in our system it is ```/dev/sdd```, so the following is what we used to
+flash it:
+  ```
+  $ cd tmp/deploy/images/genericx86-64/
+  $ sudo dd if=core-image-sato-genericx86-64.hddimg of=/dev/sdd
+  $ sync 
+  $ sudo eject /dev/sdd
+  ```
+
+You are able now to boot the flash drive in your hardware and play around with
+Chromium browser.
+
+# Tips
+## ICECC
+add following lines in local.conf
+```
+PARALLEL_MAKE = "-j 40"
+ICECC_PATH = "/home/dshwang/thirdparty/icecream/install/bin/icecc"
+INHERIT += "icecc"
+```
+* Reference
+ * [icecc.bbclass](http://git.yoctoproject.org/cgit.cgi/poky/plain/meta/classes/icecc.bbclass)
+ * [Using IceCC in OpenEmbedded](http://www.openembedded.org/wiki/Using_IceCC)
+
+
+### Icecc trouble shooting
+* exception 23
+ * this means that your machine makes wrong toolchain.
+```
+ICECC[24079] 13:52:14: compiler did not start - compiled on 10.237.72.78
+ICECC[24079] 13:52:14: got exception 23 (10.237.72.78) 
+```
+
+ * A1: purge fucking hardening-wrapper (which wastes my 2 days) `sudo apt-get purge hardening-wrapper hardening-includes`
+ * A2: purge clang and all gcc and then reinstall only minimal gcc
+ * icecc is fucking sensitive like women.
+
+
+# Reference
+* [META Crosswalk project](https://github.com/otcshare/meta-crosswalk-embedded)
+* [Yocto Quick start](http://www.yoctoproject.org/docs/latest/yocto-project-qs/yocto-project-qs.html)
+* [Yocto dev manual](http://www.yoctoproject.org/docs/1.6/dev-manual/dev-manual.html)
