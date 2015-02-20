@@ -136,6 +136,8 @@ PARALLEL_MAKE = "-j 40"
 ICECC_PATH = "/home/dshwang/thirdparty/icecream/install/bin/icecc"
 INHERIT += "icecc"
 ```
+
+Before `bitbake` you must exclude icecc toolchain wrapper path(e.g. `/usr/lib/icecc/bin`) from $PATH
 * Reference
  * [icecc.bbclass](http://git.yoctoproject.org/cgit.cgi/poky/plain/meta/classes/icecc.bbclass)
  * [Using IceCC in OpenEmbedded](http://www.openembedded.org/wiki/Using_IceCC)
