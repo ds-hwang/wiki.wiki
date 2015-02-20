@@ -153,6 +153,54 @@ ICECC[24079] 13:52:14: got exception 23 (10.237.72.78)
  * A2: purge clang and all gcc and then reinstall only minimal gcc
  * icecc is fucking sensitive like women.
 
+## my conf
+```
+diff --git a/bblayers.conf b/bblayers.conf
+index 4513d30..53e0bce 100644
+--- a/bblayers.conf
++++ b/bblayers.conf
+@@ -9,6 +9,7 @@ BBLAYERS ?= " \
+   /d/workspace/yocto/poky/meta \
+   /d/workspace/yocto/poky/meta-yocto \
+   /d/workspace/yocto/poky/meta-yocto-bsp \
++  /d/workspace/yocto/meta-browser \
+   "
+ BBLAYERS_NON_REMOVABLE ?= " \
+   /d/workspace/yocto/poky/meta \
+diff --git a/local.conf b/local.conf
+index a1d99f9..334152f 100644
+--- a/local.conf
++++ b/local.conf
+@@ -29,12 +29,12 @@
+ #
+ #MACHINE ?= "beaglebone"
+ #MACHINE ?= "genericx86"
+-#MACHINE ?= "genericx86-64"
++MACHINE ?= "genericx86-64"
+ #MACHINE ?= "mpc8315e-rdb"
+ #MACHINE ?= "edgerouter"
+ #
+ # This sets the default machine to be qemux86 if no other machine is selected:
+-MACHINE ??= "qemux86"
++#MACHINE ??= "qemux86"
+ 
+ #
+ # Where to place downloads
+@@ -230,3 +230,13 @@ ASSUME_PROVIDED += "libsdl-native"
+ # track the version of this file when it was generated. This can safely be ignored if
+ # this doesn't mean anything to you.
+ CONF_VERSION = "1"
++
++PARALLEL_MAKE = "-j 40"
++ICECC_PATH = "/home/dshwang/thirdparty/icecream/install/bin/icecc"
++INHERIT += "icecc"
++
++LICENSE_FLAGS_WHITELIST = "commercial"
++PREFERRED_VERSION_chromium = "local"
++CHROMIUM_LOCAL_PATH = "/home/dshwang/chromium/src"
++CHROMIUM_OUT_DIR = "out_yocto"
++PACKAGECONFIG_append_pn-chromium = " component-build"
+```
 
 # Reference
 * [META Crosswalk project](https://github.com/otcshare/meta-crosswalk-embedded)
