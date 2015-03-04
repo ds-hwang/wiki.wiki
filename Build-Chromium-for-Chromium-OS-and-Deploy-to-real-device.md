@@ -72,7 +72,7 @@ I guess there is a better way but it is the best way among what I found.
 ### Build
 #### Standard way
 * Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
- * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
+ * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromium-source/chromium-source-9999.ebuild`
  * Enter chroot with --chrome_root option to inform the location of your chromium checkout.
 ```
 $ cd $HOME/cros
@@ -90,7 +90,7 @@ $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
  * Install & reboot chromebook to test
  * If you want to build a single package, instead of running buid_packages you can manually run emerge. For instance the chromium package can be built with:
 ```
-$ emerge-peppy chromeos-base/chromeos-chrome﻿
+$ emerge-peppy chromeos-base/chromium-source
 ```
 
 * You need additional 16GB
