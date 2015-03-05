@@ -133,3 +133,6 @@ deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=172.11.11.11
 ```
 # Plz
 Send dongseong.hwang(at)intel.com mail if you know a better way.
+
+# Reference
+* [ChromeOS by Triplett](https://events.linuxfoundation.org/sites/events/files/slides/chrome.pdf)
