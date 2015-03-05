@@ -1,5 +1,5 @@
 * Onscreen GLES2Decoder, onscreen surface
-** Browser process : root context
+ * Browser process : root context
 ```
 #1 0x7fc6fed19f52 content::CommandBufferProxyImpl::Initialize()
 #2 0x7fc6fed2f765 content::WebGraphicsContext3DCommandBufferImpl::InitializeCommandBuffer()
@@ -29,9 +29,9 @@
 ```
 
 * Onscreen GLES2Decoder, offscreen surface
-** Render process : for child compositor
-** Can be surfaceless but don't have default FBO in GLES2Decoder. WHY?
-** For some reason, each render process creates two?
+ * Render process : for child compositor
+ * Can be surfaceless but don't have default FBO in GLES2Decoder. WHY?
+ * For some reason, each render process creates two?
 ```
 #1 0x7ff974e13ff6 content::CommandBufferProxyImpl::Initialize()
 #2 0x7ff974e29835 content::WebGraphicsContext3DCommandBufferImpl::InitializeCommandBuffer()
@@ -59,8 +59,8 @@
 
 
 * Offscreen GLES2Decoder, offscreen surface
-** Chile process : for WebGL, peppy
-** Can be surfaceless and have default FBO in GLES2Decoder.
+ * Chile process : for WebGL, peppy
+ * Can be surfaceless and have default FBO in GLES2Decoder.
 ```
 #1 0x7fe800a16ff6 content::CommandBufferProxyImpl::Initialize()
 #2 0x7fe800a2c835 content::WebGraphicsContext3DCommandBufferImpl::InitializeCommandBuffer()
