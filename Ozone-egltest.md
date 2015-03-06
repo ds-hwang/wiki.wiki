@@ -1,0 +1,97 @@
+# Overview
+* egltest ozone platform is right choice to test gpu based ozone in Ubuntu
+
+# Build
+* there are two choices; embedded and chromeos. but embedded is not maintained very well. I stick with chromeos
+```
+export GYP_GENERATOR_FLAGS="output_dir=out_ozone_cros"
+export GYP_DEFINES=' use_ozone=1 chromeos=1 ozone_platform_gbm=1 ozone_auto_platforms=1 ozone_platform_ozonex=1'
+./build/gyp_chromium
+ninja -C out_ozone_cros/Release content_shell chrome app_shell eglplatform_shim_x11
+```
+
+# Run
+```
+./out_embedded/Release/content_shell --ozone-platform=egltest
+```
+
+# Initialization
+* `OzonePlatform::InitializeFor(UI|GPU)()` calls `PlatformObject<OzonePlatform>::Create()`, and it calles `CreateOzonePlatform(Egltest|Test|Dri|Gbm)()` according to your `--ozone-platform` choice.
+
+* Browser Process
+```
+#1 0x7f5f42f0e46a ui::OzonePlatform::CreateInstance()
+#2 0x7f5f42f0e769 ui::OzonePlatform::InitializeForUI()
+#3 0x7f5f48b01990 aura::Env::Init()
+#4 0x7f5f4734b8ba content::BrowserMainLoop::InitializeToolkit()
+#5 0x7f5f4734ec6f content::BrowserMainRunnerImpl::Initialize()
+#6 0x00000044de58 ShellBrowserMain()
+#7 0x0000004456f5 content::ShellMainDelegate::RunProcess()
+#8 0x7f5f472d95dc content::RunNamedProcessTypeMain()
+#9 0x7f5f472d973a content::ContentMainRunnerImpl::Run()
+#10 0x7f5f472d7b41 content::ContentMain()
+#11 0x000000444cba main
+```
+
+* GPU Process
+```
+#1 0x7fc34131446a ui::OzonePlatform::CreateInstance()
+#2 0x7fc3413147a9 ui::OzonePlatform::InitializeForGPU()
+#3 0x7fc3451bf319 gfx::InitializeStaticGLBindings()
+#4 0x7fc3451c03c4 gfx::GLSurface::InitializeOneOffImplementation()
+#5 0x7fc3451c059b gfx::GLSurface::InitializeOneOff()
+#6 0x7fc345c28009 content::GpuMain()
+#7 0x7fc3456df5ee content::RunNamedProcessTypeMain()
+#8 0x7fc3456df73a content::ContentMainRunnerImpl::Run()
+#9 0x7fc3456ddb41 content::ContentMain()
+#10 0x000000444cba main
+```
+
+* shim implementation is in `eglplatform_shim_xeleven.cc`
+
+# Window creation and GLSurfaceOzoneEGL and SurfaceOzoneEGL
+* Window creation in Browser process
+```
+#1 0x7f22bdcd42a1 ui::(anonymous namespace)::EgltestWindow::EgltestWindow()
+#2 0x7f22bdcd4380 ui::(anonymous namespace)::OzonePlatformEgltest::CreatePlatformWindow()
+#3 0x7f22c38b49a0 aura::WindowTreeHostOzone::WindowTreeHostOzone()
+#4 0x7f22c38b4a31 aura::WindowTreeHost::Create()
+#5 0x0000004ef3e9 wm::WMTestHelper::WMTestHelper()
+#6 0x000000453b8b content::Shell::PlatformInitialize()
+#7 0x00000044d325 content::Shell::Initialize()
+#8 0x00000047433b content::ShellBrowserMainParts::PreMainMessageLoopRun()
+#9 0x7f22c20ed752 content::BrowserMainLoop::PreMainMessageLoopRun()
+#10 0x7f22c23cbcff content::StartupTaskRunner::RunAllTasksNow()
+#11 0x7f22c20f3900 content::BrowserMainLoop::CreateStartupTasks()
+#12 0x7f22c20f4cec content::BrowserMainRunnerImpl::Initialize()
+#13 0x00000044de58 ShellBrowserMain()
+#14 0x0000004456f5 content::ShellMainDelegate::RunProcess()
+#15 0x7f22c207f5dc content::RunNamedProcessTypeMain()
+#16 0x7f22c207f73a content::ContentMainRunnerImpl::Run()
+#17 0x7f22c207db41 content::ContentMain()
+#18 0x000000444cba main
+```
+
+* GLSurfaceOzoneEGL creation in GPU Process
+```
+#1 0x7feb7bc9a180 ui::(anonymous namespace)::SurfaceFactoryEgltest::CreateEGLSurfaceForWidget()
+#2 0x7feb7fb28b3a gfx::GLSurface::CreateViewGLSurface() in gl_surface_ozone.cc
+#3 0x7feb8056629b content::ImageTransportSurface::CreateNativeSurface()
+#4 0x7feb8056564d content::ImageTransportSurface::CreateSurface()
+#5 0x7feb80560981 content::GpuCommandBufferStub::OnInitialize()
+#6 0x7feb80561c9f content::GpuCommandBufferStub::OnMessageReceived()
+#7 0x7feb805770ef content::MessageRouter::RouteMessage()
+#8 0x7feb80558d03 content::GpuChannel::HandleMessage()
+#9 0x7feb81f317e7 base::debug::TaskAnnotator::RunTask()
+#10 0x7feb81f5bb87 base::MessageLoop::RunTask()
+#11 0x7feb81f5bec1 base::MessageLoop::DeferOrRunPendingTask()
+#12 0x7feb81f5c24a base::MessageLoop::DoWork()
+#13 0x7feb81f5c949 base::MessagePumpDefault::Run()
+#14 0x7feb81f77688 base::RunLoop::Run()
+#15 0x7feb81f58845 base::MessageLoop::Run()
+#16 0x7feb8058eabb content::GpuMain()
+#17 0x7feb800455ee content::RunNamedProcessTypeMain()
+#18 0x7feb8004573a content::ContentMainRunnerImpl::Run()
+#19 0x7feb80043b41 content::ContentMain()
+#20 0x000000444cba main
+```
