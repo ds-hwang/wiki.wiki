@@ -243,6 +243,12 @@ RenderThreadImpl::OffscreenCompositorContextProvider() {
 }
 ```
 
+# How to build Android for x86
+```
+export GYP_DEFINES=$GYP_DEFINES' target_arch=ia32'
+. build/android/envsetup.sh --target-arch=x86
+```
+
 # Renference
 * [WebView for Android](https://developers.google.com/chrome/mobile/docs/webview/overview)
 * [Pixel-Perfect UI in the WebView](https://developers.google.com/chrome/mobile/docs/webview/pixelperfect)
