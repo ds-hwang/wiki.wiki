@@ -95,3 +95,26 @@ ninja -C out_ozone_cros/Release content_shell chrome app_shell eglplatform_shim_
 #19 0x7feb80043b41 content::ContentMain()
 #20 0x000000444cba main
 ```
+
+# Gbm buffer
+## default buffer
+```
+#1 0x7f190c3e3d24 ui::GbmBuffer::CreateBuffer()
+#2 0x7f190c3e5583 ui::(anonymous namespace)::GbmBufferGenerator::Create()
+#3 0x7f190c3db31c ui::ScreenManager::ModesetDisplayController()
+#4 0x7f190c3dbd51 ui::ScreenManager::ConfigureDisplayController()
+#5 0x7f190c3d2246 ui::ForceInitializationOfPrimaryDisplay()
+#6 0x7f190c3e5a30 ui::(anonymous namespace)::OzonePlatformGbm::InitializeGPU()
+#7 0x7f190a865996 gfx::InitializeStaticGLBindings()
+#8 0x7f190a866944 gfx::GLSurface::InitializeOneOffImplementation()
+#9 0x7f190a866b06 gfx::GLSurface::InitializeOneOff()
+#10 0x7f19109de183 content::GpuMain()
+#11 0x7f19104e9776 content::RunNamedProcessTypeMain()
+#12 0x7f19104e98ba content::ContentMainRunnerImpl::Run()
+#13 0x7f19104e7e41 content::ContentMain()
+#14 0x0000004541aa main
+```
+
+## GbmPixmap
+* 3 usages
+ * see who call `GbmSurfaceFactory::CreateNativePixmap()`; `VaapiDrmPicture::Initialize()`, `GLSurfaceOzoneSurfacelessSurfaceImpl::CreatePixmaps()`, `GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()`
