@@ -118,3 +118,91 @@ ninja -C out_ozone_cros/Release content_shell chrome app_shell eglplatform_shim_
 ## GbmPixmap
 * 3 usages
  * see who call `GbmSurfaceFactory::CreateNativePixmap()`; `VaapiDrmPicture::Initialize()`, `GLSurfaceOzoneSurfacelessSurfaceImpl::CreatePixmaps()`, `GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()`
+
+# GpuMemoryBuffer
+* Render process: 
+```
+#3 send (ChildProcessHostMsg_SyncAllocateGpuMemoryBuffer) to Brpwser process
+#4 0x7f58f58f70e0 content::ChildGpuMemoryBufferManager::AllocateGpuMemoryBuffer()
+#5 0x7f58f6d3369d cc::ResourceProvider::ScopedWriteLockGpuMemoryBuffer::GetGpuMemoryBuffer()
+#6 0x7f58f6d0d25f cc::OneCopyTileTaskWorkerPool::PlaybackAndScheduleCopyOnWorkerThread()
+#7 0x7f58f6d0d544 cc::(anonymous namespace)::RasterBufferImpl::Playback()
+#8 0x7f58f6d4fe29 cc::(anonymous namespace)::RasterTaskImpl::RunOnWorkerThread()
+#9 0x7f58f6d496ca cc::TaskGraphRunner::RunTaskWithLockAcquired()
+#10 0x7f58f6d4a4e8 cc::TaskGraphRunner::Run()
+#11 0x7f58f76e002d base::DelegateSimpleThread::Run()
+#12 0x7f58f76dffb1 base::SimpleThread::ThreadMain()
+#13 0x7f58f76dba1a base::(anonymous namespace)::ThreadFunc()
+#14 0x7f58f11950a5 start_thread
+```
+
+* Browser process: 
+```
+### gpu memory: send(GpuMsg_CreateGpuMemoryBuffer) to gpu process
+#0 GpuProcessHost::CreateGpuMemoryBuffer()
+#1 BrowserGpuChannelHostFactory::CreateGpuMemoryBuffer()
+### shared memory
+#1 0x7f04d28e0452 content::GpuMemoryBufferImplSharedMemory::AllocateForChildProcess()
+// if shared memory, Browser process creates GpuMemoryBuffer in #1. Otherwise, toss to GPU Process
+#2 0x7f04d24dcb88 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferForChildProcess()
+#3 0x7f04d263736c content::RenderMessageFilter::OnAllocateGpuMemoryBuffer()
+#4 0x7f04d263c2dc content::RenderMessageFilter::OnMessageReceived()
+#5 0x7f04d237bf9f content::BrowserMessageFilter::Internal::OnMessageReceived()
+#6 0x7f04d3cf430e IPC::(anonymous namespace)::TryFiltersImpl()
+#7 0x7f04d3ce8a9b IPC::ChannelProxy::Context::TryFilters()
+#8 0x7f04d3ce8c11 IPC::ChannelProxy::Context::OnMessageReceived()
+#9 0x7f04c9fc2530 IPC::ChannelMojo::OnMessageReceived()
+#10 0x7f04c9fc7123 IPC::internal::MessagePipeReader::OnMessageReceived()
+#11 0x7f04c9fc721c IPC::internal::MessagePipeReader::ReadAvailableMessages()
+#12 0x7f04c9fc728b IPC::internal::MessagePipeReader::ReadMessagesThenWait()
+#13 0x7f04c9fc0b07 IPC::internal::AsyncHandleWaiter::InvokeCallback()
+#14 0x7f04c9fc0cdc IPC::internal::AsyncHandleWaiter::Context::DidProcessIOEvent()
+#15 0x7f04d44e59d9 base::MessagePumpLibevent::DidProcessIOEvent()
+#16 0x7f04d44e5c3e base::MessagePumpLibevent::OnLibeventNotification()
+#17 0x7f04d4599c23 event_base_loop
+#18 0x7f04d44e48f2 base::MessagePumpLibevent::Run()
+#19 0x7f04d45282a7 base::MessageLoop::RunHandler()
+#20 0x7f04d4545c98 base::RunLoop::Run()
+#21 0x7f04d4524205 base::MessageLoop::Run()
+#22 0x7f04d2401f25 content::BrowserThreadImpl::IOThreadRun()
+#23 0x7f04d240203b content::BrowserThreadImpl::Run()
+#24 0x7f04d456b690 base::Thread::ThreadMain()
+#25 0x7f04d4565a1a base::(anonymous namespace)::ThreadFunc()
+#26 0x7f04ce01f0a5 start_thread
+```
+
+* (Optional) GPU process: create GpuMemoryBuffer backed gpu memory
+```
+### Android
+SurfaceTexture::Create()
+GpuMemoryBufferFactorySurfaceTexture::CreateGpuMemoryBuffer()
+### GBM
+GbmPixmap::Initialize()
+GbmSurfaceFactory::CreateNativePixmap()
+ui::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
+content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
+####
+GpuChannelManagerMessageFilter::OnCreateGpuMemoryBuffer()
+
+```
+
+* Render process: create GpuMemoryBuffer by handle
+```
+### GBM
+GpuMemoryBufferImplOzoneNativeBuffer::GpuMemoryBufferImplOzoneNativeBuffer()
+// need to get pixmap by handle
+GpuMemoryBufferImplOzoneNativeBuffer::CreateFromHandle()
+### Android
+GpuMemoryBufferImplSurfaceTexture::GpuMemoryBufferImplSurfaceTexture()
+GpuMemoryBufferImplSurfaceTexture::CreateFromHandle() :ANativeWindow* SurfaceTextureManager::AcquireNativeWidgetForSurfaceTexture(handle.id);
+### shared memory
+#1 0x7f58f5a565c7 content::GpuMemoryBufferImplSharedMemory::GpuMemoryBufferImplSharedMemory()
+#2 0x7f58f5a56a2e content::GpuMemoryBufferImplSharedMemory::CreateFromHandle()
+####
+#3 0x7f58f5a55f38 content::GpuMemoryBufferImpl::CreateFromHandle()
+#4 0x7f58f58f70e0 content::ChildGpuMemoryBufferManager::AllocateGpuMemoryBuffer()
+#5 0x7f58f6d3369d cc::ResourceProvider::ScopedWriteLockGpuMemoryBuffer::GetGpuMemoryBuffer()
+#6 0x7f58f6d0d25f cc::OneCopyTileTaskWorkerPool::PlaybackAndScheduleCopyOnWorkerThread()
+#7 0x7f58f6d0d544 cc::(anonymous namespace)::RasterBufferImpl::Playback()
+...
+```
