@@ -233,35 +233,23 @@ GpuMemoryBufferImplSurfaceTexture::CreateFromHandle() :ANativeWindow* SurfaceTex
 
 * GPU Process
 ```
+### Android
+GLImageSurfaceTexture::Initialize(SurfaceTexture* surface_texture)
+GpuMemoryBufferFactorySurfaceTexture::CreateImageForGpuMemoryBuffer()
 ### GBM
+GLImageOzoneNativePixmapDmaBuf::Initialize(NativePixmap* pixmap, gfx::GpuMemoryBuffer::Format format)
 ui::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForPixmap()
 ui::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer()
 content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer()
 ### shared memory
 #1 0x7fe562138d61 gfx::GLImageMemory::Initialize()
 #2 0x7fe56213a18f gfx::GLImageSharedMemory::Initialize()
+#2 GpuMemoryBufferFactorySharedMemory::CreateImageForGpuMemoryBuffer(handle)
 ####
 #3 0x7fe562bd608f content::GpuChannel::CreateImageForGpuMemoryBuffer()
 #4 0x7fe562be06f2 content::GpuCommandBufferStub::OnCreateImage()
 #5 0x7fe562be5ad5 content::GpuCommandBufferStub::OnMessageReceived()
 #6 0x7fe562bfd412 content::MessageRouter::RouteMessage()
-#7 0x7fe562bdba06 content::GpuChannel::HandleMessage()
-#8 0x7fe5647e4f3a base::debug::TaskAnnotator::RunTask()
-#9 0x7fe5648145aa base::MessageLoop::RunTask()
-#10 0x7fe5648148f1 base::MessageLoop::DeferOrRunPendingTask()
-#11 0x7fe564814c6a base::MessageLoop::DoWork()
-#12 0x7fe5647d2689 base::MessagePumpGlib::HandleDispatch()
-#13 0x7fe5647d26cd base::(anonymous namespace)::WorkSourceDispatch()
-#14 0x7fe55d89cc5d g_main_context_dispatch
-#15 0x7fe55d89cf48 <unknown>
-#16 0x7fe55d89cffc g_main_context_iteration
-#17 0x7fe5647d21ba base::MessagePumpGlib::Run()
-#18 0x7fe5648162a7 base::MessageLoop::RunHandler()
-#19 0x7fe564833c98 base::RunLoop::Run()
-#20 0x7fe564812205 base::MessageLoop::Run()
-#21 0x7fe562c14e99 content::GpuMain()
-#22 0x7fe56266718c content::RunNamedProcessTypeMain()
-#23 0x7fe5626672a5 content::ContentMainRunnerImpl::Run()
-#24 0x7fe562666141 content::ContentMain()
+...
 #25 0x0000004456ca main
 ```
