@@ -22,7 +22,7 @@ chroot$ export BOARD=peppy
 ./setup_board --board=${BOARD}
 ./set_shared_user_password.sh
 ./build_packages --board=${BOARD} --nowithdebug
-./build_image --board=${BOARD} --noenable_rootfs_verification dev
+./build_image --board=${BOARD} --noenable_rootfs_verification test
 
 # optional: check if the image is good
 ./get_latest_image.sh --board=${BOARD}
@@ -34,7 +34,7 @@ chroot$ export BOARD=peppy
 ./cros_start_vm --image_path /home/dshwang/chromiumos/src/build/images/peppy/R37-5875.0.2014_05_21_1624-a1/chromiumos_qemu_image.bin
 
 # make booting usb
-cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_image.bin
+cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
 
 ## run image on kvm
