@@ -115,6 +115,9 @@ sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 ```
 * Boot usb chromeos via ctrl+u
 
+#### Build only chromium
+* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
+
 #### Deploy
 ```
 cd %CHROME_DIR%/src
@@ -135,4 +138,7 @@ deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=172.11.11.11
 Send dongseong.hwang(at)intel.com mail if you know a better way.
 
 # Reference
+* [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide)
+* [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
+* [Debugging tips](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
 * [ChromeOS by Triplett](https://events.linuxfoundation.org/sites/events/files/slides/chrome.pdf)
