@@ -13,6 +13,7 @@ ninja -C out_ozone_cros/Release content_shell chrome app_shell eglplatform_shim_
 # Run
 ```
 ./out_embedded/Release/content_shell --ozone-platform=egltest
+./app_shell --ozone-platform=gbm --load-apps=/home/root/remote/thirdparty/chrome-app-samples/samples/io2012-presentation/ --enable-native-gpu-memory-buffers --no-sandbox
 ```
 
 # Initialization
