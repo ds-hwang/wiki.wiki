@@ -130,9 +130,10 @@ deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=172.11.11.11
 * See [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 ### Getting to a command prompt
-* You can get to VT-2 by pressing: [ Ctrl ] [ Alt ] [ => ] 
- (the [ => ] key is the right-arrow key just above the number 3 on your keyboard)
-* Get back to the browser. Just press: [ Ctrl ] [ Alt ] [ <= ]
+* You can get to VT-2 by pressing: ```[ Ctrl ] [ Alt ] [ => ]``` 
+ * the [ => ] key is the right-arrow key just above the number 3 on your keyboard.
+* Get back to the browser. Just press: ```[ Ctrl ] [ Alt ] [ <= ]```
+
 ### LOG
 * log is stored in
 ```
