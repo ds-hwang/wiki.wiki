@@ -129,6 +129,10 @@ deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=172.11.11.11
 * emerge-peppy takes minimum 15 min. You can build chomium manually in chroot.
 * See [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
+### Getting to a command prompt
+* You can get to VT-2 by pressing: [ Ctrl ] [ Alt ] [ => ] 
+ (the [ => ] key is the right-arrow key just above the number 3 on your keyboard)
+* Get back to the browser. Just press: [ Ctrl ] [ Alt ] [ <= ]
 ### LOG
 * log is stored in
 ```
@@ -143,3 +147,4 @@ Send dongseong.hwang(at)intel.com mail if you know a better way.
 * [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
 * [Debugging tips](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
 * [ChromeOS by Triplett](https://events.linuxfoundation.org/sites/events/files/slides/chrome.pdf)
+* https://www.chromium.org/chromium-os/poking-around-your-chrome-os-device
