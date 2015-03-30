@@ -114,7 +114,7 @@ sudo cp -r ~/chromiumos/chroot/build/peppy/opt/google/chrome /media/dshwang/ROOT
 sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 ```
 * Boot usb chromeos via ctrl+u
- * First, you need to enable developer mode on your chrome book: [How to enable developer mode on Acer] C720(http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/acer-c720-chromebook)
+ * First, you need to enable developer mode on your chrome book: [How to enable developer mode on Acer C720](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/acer-c720-chromebook)
 
 #### Build only chromium
 * you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
