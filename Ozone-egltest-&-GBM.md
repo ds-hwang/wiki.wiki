@@ -254,3 +254,112 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 ...
 #25 0x0000004456ca main
 ```
+
+# Delete
+## GLImage
+* render process: send GpuCommandBufferMsg_DestroyImage msg
+```
+#1 0x7f1004e89a0f content::CommandBufferProxyImpl::DestroyImage()
+#2 0x7f0ffdcbc310 cc::ResourceProvider::DeleteResourceInternal()
+#3 0x7f0ffdcbce6e cc::ResourceProvider::DeleteResource()
+#4 0x7f0ffdcc4fb7 cc::ScopedResource::Free()
+#5 0x7f0ffdcc4fe9 cc::ScopedResource::~ScopedResource()
+#6 0x7f0ffdcafd22 cc::ResourcePool::ReduceResourceUsage()
+#7 0x7f0ffdc8a4fe cc::OneCopyTileTaskWorkerPool::ScheduleTasks()
+#8 0x7f0ffdcd5da0 cc::TileManager::ScheduleTasks()
+#9 0x7f0ffdcd35f1 cc::TileManager::PrepareTiles()
+#10 0x7f0ffdd045da cc::LayerTreeHostImpl::PrepareTiles()
+#11 0x7f0ffdd2f115 cc::ThreadProxy::ScheduledActionPrepareTiles()
+#12 0x7f0ffdce7755 cc::Scheduler::ProcessScheduledActions()
+#13 0x7f0ffdce84fb cc::Scheduler::OnBeginImplFrameDeadline()
+#14 0x7f1006d663ca base::debug::TaskAnnotator::RunTask()
+#15 0x7f1006d923aa base::MessageLoop::RunTask()
+#16 0x7f1006d926c1 base::MessageLoop::DeferOrRunPendingTask()
+#17 0x7f1006d92a1a base::MessageLoop::DoWork()
+#18 0x7f1006d951b4 base::MessagePumpDefault::Run()
+#19 0x7f1006d93fe7 base::MessageLoop::RunHandler()
+#20 0x7f1006db7e88 base::RunLoop::Run()
+#21 0x7f1006d900d5 base::MessageLoop::Run()
+#22 0x7f1006ddf2f6 base::Thread::ThreadMain()
+#23 0x7f1006dd990a base::(anonymous namespace)::ThreadFunc()
+#24 0x7f10005dd234 <unknown>
+#25 0x7f0fffd09e6d clone
+```
+
+* gpu process: receive GpuCommandBufferMsg_DestroyImage msg
+```
+#1 0x7fc026d49a27 ui::(anonymous namespace)::GLImageOzoneNativePixmapDmaBuf::Destroy()
+#2 0x7fc0282ea1fb gpu::gles2::ImageManager::RemoveImage()
+#3 0x7fc02e1cd7db content::GpuCommandBufferStub::OnDestroyImage()
+#4 0x7fc02e1d3607 content::GpuCommandBufferStub::OnMessageReceived()
+#5 0x7fc02e1ecb32 content::MessageRouter::RouteMessage()
+#6 0x7fc02e1c9756 content::GpuChannel::HandleMessage()
+#7 0x7fc0300853ca base::debug::TaskAnnotator::RunTask()
+#8 0x7fc0300b13aa base::MessageLoop::RunTask()
+#9 0x7fc0300b16c1 base::MessageLoop::DeferOrRunPendingTask()
+#10 0x7fc0300b1a1a base::MessageLoop::DoWork()
+#11 0x7fc0300b41b4 base::MessagePumpDefault::Run()
+#12 0x7fc0300b2fe7 base::MessageLoop::RunHandler()
+#13 0x7fc0300d6e88 base::RunLoop::Run()
+#14 0x7fc0300af0d5 base::MessageLoop::Run()
+#15 0x7fc02e2042f5 content::GpuMain()
+#16 0x7fc02dc2e5cc content::RunNamedProcessTypeMain()
+#17 0x7fc02dc2e6e5 content::ContentMainRunnerImpl::Run()
+#18 0x7fc02dc2ce11 content::ContentMain()
+#19 0x00000045566a main
+```
+
+
+## GpuMemoryBuffer
+
+* browser process
+```
+# Bind(BrowserGpuChannelHostFactory::DestroyGpuMemoryBufferOnIO)
+#1 BrowserGpuChannelHostFactory::DestroyGpuMemoryBuffer
+#2 BrowserGpuMemoryBufferManager::GpuMemoryBufferDeleted
+#3 
+
+# send GpuMsg_DestroyGpuMemoryBuffer to gpu process in io thread
+#1 GpuProcessHost::DestroyGpuMemoryBuffer
+#2 BrowserGpuChannelHostFactory::DestroyGpuMemoryBufferOnIO
+...
+```
+
+* gpu process: receive GpuMsg_DestroyGpuMemoryBuffer msg
+```
+#1 0x7fc02e1ca618 content::GpuChannelManager::DestroyGpuMemoryBuffer()
+#2 0x7fc02e1ca734 content::GpuChannelManager::OnDestroyGpuMemoryBuffer()
+#3 0x7fc02e1cb224 content::GpuChannelManager::OnMessageReceived()
+#4 0x7fc02e201dc1 content::GpuChildThread::OnControlMessageReceived()
+#5 0x7fc02e060790 content::ChildThreadImpl::OnMessageReceived()
+#6 0x7fc02f7a6593 IPC::ChannelProxy::Context::OnDispatchMessage()
+#7 0x7fc0300853ca base::debug::TaskAnnotator::RunTask()
+#8 0x7fc0300b13aa base::MessageLoop::RunTask()
+#9 0x7fc0300b16c1 base::MessageLoop::DeferOrRunPendingTask()
+#10 0x7fc0300b1a1a base::MessageLoop::DoWork()
+#11 0x7fc0300b41b4 base::MessagePumpDefault::Run()
+#12 0x7fc0300b2fe7 base::MessageLoop::RunHandler()
+#13 0x7fc0300d6e88 base::RunLoop::Run()
+#14 0x7fc0300af0d5 base::MessageLoop::Run()
+#15 0x7fc02e2042f5 content::GpuMain()
+#16 0x7fc02dc2e5cc content::RunNamedProcessTypeMain()
+#17 0x7fc02dc2e6e5 content::ContentMainRunnerImpl::Run()
+#18 0x7fc02dc2ce11 content::ContentMain()
+#19 0x00000045566a main
+
+// FIXME: why it's executed in IO thread?
+// Delete pixmap in the map in IO thread.
+#1 0x7fe8115c8354 ui::GpuMemoryBufferFactoryOzoneNativeBuffer::DestroyGpuMemoryBuffer()
+#2 0x7fe81a9043ca base::debug::TaskAnnotator::RunTask()
+#3 0x7fe81a9303aa base::MessageLoop::RunTask()
+#4 0x7fe81a9306c1 base::MessageLoop::DeferOrRunPendingTask()
+#5 0x7fe81a930a1a base::MessageLoop::DoWork()
+#6 0x7fe81a8f1360 base::MessagePumpLibevent::Run()
+#7 0x7fe81a931fe7 base::MessageLoop::RunHandler()
+#8 0x7fe81a955e88 base::RunLoop::Run()
+#9 0x7fe81a92e0d5 base::MessageLoop::Run()
+#10 0x7fe81a97d2f6 base::Thread::ThreadMain()
+#11 0x7fe81a97790a base::(anonymous namespace)::ThreadFunc()
+#12 0x7fe81417b234 <unknown>
+#13 0x7fe8138a7e6d clone
+```
