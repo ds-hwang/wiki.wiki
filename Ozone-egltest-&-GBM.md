@@ -311,13 +311,66 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 
 
 ## GpuMemoryBuffer
+* render process: send ChildProcessHostMsg_DeletedGpuMemoryBuffer msg to browser process
+```
+#1 0x7f1966ce592f content::(anonymous namespace)::DeletedGpuMemoryBuffer()
+#2 0x7f1966e438cb content::GpuMemoryBufferImpl::~GpuMemoryBufferImpl()
+#3 0x7f1967025729 content::GpuMemoryBufferImplOzoneGbmIntel::~GpuMemoryBufferImplOzoneGbmIntel()
+#4 0x7f195fc634c5 cc::ResourceProvider::DeleteResourceInternal()
+#5 0x7f195fc63e6e cc::ResourceProvider::DeleteResource()
+#6 0x7f195fc6bfb7 cc::ScopedResource::Free()
+#7 0x7f195fc6bfe9 cc::ScopedResource::~ScopedResource()
+#8 0x7f195fc56d22 cc::ResourcePool::ReduceResourceUsage()
+#9 0x7f195fc314fe cc::OneCopyTileTaskWorkerPool::ScheduleTasks()
+#10 0x7f195fc7cda0 cc::TileManager::ScheduleTasks()
+#11 0x7f195fc7a5f1 cc::TileManager::PrepareTiles()
+#12 0x7f195fcab5da cc::LayerTreeHostImpl::PrepareTiles()
+#13 0x7f195fcac82c cc::LayerTreeHostImpl::CommitComplete()
+#14 0x7f195fcd8c0a cc::ThreadProxy::ScheduledActionCommit()
+#15 0x7f195fc8e6bc cc::Scheduler::ProcessScheduledActions()
+#16 0x7f195fc8eb99 cc::Scheduler::NotifyReadyToCommit()
+#17 0x7f195fcd8036 cc::ThreadProxy::ReadyToFinalizeTextureUpdates()
+#18 0x7f1968d0d3ca base::debug::TaskAnnotator::RunTask()
+#19 0x7f1968d393aa base::MessageLoop::RunTask()
+#20 0x7f1968d396c1 base::MessageLoop::DeferOrRunPendingTask()
+#21 0x7f1968d39a1a base::MessageLoop::DoWork()
+#22 0x7f1968d3c1b4 base::MessagePumpDefault::Run()
+#23 0x7f1968d3afe7 base::MessageLoop::RunHandler()
+#24 0x7f1968d5ee88 base::RunLoop::Run()
+#25 0x7f1968d370d5 base::MessageLoop::Run()
+#26 0x7f1968d862f6 base::Thread::ThreadMain()
+#27 0x7f1968d8090a base::(anonymous namespace)::ThreadFunc()
+#28 0x7f1962584234 <unknown>
+#29 0x7f1961cb0e6d clone
+```
 
-* browser process
+* browser process: receive ChildProcessHostMsg_DeletedGpuMemoryBuffer msg
 ```
 # Bind(BrowserGpuChannelHostFactory::DestroyGpuMemoryBufferOnIO)
-#1 BrowserGpuChannelHostFactory::DestroyGpuMemoryBuffer
-#2 BrowserGpuMemoryBufferManager::GpuMemoryBufferDeleted
-#3 
+#1 0x7fc731300bf8 content::BrowserGpuChannelHostFactory::DestroyGpuMemoryBuffer()
+#2 0x7fc731307111 content::BrowserGpuMemoryBufferManager::ChildProcessDeletedGpuMemoryBuffer()
+#3 0x7fc73146bbf7 content::RenderMessageFilter::OnDeletedGpuMemoryBuffer()
+#4 0x7fc73147072c content::RenderMessageFilter::OnMessageReceived()
+#5 0x7fc7311986fc content::BrowserMessageFilter::Internal::OnMessageReceived()
+#6 0x7fc732d1b55e IPC::(anonymous namespace)::TryFiltersImpl()
+#7 0x7fc732d0fc6b IPC::ChannelProxy::Context::TryFilters()
+#8 0x7fc732d0fde1 IPC::ChannelProxy::Context::OnMessageReceived()
+#9 0x7fc732d1144d IPC::internal::ChannelReader::DispatchInputData()
+#10 0x7fc732d1196b IPC::internal::ChannelReader::ProcessIncomingMessages()
+#11 0x7fc732d0dd62 IPC::ChannelPosix::OnFileCanReadWithoutBlocking()
+#12 0x7fc7335db598 base::MessagePumpLibevent::FileDescriptorWatcher::OnFileCanReadWithoutBlocking()
+#13 0x7fc7335db7ae base::MessagePumpLibevent::OnLibeventNotification()
+#14 0x7fc733697153 event_base_loop
+#15 0x7fc7335da462 base::MessagePumpLibevent::Run()
+#16 0x7fc73361afe7 base::MessageLoop::RunHandler()
+#17 0x7fc73363ee88 base::RunLoop::Run()
+#18 0x7fc7336170d5 base::MessageLoop::Run()
+#19 0x7fc731224065 content::BrowserThreadImpl::IOThreadRun()
+#20 0x7fc73122417b content::BrowserThreadImpl::Run()
+#21 0x7fc7336663f0 base::Thread::ThreadMain()
+#22 0x7fc73366090a base::(anonymous namespace)::ThreadFunc()
+#23 0x7fc72ce64234 <unknown>
+#24 0x7fc72c590e6d clone
 
 # send GpuMsg_DestroyGpuMemoryBuffer to gpu process in io thread
 #1 GpuProcessHost::DestroyGpuMemoryBuffer
