@@ -179,13 +179,32 @@ ninja -C out_ozone_cros/Release content_shell chrome app_shell eglplatform_shim_
 SurfaceTexture::Create()
 GpuMemoryBufferFactorySurfaceTexture::CreateGpuMemoryBuffer()
 ### GBM
-GbmPixmap::Initialize()
-GbmSurfaceFactory::CreateNativePixmap()
-ui::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
-content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
+#1 0x7fc39c63621e ui::GbmMapPixmapIntel::Initialize()
+#2 0x7fc39c636801 ui::GbmMapPixmapIntel::CreatePixmap()
+#3 0x7fc39c633aa1 ui::GbmSurfaceFactory::CreateNativePixmap()
+#4 0x7fc39a77569f ui::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
+#5 0x7fc3a1bffe16 content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
 ####
-GpuChannelManagerMessageFilter::OnCreateGpuMemoryBuffer()
-
+# in IO thread(!?)
+#6 0x7fc3a1bf5e28 content::(anonymous namespace)::GpuChannelManagerMessageFilter::OnMessageReceived()
+#7 0x7fc3a31df55e IPC::(anonymous namespace)::TryFiltersImpl()
+#8 0x7fc3a31df7ef IPC::MessageFilterRouter::TryFilters()
+#9 0x7fc3a31d3c6b IPC::ChannelProxy::Context::TryFilters()
+#10 0x7fc3a31dc889 IPC::SyncChannel::SyncContext::OnMessageReceived()
+#11 0x7fc3a31d544d IPC::internal::ChannelReader::DispatchInputData()
+#12 0x7fc3a31d596b IPC::internal::ChannelReader::ProcessIncomingMessages()
+#13 0x7fc3a31d1d62 IPC::ChannelPosix::OnFileCanReadWithoutBlocking()
+#14 0x7fc3a3a9f598 base::MessagePumpLibevent::FileDescriptorWatcher::OnFileCanReadWithoutBlocking()
+#15 0x7fc3a3a9f7ae base::MessagePumpLibevent::OnLibeventNotification()
+#16 0x7fc3a3b5b153 event_base_loop
+#17 0x7fc3a3a9e3b9 base::MessagePumpLibevent::Run()
+#18 0x7fc3a3adefe7 base::MessageLoop::RunHandler()
+#19 0x7fc3a3b02e88 base::RunLoop::Run()
+#20 0x7fc3a3adb0d5 base::MessageLoop::Run()
+#21 0x7fc3a3b2a2f6 base::Thread::ThreadMain()
+#22 0x7fc3a3b2490a base::(anonymous namespace)::ThreadFunc()
+#23 0x7fc39d328234 <unknown>
+#24 0x7fc39ca54e6d clone
 ```
 
 * Render process: create GpuMemoryBuffer by handle
