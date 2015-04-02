@@ -54,7 +54,7 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 * You don't need to run setup_board again, although it's really small part.
 ```
 ~/trunk/src/scripts/update_chroot
-export BOARD=peppy
+export BOARD=peppy # or amd64-generic_freon or peppy_freon
 ./build_packages --board=peppy --nowithdebug
 ...
 ```
