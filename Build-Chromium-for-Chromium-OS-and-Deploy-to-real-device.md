@@ -36,6 +36,7 @@ chroot$ export BOARD=peppy
 # make booting usb
 cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
+* for more overlays, refer to `./src/overlays`
 
 ## run image on kvm
 * See [Running a Chromium OS image under KVM](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
