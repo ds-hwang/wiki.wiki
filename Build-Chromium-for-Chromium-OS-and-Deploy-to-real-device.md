@@ -37,6 +37,7 @@ chroot$ export BOARD=peppy
 cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
 * for more overlays, refer to `./src/overlays`
+ * personally I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
 
 ## run image on kvm
 * See [Running a Chromium OS image under KVM](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
