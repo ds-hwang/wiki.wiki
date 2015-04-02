@@ -54,7 +54,7 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 * You don't need to run setup_board again, although it's really small part.
 ```
 ~/trunk/src/scripts/update_chroot
-export BOARD=peppy # or amd64-generic_freon or peppy_freon
+export BOARD=peppy
 ./build_packages --board=peppy --nowithdebug
 ...
 ```
@@ -83,7 +83,7 @@ $ cros_sdk --enter --chrome_root=$HOME/chromium
  * Now that you are inside the chroot. Create chromium os image from `build_packages` step. CHROME_ORIGIN=LOCAL_SOURCE inform chromium os build system to build chromium using your chromium checkout.
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
-$ export BOARD=peppy
+$ export BOARD=peppy  # or amd64-generic_freon or peppy_freon
 $ ./build_packages --board=${BOARD} --nowithdebug
 $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
 // use test instead of dev to deploy via ssh
@@ -119,7 +119,8 @@ sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
  * First, you need to enable developer mode on your chrome book: [How to enable developer mode on Acer C720](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/acer-c720-chromebook)
 
 #### Build only chromium
-* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
+* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic_freon
+ * you can build it outside chroot after gyp_chromium once
 
 #### Deploy
 ```
