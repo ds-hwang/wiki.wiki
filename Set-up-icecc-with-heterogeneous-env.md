@@ -50,7 +50,7 @@ export GYP_DEFINES=$GYP_DEFINES' clang=1 make_clang_dir=</where/you/want/to/inst
 export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
 export PATH=$PATH:<your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin
 ```
-* Create symbolic link of clang
+* Create symbolic link of android toolchain
 ```
 > cd </where/you/want/to/install>/libexec/icecc/bin
 // android build system uses *-strip and etc.
@@ -62,6 +62,23 @@ export PATH=$PATH:<your src>/third_party/android_tools/ndk/toolchains/arm-linux-
 ```
 export GYP_DEFINES=$GYP_DEFINES' android_toolchain=</where/you/want/to/install>/libexec/icecc/bin'
 ```
+
+* my android build script for chromium. I don't change `.bashrc` because the script set the env.
+```
+export GYP_GENERATOR_FLAGS="output_dir=out_android"
+export GYP_DEFINES='OS=android dcheck_always_on=1 blink_asserts_always_on=1 werror='
+export GYP_DEFINES=$GYP_DEFINES' android_toolchain=/usr/lib/icecc/bin/'
+export CHROMIUM_OUT_DIR=out_android
+echo "GYP_DEFINES:"$GYP_DEFINES
+export ICECC_VERSION=/home/dshwang/bin/icecc/arm-linux-androideabi-gcc.tar.gz
+export PATH=$PATH:/home/dshwang/chromium/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin
+. build/android/envsetup.sh
+if [[ $1 == "gyp" ]]; then
+  android_gyp
+fi
+ninja -C out_android/Release -j80 content_shell_apk chrome_shell_apk
+```
+
 
 # Trouble shooting
 * exception 23
@@ -127,4 +144,3 @@ function cr-setup-android-toolchain()
 # Reference
 * [icecc wiki](https://github.com/icecc/icecream#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
 * [icecc android fork](https://github.com/ragner/icecream/wiki/Android-build)
-
