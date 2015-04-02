@@ -121,6 +121,10 @@ sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
 #### Build only chromium
 * you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic_freon
  * you can build it outside chroot after gyp_chromium once
+ * don't forget `--nogoma`
+```
+> cros chrome-sdk --board=amd64-generic_freon --nogoma
+```
 
 #### Deploy
 ```
