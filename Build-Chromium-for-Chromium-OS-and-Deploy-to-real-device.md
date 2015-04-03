@@ -74,7 +74,7 @@ I guess there is a better way but it is the best way among what I found.
 ### Build
 #### Standard way
 * Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
- * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromium-source/chromium-source-9999.ebuild`
+ * See `~/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
  * Enter chroot with --chrome_root option to inform the location of your chromium checkout.
 ```
 $ cd $HOME/cros
