@@ -433,3 +433,66 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 #12 0x7fe81417b234 <unknown>
 #13 0x7fe8138a7e6d clone
 ```
+
+# ozone-use-surfaceless
+## Creation of GPUMemoryBuffer
+* UI thread in browser process
+```
+#1 0x7fac61427cf5 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferCommon()
+#2 0x7fac61428151 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferForScanout()
+#3 0x7fac6198acf4 content::BufferQueue::GetNextSurface()
+#4 0x7fac6198af19 content::BufferQueue::BindFramebuffer()
+#5 0x7fac61996940 content::GpuSurfacelessBrowserCompositorOutputSurface::BindFramebuffer()
+#6 0x7fac5a59d8a5 cc::GLRenderer::BindFramebufferToOutputSurface()
+#7 0x7fac5a59135b cc::DirectRenderer::UseRenderPass()
+#8 0x7fac5a595c62 cc::DirectRenderer::DrawRenderPass()
+#9 0x7fac5a596848 cc::DirectRenderer::DrawFrame()
+#10 0x7fac5a8b0284 cc::Display::Draw()
+#11 0x7fac5a8b0795 cc::OnscreenDisplayClient::Draw()
+#12 0x7fac636f06ca base::debug::TaskAnnotator::RunTask()
+#13 0x7fac6371c7ba base::MessageLoop::RunTask()
+#14 0x7fac6371cad1 base::MessageLoop::DeferOrRunPendingTask()
+#15 0x7fac6371ce2a base::MessageLoop::DoWork()
+#16 0x7fac636dd650 base::MessagePumpLibevent::Run()
+#17 0x7fac6371e3f7 base::MessageLoop::RunHandler()
+#18 0x7fac63742248 base::RunLoop::Run()
+#19 0x00000045eb19 extensions::ShellBrowserMainParts::MainMessageLoopRun()
+#20 0x7fac6131faf4 content::BrowserMainLoop::RunMainMessageLoopParts()
+#21 0x7fac61320241 content::BrowserMainRunnerImpl::Run()
+#22 0x7fac61318101 content::BrowserMain()
+#23 0x7fac6129808c content::RunNamedProcessTypeMain()
+#24 0x7fac612981a5 content::ContentMainRunnerImpl::Run()
+#25 0x7fac612968d1 content::ContentMain()
+#26 0x0000004558da main
+```
+
+* IO thread in browser process: Send GpuMsg_CreateGpuMemoryBuffer msg to GPU Process
+```
+#1 0x7fca4b17693e content::BrowserGpuChannelHostFactory::CreateGpuMemoryBuffer()
+#2 0x7fca4b177010 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferOnIO()
+#3 0x7fca4d4406ca base::debug::TaskAnnotator::RunTask()
+#4 0x7fca4d46c7ba base::MessageLoop::RunTask()
+#5 0x7fca4d46cad1 base::MessageLoop::DeferOrRunPendingTask()
+#6 0x7fca4d46ce2a base::MessageLoop::DoWork()
+#7 0x7fca4d42d650 base::MessagePumpLibevent::Run()
+#8 0x7fca4d46e3f7 base::MessageLoop::RunHandler()
+#9 0x7fca4d492248 base::RunLoop::Run()
+#10 0x7fca4d46a4e5 base::MessageLoop::Run()
+#11 0x7fca4b078485 content::BrowserThreadImpl::IOThreadRun()
+#12 0x7fca4b07859b content::BrowserThreadImpl::Run()
+#13 0x7fca4d4b9630 base::Thread::ThreadMain()
+#14 0x7fca4d4b39bb base::(anonymous namespace)::ThreadFunc()
+#15 0x7fca46c90234 <unknown>
+#16 0x7fca463bce6d clone
+```
+
+## Creation of GPUMemoryBufferImpl
+```
+#1 0x7f54ba9ef917 content::GpuMemoryBufferImplOzoneNativeBuffer::CreateFromHandle()
+#2 0x7f54ba9ef570 content::GpuMemoryBufferImpl::CreateFromHandle()
+#3 0x7f54ba5ddd46 content::BrowserGpuMemoryBufferManager::GpuMemoryBufferAllocatedOnIO()
+#4 0x7f54ba5d98ce content::BrowserGpuChannelHostFactory::OnGpuMemoryBufferCreated()
+#5 0x7f54ba5f382e content::GpuProcessHost::OnGpuMemoryBufferCreated()
+#6 0x7f54ba5f776b content::GpuProcessHost::OnMessageReceived()
+...
+```
