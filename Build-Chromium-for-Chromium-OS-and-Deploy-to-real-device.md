@@ -136,21 +136,22 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 Password: test0000
 ```
 
-#### Deploy
-```
-cd %CHROME_DIR%/src
-deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=10.10.15.136
-```
-
-#### Faster build hack
-* If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
-
 ### LOG
 * log is stored in
 ```
 $ tail -f /var/log/chrome/chrome # for render process
 $ tail -f /home/chronos/user/log/chrome # for browser process
 ```
+
+#### Deploy
+```
+# in host. e.g. deploy to peppy_freon
+> cd ~/chromium/src
+> ~/chromiumos/chromite/bin/deploy_chrome --board=peppy --build-dir=c/Release --to=10.10.15.136
+```
+
+#### Faster build hack
+* If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 # Plz
 Send dongseong.hwang(at)intel.com mail if you know a better way.
