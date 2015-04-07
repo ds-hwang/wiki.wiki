@@ -494,5 +494,7 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 #4 0x7f54ba5d98ce content::BrowserGpuChannelHostFactory::OnGpuMemoryBufferCreated()
 #5 0x7f54ba5f382e content::GpuProcessHost::OnGpuMemoryBufferCreated()
 #6 0x7f54ba5f776b content::GpuProcessHost::OnMessageReceived()
+#7 0x7f54ba93bc6d content::ChildProcessHostImpl::OnMessageReceived()
+#8 0x7f54bbfcf44d IPC::internal::ChannelReader::DispatchInputData()
 ...
 ```
