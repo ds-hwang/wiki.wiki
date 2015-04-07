@@ -488,6 +488,7 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 
 ## Creation of GPUMemoryBufferImpl
 ```
+# return GpuMemoryBuffer instance for BufferQueue::GetNextSurface()
 #1 0x7f54ba9ef917 content::GpuMemoryBufferImplOzoneNativeBuffer::CreateFromHandle()
 #2 0x7f54ba9ef570 content::GpuMemoryBufferImpl::CreateFromHandle()
 #3 0x7f54ba5ddd46 content::BrowserGpuMemoryBufferManager::GpuMemoryBufferAllocatedOnIO()
