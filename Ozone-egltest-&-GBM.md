@@ -365,6 +365,9 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 
 * browser process: receive ChildProcessHostMsg_DeletedGpuMemoryBuffer msg
 ```
+# send GpuMsg_DestroyGpuMemoryBuffer to gpu process in io thread
+#1 GpuProcessHost::DestroyGpuMemoryBuffer
+#2 BrowserGpuChannelHostFactory::DestroyGpuMemoryBufferOnIO
 # Bind(BrowserGpuChannelHostFactory::DestroyGpuMemoryBufferOnIO)
 #1 0x7fc731300bf8 content::BrowserGpuChannelHostFactory::DestroyGpuMemoryBuffer()
 #2 0x7fc731307111 content::BrowserGpuMemoryBufferManager::ChildProcessDeletedGpuMemoryBuffer()
@@ -390,11 +393,6 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 #22 0x7fc73366090a base::(anonymous namespace)::ThreadFunc()
 #23 0x7fc72ce64234 <unknown>
 #24 0x7fc72c590e6d clone
-
-# send GpuMsg_DestroyGpuMemoryBuffer to gpu process in io thread
-#1 GpuProcessHost::DestroyGpuMemoryBuffer
-#2 BrowserGpuChannelHostFactory::DestroyGpuMemoryBufferOnIO
-...
 ```
 
 * gpu process: receive GpuMsg_DestroyGpuMemoryBuffer msg
