@@ -90,63 +90,68 @@ $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
 ... // more
 ```
  * Install & reboot chromebook to test
- * If you want to build a single package, instead of running buid_packages you can manually run emerge. For instance the chromium package can be built with:
-```
-$ emerge-peppy chromeos-base/chromium-source
-```
 
 * You need additional 16GB
  * out_peppy ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_peppy`
  * debug symbols ~2G: `~/chromiumos/chroot/build/peppy/usr/lib/debug/opt/google/chrome`
 
-#### usb boot (fast way)
-* You can build only chromium selectively.
+#### package build
+ * If you want to build a single package, instead of running buid_packages you can manually run emerge. For instance the chromium package can be built with:
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
 $ emerge-peppy chromeos-base/chromeos-chrome
 ```
+ * However, above command rollback your local source to release branch :( Don't do that.
  * It takes 15 min when you change one line in chromium source code. :(
 
-* Reuse your usb that you flash the image.
-* ROOT-A partition is chromeos's `/`
-* Copy your custom chrome to ROOT-A
-```
-sudo mv /media/dshwang/ROOT-A/opt/google/chrome /media/dshwang/ROOT-A/opt/google/chrome_bak
-sudo cp -r ~/chromiumos/chroot/build/peppy/opt/google/chrome /media/dshwang/ROOT-A/opt/google/
-sudo chmod 4755 /media/dshwang/ROOT-A/opt/google/chrome/chrome-sandbox
-```
-* Boot usb chromeos via ctrl+u
- * First, you need to enable developer mode on your chrome book: [How to enable developer mode on Acer C720](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/acer-c720-chromebook)
-
 #### Build only chromium
-* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic_freon
- * you can build it outside chroot after gyp_chromium once
- * don't forget `--nogoma`
+ * If you don't add/remove any file, you can
 ```
-> cros chrome-sdk --board=amd64-generic_freon --nogoma
+# inside chroot
+~/trunk/src/scripts $ cd ~/chrome_root/src/
+~/chrome_root/src $ ninja -C c/Release chrome
+```
+
+#### Build Simple chromium
+* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic_freon
+ * you can build it outside chroot after gyp_chromium once, which means you can use icecc.
+ * don't forget `--nogoma`
+ * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, amd64-generic_freon doesn't work :(
+```
+> cros chrome-sdk --board=amd64-generic --nogoma
+```
+
+### Booting and getting to a command prompt
+* Plug the USB stick into the machine and reboot.
+ * First, you need to enable developer mode on your chrome book: [How to enable developer mode on Acer C720](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/acer-c720-chromebook)
+* At the dev-mode warning screen, press Ctrl-U to boot from the USB.
+* Switch to terminal, Ctrl-Alt-F2 ```[ Ctrl ] [ Alt ] [ => ]``` 
+ * the [ => ] key is the right-arrow key just above the number 3 on your keyboard.
+* Login as chronos, password test0000.
+* Get back to the browser. Just press: ```[ Ctrl ] [ Alt ] [ <= ]```
+
+### SSH
+```
+> ssh chronos@10.10.15.136
+Password: test0000
 ```
 
 #### Deploy
 ```
 cd %CHROME_DIR%/src
-deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=172.11.11.11
+deploy_chrome --build-dir=out_${SDK_BOARD}/Release --to=10.10.15.136
 ```
 
 #### Faster build hack
-* emerge-peppy takes minimum 15 min. You can build chomium manually in chroot.
-* See [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
-
-### Getting to a command prompt
-* You can get to VT-2 by pressing: ```[ Ctrl ] [ Alt ] [ => ]``` 
- * the [ => ] key is the right-arrow key just above the number 3 on your keyboard.
-* Get back to the browser. Just press: ```[ Ctrl ] [ Alt ] [ <= ]```
+* If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 ### LOG
 * log is stored in
 ```
-/var/log/chrome/chrome # for render process
-/home/log/chrome/chrome # for browser process
+$ tail -f /var/log/chrome/chrome # for render process
+$ tail -f /home/chronos/user/log/chrome # for browser process
 ```
+
 # Plz
 Send dongseong.hwang(at)intel.com mail if you know a better way.
 
