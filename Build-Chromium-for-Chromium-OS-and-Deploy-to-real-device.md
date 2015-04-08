@@ -158,11 +158,11 @@ $ tail -f /home/chronos/user/log/chrome # for browser process
 > ssh root@10.10.15.136
 
 # remount your root for rw
-chronos@localhost $ mount -o remount,rw /dev/root /
+localhost $ mount -o remount,rw /dev/root /
 
 # backup
-chronos@localhost $ cd /opt/google/chrome/
-chronos@localhost $ mv chrome chrome_bak
+localhost $ cd /opt/google/chrome/
+localhost $ mv chrome chrome_bak
 
 ```
 
@@ -171,12 +171,11 @@ chronos@localhost $ mv chrome chrome_bak
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
 > scp out_peppy_freon/Release/chrome root@10.10.15.136:/opt/google/chrome/chrome
 ```
-* It takes several minutes inside my office :( BK, plz purchase giga byte wifi AP
 
 * kill chrome to restart chrome
 ```
 # watchdog restarts automatically
-chronos@localhost $ killall -9 chrome
+localhost $ killall -9 chrome
 ```
 
 * before scp, you might want to strip to reduce size 2G -> 0.2G
