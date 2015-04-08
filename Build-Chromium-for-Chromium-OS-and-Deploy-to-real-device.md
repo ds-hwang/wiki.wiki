@@ -143,11 +143,43 @@ $ tail -f /var/log/chrome/chrome # for render process
 $ tail -f /home/chronos/user/log/chrome # for browser process
 ```
 
-#### Deploy
+#### Deploy (generic)
 ```
 # in host. e.g. deploy to peppy_freon
-> cd ~/chromium/src
-> ~/chromiumos/chromite/bin/deploy_chrome --board=peppy --build-dir=c/Release --to=10.10.15.136
+> cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
+> ~/chromiumos/chromite/bin/deploy_chrome --board=peppy --build-dir=out_peppy_freon/Release --to=10.10.15.136
+```
+* It works only for amd64-generic :(
+
+#### Deploy (hack)
+* remount and prepare in device
+```
+> ssh chronos@10.10.15.136
+
+# remount your root for rw
+chronos@localhost $ sudo mount -o remount,rw /dev/root /
+
+# chown chrome/ to chronos for scp
+chronos@localhost $ cd /opt/google/
+chronos@localhost $ sudo chmod -R g+w chrome
+chronos@localhost $ sudo chown -R chronos:root chrome
+
+# backup
+chronos@localhost $ cd /opt/google/chrome/
+chronos@localhost $ sudo mv chrome chrome_bak
+
+```
+
+* copy via scp
+```
+> cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
+> scp out_peppy_freon/Release/chrome chronos@10.10.15.136:/opt/google/chrome/chrome
+```
+
+* kill chrome to restart chrome
+```
+# watchdog restarts automatically
+chronos@localhost $ killall -9 chrome
 ```
 
 #### Faster build hack
