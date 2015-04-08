@@ -169,7 +169,7 @@ localhost $ mv chrome chrome_bak
 * copy via scp
 ```
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
-> scp out_peppy_freon/Release/chrome root@10.10.15.136:/opt/google/chrome/chrome
+> scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
 ```
 
 * kill chrome to restart chrome
