@@ -133,6 +133,7 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 ### SSH
 ```
 > ssh chronos@10.10.15.136
+or > ssh root@10.10.15.136
 Password: test0000
 ```
 
@@ -154,26 +155,21 @@ $ tail -f /home/chronos/user/log/chrome # for browser process
 #### Deploy (hack)
 * remount and prepare in device
 ```
-> ssh chronos@10.10.15.136
+> ssh root@10.10.15.136
 
 # remount your root for rw
-chronos@localhost $ sudo mount -o remount,rw /dev/root /
-
-# chown chrome/ to chronos for scp
-chronos@localhost $ cd /opt/google/
-chronos@localhost $ sudo chmod -R g+w chrome
-chronos@localhost $ sudo chown -R chronos:root chrome
+chronos@localhost $ mount -o remount,rw /dev/root /
 
 # backup
 chronos@localhost $ cd /opt/google/chrome/
-chronos@localhost $ sudo mv chrome chrome_bak
+chronos@localhost $ mv chrome chrome_bak
 
 ```
 
 * copy via scp
 ```
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
-> scp out_peppy_freon/Release/chrome chronos@10.10.15.136:/opt/google/chrome/chrome
+> scp out_peppy_freon/Release/chrome root@10.10.15.136:/opt/google/chrome/chrome
 ```
 * It takes several minutes inside my office :( BK, plz purchase giga byte wifi AP
 
@@ -181,6 +177,11 @@ chronos@localhost $ sudo mv chrome chrome_bak
 ```
 # watchdog restarts automatically
 chronos@localhost $ killall -9 chrome
+```
+
+* before scp, you might want to strip to reduce size 2G -> 0.2G
+```
+> strip out_peppy_freon/Release/chrome
 ```
 
 #### Faster build hack
