@@ -175,6 +175,7 @@ chronos@localhost $ sudo mv chrome chrome_bak
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
 > scp out_peppy_freon/Release/chrome chronos@10.10.15.136:/opt/google/chrome/chrome
 ```
+* It takes several minutes inside my office :( BK, plz purchase giga byte wifi AP
 
 * kill chrome to restart chrome
 ```
