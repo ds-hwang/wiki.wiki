@@ -172,10 +172,22 @@ localhost $ mv chrome chrome_bak
 > scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
 ```
 
-* kill chrome to restart chrome
+* restart chrome
 ```
-# watchdog restarts automatically
+# Restart the UI via:
+localhost $ restart ui
+
+# however killing chrome is faster. watchdog restarts chrome automatically
 localhost $ killall -9 chrome
+```
+
+* command line
+```
+# change following file (read the comments in the file for more details)
+localhost $ vi /etc/chrome_dev.conf
+
+# killall is not sufficient
+localhost $ restart ui
 ```
 
 * before scp, you might want to strip to reduce size 2G -> 0.2G
