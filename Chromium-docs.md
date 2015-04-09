@@ -30,6 +30,7 @@
  * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
  * [Phase2](https://docs.google.com/a/intel.com/document/d/1ZWOgutW0RxsTj7oatw7W04sdv_AnKZnMt3z3KikoDQo/edit#heading=h.w4tmmds36w6q)
  * [Ahead of time image decoding in Ganesh](https://docs.google.com/a/intel.com/document/d/1aRms3eSMHNYU1VQXKun6iiwifSTw0gLmHyDLNlTU85U/edit?token=AC4w5Vi4NIX7jre2lzrwvrxrvv_oUhbduQ:1416490601864&skipDomain=false#heading=h.kxon35lxe3h3)
+ * [Explicit Compositor Image Pre-decode](https://docs.google.com/document/d/1LXn3Vn1qQVwyxX4ow4EnWHUA1z0zQCpxL3wSNCuAqAE/edit#)
 * Texture upload
  * [Zero-Copy Design](https://docs.google.com/a/intel.com/drawings/d/1lNiHCdW4057Ke_0GNhtlmDjAKo9do7HXe_dbVWktasg/edit?pli=1)
  * [GpuMemoryBuffer](https://docs.google.com/a/intel.com/document/d/1SaTYTBvHWWDKA3MPJPpQ-79RNgdS4Xu4g3KiD39VQjU/edit#heading=h.98tb09wdz4gu)
