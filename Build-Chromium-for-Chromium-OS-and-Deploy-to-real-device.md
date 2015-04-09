@@ -210,3 +210,4 @@ Send dongseong.hwang(at)intel.com mail if you know a better way.
 * [ChromeOS by Triplett](https://events.linuxfoundation.org/sites/events/files/slides/chrome.pdf)
 * https://www.chromium.org/chromium-os/poking-around-your-chrome-os-device
 * [Directory Structure](https://www.chromium.org/chromium-os/developer-guide/directory-structure)
+* [Debugging tips](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
