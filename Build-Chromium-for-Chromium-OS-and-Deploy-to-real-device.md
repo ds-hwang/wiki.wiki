@@ -33,7 +33,7 @@ chroot$ export BOARD=peppy
 ./image_to_vm.sh --board=${BOARD}
 ./cros_start_vm --image_path /home/dshwang/chromiumos/src/build/images/peppy/R37-5875.0.2014_05_21_1624-a1/chromiumos_qemu_image.bin
 
-# make booting usb
+# make booting usb; /mnt/host/source/src/build/images
 cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
 * for more overlays, refer to `./src/overlays`
