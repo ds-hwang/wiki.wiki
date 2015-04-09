@@ -195,6 +195,8 @@ localhost $ vi /etc/chrome_dev.conf
 localhost $ restart ui
 ```
 
+* Trouble shooting: after `gclient sync` your chromium, I recommend to bake image again. otherwise, you might waste your several hours like me :(
+
 #### Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
