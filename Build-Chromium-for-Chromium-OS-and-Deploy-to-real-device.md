@@ -169,6 +169,10 @@ localhost $ mv chrome chrome_bak
 * copy via scp
 ```
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
+
+# before scp, you might want to strip to reduce size 2G -> 0.2G
+> strip out_peppy_freon/Release/chrome
+
 > scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
 ```
 
@@ -188,11 +192,6 @@ localhost $ vi /etc/chrome_dev.conf
 
 # killall is not sufficient
 localhost $ restart ui
-```
-
-* before scp, you might want to strip to reduce size 2G -> 0.2G
-```
-> strip out_peppy_freon/Release/chrome
 ```
 
 #### Faster build hack
