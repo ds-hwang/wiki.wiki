@@ -140,8 +140,8 @@ Password: test0000
 ### LOG
 * log is stored in
 ```
-$ tail -f /var/log/chrome/chrome # for render process
-$ tail -f /home/chronos/user/log/chrome # for browser process
+$ tail -f /var/log/chrome/chrome # what you want
+$ tail -f /home/chronos/user/log/chrome # some browser process log. why?
 ```
 
 #### Deploy (generic)
