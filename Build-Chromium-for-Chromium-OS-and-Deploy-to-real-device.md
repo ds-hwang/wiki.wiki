@@ -154,30 +154,30 @@ $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
 * It works only for amd64-generic :(
 
 #### Deploy (hack)
-* remount and prepare in device
+Copying chrome executable file into chromebook.
+* Remount and prepare in device
 ```
-> ssh root@10.10.15.136
+localhost ssh root@10.10.15.136
 
-# remount your root for rw
-localhost $ mount -o remount,rw /dev/root /
+# Remount your root for rw
+cros $ mount -o remount,rw /dev/root /
 
-# backup
-localhost $ cd /opt/google/chrome/
-localhost $ mv chrome chrome_bak
+# Backup
+cros $ cd /opt/google/chrome/
+cros $ mv chrome chrome_bak
 
-```
-
-* copy via scp
-```
-> cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
-
-# before scp, you might want to strip to reduce size 2G -> 0.2G
-> strip out_peppy_freon/Release/chrome
-
-> scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
 ```
 
-* restart chrome
+* Copy via scp
+```
+localhost $ cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
+
+# Before scp, you might want to strip to reduce size 2G -> 0.2G
+localhost $ strip out_peppy_freon/Release/chrome
+localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
+```
+
+* Restart chrome
 ```
 # Restart the UI via:
 localhost $ restart ui
