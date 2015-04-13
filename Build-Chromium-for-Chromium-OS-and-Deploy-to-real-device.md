@@ -200,8 +200,8 @@ cros $ restart ui
 #### Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
-# Plz
-Send dongseong.hwang(at)intel.com mail if you know a better way.
+# Contact
+Send me at dongseong.hwang(at)intel.com if you know a better way.
 
 # Reference
 * [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide)
