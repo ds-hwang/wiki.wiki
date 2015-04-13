@@ -157,7 +157,7 @@ $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
 Copying chrome executable file into chromebook.
 * Remount and prepare in device
 ```
-localhost ssh root@10.10.15.136
+localhost $ ssh root@10.10.15.136
 
 # Remount your root for rw
 cros $ mount -o remount,rw /dev/root /
@@ -180,22 +180,22 @@ localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/c
 * Restart chrome
 ```
 # Restart the UI via:
-localhost $ restart ui
+cros $ restart ui
 
 # however killing chrome is faster. watchdog restarts chrome automatically
-localhost $ killall -9 chrome
+cros $ killall -9 chrome
 ```
 
-* command line
+* Command line
 ```
-# change following file (read the comments in the file for more details)
-localhost $ vi /etc/chrome_dev.conf
+# Change the following file (read the comments in the file for more details)
+cros $ vi /etc/chrome_dev.conf
 
 # killall is not sufficient
-localhost $ restart ui
+cros $ restart ui
 ```
 
-* Trouble shooting: after `gclient sync` your chromium, I recommend to bake image again. otherwise, you might waste your several hours like me :(
+* Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
 
 #### Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
