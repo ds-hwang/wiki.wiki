@@ -138,11 +138,17 @@ Password: test0000
 ```
 
 ### LOG
-* log is stored in
+* Logs are stored in
 ```
 # /var/log/chrome/chrome # what you want
 # /home/chronos/user/log/chrome # some browser process log. why?
 $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
+```
+* How to log 
+```
+LOG(WARNING) << error_message;
+VLOG(1) << "Got display added event for ";
+NOTIMPLEMENTED();
 ```
 
 #### Deploy (generic)
@@ -182,7 +188,7 @@ localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/c
 # Restart the UI via:
 cros $ restart ui
 
-# however killing chrome is faster. watchdog restarts chrome automatically
+# However, killing chrome is faster because the watchdog restarts chrome automatically.
 cros $ killall -9 chrome
 ```
 
