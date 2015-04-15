@@ -44,6 +44,7 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 * In summary
  * Enabling native virtualization in BIOS
  * `sudo apt-get install qemu-kvm libvirt-bin virt-manager virtinst python-libvirt`
+ * `cd ~/chromiumos/src/scripts`
  * `./bin/cros_start_vm --image_path ../build/images/peppy/latest/chromiumos_qemu_image.bin`
 * trouble shooting
  * I encountered following error: "Could not initialize SDL(No available video device) - exiting"
@@ -77,7 +78,7 @@ I guess there is a better way but it is the best way among what I found.
  * See `~/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
  * Enter chroot with --chrome_root option to inform the location of your chromium checkout.
 ```
-$ cd $HOME/cros
+$ cd $HOME/chromiumos
 $ cros_sdk --enter --chrome_root=$HOME/chromium
 ```
  * Now that you are inside the chroot. Create chromium os image from `build_packages` step. CHROME_ORIGIN=LOCAL_SOURCE inform chromium os build system to build chromium using your chromium checkout.
