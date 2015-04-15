@@ -167,6 +167,9 @@ NOTIMPLEMENTED();
 # in host. e.g. deploy to peppy_freon
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
 > ~/chromiumos/chromite/bin/deploy_chrome --board=peppy --build-dir=out_peppy_freon/Release --to=10.10.15.136
+
+# deploy to qemu
+> ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic_freon/Release --to=dshwang-INTEL -p 9222
 ```
 * It works only for amd64-generic :(
 
