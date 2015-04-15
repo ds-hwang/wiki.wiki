@@ -30,8 +30,8 @@ chroot$ export BOARD=peppy
 ./mount_gpt_image.sh --board=${BOARD} -u
 
 # optional: make qemu image to run it on your pc.
-./image_to_vm.sh --board=${BOARD}
-./cros_start_vm --image_path /home/dshwang/chromiumos/src/build/images/peppy/R37-5875.0.2014_05_21_1624-a1/chromiumos_qemu_image.bin
+./image_to_vm.sh --board=${BOARD} [--test_image]
+# run it outside chroot. see below section
 
 # make booting usb; /mnt/host/source/src/build/images
 cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
@@ -41,11 +41,21 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 
 ## run image on kvm
 * See [Running a Chromium OS image under KVM](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
-* In summary
- * Enabling native virtualization in BIOS
+* Enabling native virtualization in BIOS
  * `sudo apt-get install qemu-kvm libvirt-bin virt-manager virtinst python-libvirt`
- * `cd ~/chromiumos/src/scripts`
- * `./bin/cros_start_vm --image_path ../build/images/peppy/latest/chromiumos_qemu_image.bin`
+
+* Run qemu
+```
+> cd ~/chromiumos/src/scripts
+> ./bin/cros_start_vm --image_path  ../build/images/amd64-generic_freon/latest/chromiumos_qemu_image.bin
+
+# ssh
+> ssh root@dshwang-INTEL -p 9222 -o StrictHostKeyChecking=no
+
+# scp
+> scp -P 9222 ./vgem_fb_test root@dshwang-INTEL:/opt/google/chrome/
+```
+
 * trouble shooting
  * I encountered following error: "Could not initialize SDL(No available video device) - exiting"
  * The solution is to add "Defaults env_keep+="DISPLAY XAUTHORITY" after executing 'sudo visudo'.
@@ -192,6 +202,7 @@ cros $ restart ui
 # However, killing chrome is faster because the watchdog restarts chrome automatically.
 cros $ killall -9 chrome
 ```
+* refer to [chrome os debugging](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips) for more information
 
 * Command line
 ```
