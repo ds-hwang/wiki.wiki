@@ -162,8 +162,10 @@ Password: test0000
 * Logs are stored in
 ```
 # /var/log/chrome/chrome # what you want
+# /var/log/messages
+# /var/log/ui/ui.LATEST.
 # /home/chronos/user/log/chrome # some browser process log. why?
-$ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
+cros $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
 ```
 * How to log 
 ```
