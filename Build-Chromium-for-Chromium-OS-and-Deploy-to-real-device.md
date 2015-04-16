@@ -13,33 +13,43 @@
 * Don't read [Quick Start Guide](http://www.chromium.org/chromium-os/quick-start-guide). It makes you confused.
 * Intel employee: Don't read [Intel 'Getting Started With Chrome OS' Guide](https://otc-chromeos1.jf.intel.com/wiki/getting-started-chromeos.html). The internal repo seems to be not maintained. It wastes my 1 day.
 * You probably run following commands in chroot.
+
+## Make your image
 ```
-# make your image
 $ cros_sdk 
+```
 Now you're in the chroot environment.
 
-chroot$ export BOARD=peppy
-./setup_board --board=${BOARD}
-./set_shared_user_password.sh
-./build_packages --board=${BOARD} --nowithdebug
-./build_image --board=${BOARD} --noenable_rootfs_verification test
-
-# optional: check if the image is good
-./get_latest_image.sh --board=${BOARD}
-./mount_gpt_image.sh --board=${BOARD} -f $(./get_latest_image.sh --board=${BOARD})
-./mount_gpt_image.sh --board=${BOARD} -u
-
-# optional: make qemu image to run it on your pc.
+```
+chroot $ export BOARD=peppy
+chroot $ setup_board --board=${BOARD}
+chroot $ set_shared_user_password.sh
+chroot $ build_packages --board=${BOARD} --nowithdebug 
+```
+If you supply --nowithdebug, then  NDEBUG will be defined and the debugging constructs will be removed.
+```
+chroot $ build_image --board=${BOARD} --noenable_rootfs_verification test
+```
+## Option l: check if the image is good
+```
+chroot $ get_latest_image.sh --board=${BOARD}
+chroot $ mount_gpt_image.sh --board=${BOARD} -f $(./get_latest_image.sh --board=${BOARD})
+chroot $ mount_gpt_image.sh --board=${BOARD} -u
+```
+## Option 2: make qemu image to run it on your pc.
+```
 ./image_to_vm.sh --board=${BOARD} [--test_image]
-# run it outside chroot. see below section
+```
+Run it outside chroot. see below section
 
-# make booting usb; /mnt/host/source/src/build/images
+## Make a bootable usb driv; /mnt/host/source/src/build/images
+```
 cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
 * for more overlays, refer to `./src/overlays`
  * personally I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
 
-## run image on kvm
+## Run image on KVM
 * See [Running a Chromium OS image under KVM](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
 * Enabling native virtualization in BIOS
  * `sudo apt-get install qemu-kvm libvirt-bin virt-manager virtinst python-libvirt`
@@ -56,12 +66,12 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 > scp -P 9222 ./vgem_fb_test root@dshwang-INTEL:/opt/google/chrome/
 ```
 
-* trouble shooting
+* Trouble shooting
  * I encountered following error: "Could not initialize SDL(No available video device) - exiting"
  * The solution is to add "Defaults env_keep+="DISPLAY XAUTHORITY" after executing 'sudo visudo'.
  * Both env variables should be passed to sudo. I don't know why.
 
-## after repo sync
+## After repo sync
 * You don't need to run setup_board again, although it's really small part.
 ```
 ~/trunk/src/scripts/update_chroot
