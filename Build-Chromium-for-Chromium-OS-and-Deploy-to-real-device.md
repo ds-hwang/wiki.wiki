@@ -37,24 +37,25 @@ If you supply --nowithdebug, then  NDEBUG will be defined and the debugging cons
 ```
 chroot $ build_image --board=${BOARD} --noenable_rootfs_verification test
 ```
-## Option l: check if the image is good
+### Option l: check if the image is good
 ```
 chroot $ get_latest_image.sh --board=${BOARD}
 chroot $ mount_gpt_image.sh --board=${BOARD} -f $(./get_latest_image.sh --board=${BOARD})
 chroot $ mount_gpt_image.sh --board=${BOARD} -u
 ```
-## Option 2: make qemu image to run it on your pc.
+### Option 2: make a qemu image to run it on your PC.
 ```
 ./image_to_vm.sh --board=${BOARD} [--test_image]
 ```
 Run it outside chroot. see below section
 
-## Make a bootable usb driv; /mnt/host/source/src/build/images
+## Make a bootable usb drive
+/mnt/host/source/src/build/images
 ```
 cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
-* for more overlays, refer to `./src/overlays`
- * personally I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
+* For more overlays, refer to `./src/overlays`
+ * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
 
 ## After repo sync
 * You don't need to run setup_board again, although it's really small part.
