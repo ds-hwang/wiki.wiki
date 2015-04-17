@@ -184,6 +184,11 @@ localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/c
 ```
 * NOTE: host ip is 10.0.2.2
 
+* mount host folder on qemu
+```
+# sshfs -o idmap=user dshwang@10.0.2.2:/home/dshwang/chromium /opt/google/chrome/remote/
+```
+
 * Trouble shooting
  * I encountered following error: "Could not initialize SDL(No available video device) - exiting"
  * The solution is to add "Defaults env_keep+="DISPLAY XAUTHORITY" after executing 'sudo visudo'.
