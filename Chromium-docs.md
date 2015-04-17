@@ -24,6 +24,7 @@
  * [Chrome Frame Synchronization](https://docs.google.com/a/intel.com/presentation/d/1q2WU0LusCyQFKDMjOSWLj3xGeOxMWmLzConrC8euJpA/edit#slide=id.p)
  * [GPU Service Scheduling Latency](https://docs.google.com/a/intel.com/document/d/1hjVckIpb9WBE7A9HUxAmutRJEgSkZO_JAFfgwOE-8NE/edit#heading=h.8n022yi38aij)
  * [Scheduler testing using synthetic delays (great seq. diagram)](https://docs.google.com/a/intel.com/document/d/17yhE5Po9By0sCdM1yZT3LiUECaUr_94rQt9j-4tOQIM/edit)
+ * [State of GPU Scheduling](https://docs.google.com/document/d/15gbHgXPyhSlNu1Ku9HF-of8BNOpvsziV1F8IE-kRax4/edit#)
 * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
 * [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
 * Chrome GPU Rasterization
