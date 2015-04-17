@@ -49,28 +49,6 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 * for more overlays, refer to `./src/overlays`
  * personally I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
 
-## Run image on KVM
-* See [Running a Chromium OS image under KVM](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
-* Enabling native virtualization in BIOS
- * `sudo apt-get install qemu-kvm libvirt-bin virt-manager virtinst python-libvirt`
-
-* Run qemu
-```
-> cd ~/chromiumos/src/scripts
-> ./bin/cros_start_vm --image_path  ../build/images/amd64-generic_freon/latest/chromiumos_qemu_image.bin
-
-# ssh
-> ssh root@dshwang-INTEL -p 9222 -o StrictHostKeyChecking=no
-
-# scp
-> scp -P 9222 ./vgem_fb_test root@dshwang-INTEL:/opt/google/chrome/
-```
-
-* Trouble shooting
- * I encountered following error: "Could not initialize SDL(No available video device) - exiting"
- * The solution is to add "Defaults env_keep+="DISPLAY XAUTHORITY" after executing 'sudo visudo'.
- * Both env variables should be passed to sudo. I don't know why.
-
 ## After repo sync
 * You don't need to run setup_board again, although it's really small part.
 ```
@@ -151,29 +129,6 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 * Login as chronos, password test0000.
 * Get back to the browser. Just press: ```[ Ctrl ] [ Alt ] [ <= ]```
 
-### SSH
-```
-> ssh chronos@10.10.15.136
-or > ssh root@10.10.15.136
-Password: test0000
-```
-
-### LOG
-* Logs are stored in
-```
-# /var/log/chrome/chrome # what you want
-# /var/log/messages
-# /var/log/ui/ui.LATEST.
-# /home/chronos/user/log/chrome # some browser process log. why?
-cros $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
-```
-* How to log 
-```
-LOG(WARNING) << error_message;
-VLOG(1) << "Got display added event for ";
-NOTIMPLEMENTED();
-```
-
 #### Deploy (generic)
 ```
 # in host. e.g. deploy to peppy_freon
@@ -209,6 +164,55 @@ localhost $ strip out_peppy_freon/Release/chrome
 localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
 ```
 
+## Run
+
+### Run image on KVM
+* See [Running a Chromium OS image under KVM](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
+* Enabling native virtualization in BIOS
+ * `sudo apt-get install qemu-kvm libvirt-bin virt-manager virtinst python-libvirt`
+
+* Run qemu
+```
+> cd ~/chromiumos/src/scripts
+> ./bin/cros_start_vm --image_path  ../build/images/amd64-generic_freon/latest/chromiumos_qemu_image.bin
+
+# ssh
+> ssh root@dshwang-INTEL -p 9222 -o StrictHostKeyChecking=no
+
+# scp
+> scp -P 9222 ./vgem_fb_test root@dshwang-INTEL:/opt/google/chrome/
+```
+* NOTE: host ip is 10.0.2.2
+
+* Trouble shooting
+ * I encountered following error: "Could not initialize SDL(No available video device) - exiting"
+ * The solution is to add "Defaults env_keep+="DISPLAY XAUTHORITY" after executing 'sudo visudo'.
+ * Both env variables should be passed to sudo. I don't know why.
+
+### SSH
+```
+> ssh chronos@10.10.15.136
+or > ssh root@10.10.15.136
+Password: test0000
+```
+
+### LOG
+* Logs are stored in
+```
+# /var/log/chrome/chrome # what you want
+# /var/log/messages
+# /var/log/ui/ui.LATEST.
+# /home/chronos/user/log/chrome # some browser process log. why?
+cros $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
+```
+* How to log 
+```
+LOG(WARNING) << error_message;
+VLOG(1) << "Got display added event for ";
+NOTIMPLEMENTED();
+```
+
+### Run chrome
 * Restart chrome
 ```
 # Restart the UI via:
@@ -236,7 +240,7 @@ cros $ /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 
 * Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
 
-#### Faster build hack
+## Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 # Contact
