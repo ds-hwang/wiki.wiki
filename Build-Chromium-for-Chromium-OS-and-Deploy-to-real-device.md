@@ -14,6 +14,13 @@
 * Intel employee: Don't read [Intel 'Getting Started With Chrome OS' Guide](https://otc-chromeos1.jf.intel.com/wiki/getting-started-chromeos.html). The internal repo seems to be not maintained. It wastes my 1 day.
 * You probably run following commands in chroot.
 
+## Get the source code
+```
+host $ cd ${HOME}/chromiumos
+host $ repo init -u https://chromium.googlesource.com/chromiumos/manifest.git --repo-url https://chromium.googlesource.com/external/repo.git [-g minilayout]
+host $ repo sync
+```
+Optional: Add the "-g minilayout" option to do a minilayout checkout.
 ## Make your image
 ```
 $ cros_sdk 
