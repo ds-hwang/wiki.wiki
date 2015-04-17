@@ -83,7 +83,7 @@ $ cros_sdk --enter --chrome_root=$HOME/chromium
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
 $ export BOARD=peppy  # or amd64-generic_freon or peppy_freon
-$ ./build_packages --board=${BOARD} [--nowithdebug]
+$ ./build_packages --board=${BOARD} --nowithdebug
 $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
 // use test instead of dev to deploy via ssh
 ... // more
