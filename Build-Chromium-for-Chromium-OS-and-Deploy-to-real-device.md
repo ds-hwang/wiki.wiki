@@ -228,6 +228,12 @@ cros $ vi /etc/chrome_dev.conf
 cros $ restart ui
 ```
 
+* remove rootfs verification
+ * After failing to start ui repeatedly, sometimes rootfs is locked.
+```
+cros $ /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
+```
+
 * Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
 
 #### Faster build hack
