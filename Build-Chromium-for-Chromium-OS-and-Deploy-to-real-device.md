@@ -46,7 +46,7 @@ chroot $ export BOARD=amd64-generic_freon  # or peppy or peppy_freon
 ### Setup board
 * setup board per each target board.
 ```
-chroot $ setup_board --board=${BOARD}
+chroot $ ./setup_board --board=${BOARD}
 
 # optional. default passwd is test0000
 chroot $ set_shared_user_password.sh
@@ -98,6 +98,13 @@ chroot $ ~/trunk/src/scripts/update_chroot
 export BOARD=amd64-generic_freon
 chroot $ setup_board --board=${BOARD}
 ...
+```
+
+## Trouble shooting.
+* your chroot very often cannot create an image for some reasons, after repeated image creation.
+* The best way to fix is to setup board again and build again.
+```
+chroot $ ./setup_board --board=${BOARD} --force
 ```
 
 # Incremental build and Deploy
