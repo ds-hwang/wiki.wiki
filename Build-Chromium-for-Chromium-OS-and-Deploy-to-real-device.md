@@ -22,13 +22,15 @@ host $ repo sync
 ```
 Optional: Add the "-g minilayout" option to do a minilayout checkout.
 ## Make your image
+* First of all, explain how to build image using chromium tar from cloud. If you want to use local chromium source tree, see next chapter.
+
 ```
 $ cros_sdk 
 ```
 Now you're in the chroot environment.
 
 ```
-chroot $ export BOARD=peppy
+chroot $ export BOARD=amd64-generic_freon
 chroot $ setup_board --board=${BOARD}
 chroot $ set_shared_user_password.sh
 chroot $ build_packages --board=${BOARD} --nowithdebug 
@@ -47,7 +49,7 @@ chroot $ mount_gpt_image.sh --board=${BOARD} -u
 ```
 ./image_to_vm.sh --board=${BOARD} [--test_image]
 ```
-Run it outside chroot. see below section
+See below section how to launch the image on qemu
 
 ## Make a bootable usb drive
 /mnt/host/source/src/build/images
@@ -61,8 +63,8 @@ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_imag
 * You don't need to run setup_board again, although it's really small part.
 ```
 ~/trunk/src/scripts/update_chroot
-export BOARD=peppy
-./build_packages --board=peppy --nowithdebug
+export BOARD=amd64-generic_freon
+./build_packages --board=${BOARD} --nowithdebug
 ...
 ```
 
@@ -90,7 +92,7 @@ $ cros_sdk --enter --chrome_root=$HOME/chromium
  * Now that you are inside the chroot. Create chromium os image from `build_packages` step. CHROME_ORIGIN=LOCAL_SOURCE inform chromium os build system to build chromium using your chromium checkout.
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
-$ export BOARD=peppy  # or amd64-generic_freon or peppy_freon
+$ export BOARD=amd64-generic_freon  # or peppy or peppy_freon
 $ ./build_packages --board=${BOARD} --nowithdebug
 $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
 // use test instead of dev to deploy via ssh
@@ -139,9 +141,9 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 
 #### Deploy (generic)
 ```
-# in host. e.g. deploy to peppy_freon
+# in host. e.g. deploy to amd64-generic_freon
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
-> ~/chromiumos/chromite/bin/deploy_chrome --board=peppy --build-dir=out_peppy_freon/Release --to=10.10.15.136
+> ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic_freon/Release --to=10.10.15.136
 
 # deploy to qemu
 > ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic_freon/Release --to=dshwang-INTEL -p 9222
