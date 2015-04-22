@@ -21,30 +21,65 @@ host $ repo init -u https://chromium.googlesource.com/chromiumos/manifest.git --
 host $ repo sync
 ```
 Optional: Add the "-g minilayout" option to do a minilayout checkout.
-## Make your image
-* First of all, explain how to build image using chromium tar from cloud. If you want to use local chromium source tree, see next chapter.
 
-```
-$ cros_sdk 
-```
-Now you're in the chroot environment.
+## Background
+* explain how to build image using local chromium source tree. However, it's not very different to use pre-built chromium from gs server. See inline comments
+* If you don't set up local chromium build, chrome os build system does not build chromium actually. It just downloads pre-built chromium from gs server during `./build_package`.
+ * this file include your chrome. `~/chromiumos/chroot/build/peppy/packages/chromeos-base/chromeos-chrome-37.0.2006.4_rc-r1.tbz2`
+ * If wanna know more, see [Portage Build FAQ](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/portage-build-faq#TOC-What-does-build_packages-actually-d)
 
+* If you want to build your own change, you need to touch [cros_workon](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
+ * However, chromium provides convenient hack for you to not need to make your own branch.
+
+## Enter chroot
+* Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
+ * See `~/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
+ * Enter chroot with --chrome_root option to inform the location of your chromium checkout, and chroot mount the directory as `~/chrome_root`
 ```
-chroot $ export BOARD=amd64-generic_freon
+host $ cd $HOME/chromiumos
+host $ cros_sdk --enter --chrome_root=$HOME/chromium
+chroot $ export BOARD=amd64-generic_freon  # or peppy or peppy_freon
+```
+* For more overlays, refer to `./src/overlays`
+ * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
+
+### Setup board
+* setup board per each target board.
+```
 chroot $ setup_board --board=${BOARD}
+
+# optional. default passwd is test0000
 chroot $ set_shared_user_password.sh
-chroot $ build_packages --board=${BOARD} --nowithdebug 
 ```
-If you supply --nowithdebug, then  NDEBUG will be defined and the debugging constructs will be removed.
+
+## Build
+ * Now that you are inside the chroot. Create chromium os image from `build_packages` step. CHROME_ORIGIN=LOCAL_SOURCE inform chromium os build system to build chromium using your chromium checkout.
 ```
-chroot $ build_image --board=${BOARD} --noenable_rootfs_verification test
+# without this env, build system uses prebuilt chromium binary.
+chroot $ export CHROME_ORIGIN=LOCAL_SOURCE
+
+# If you supply --nowithdebug, then NDEBUG will be defined and the debugging constructs will be removed.
+chroot $ ./build_packages --board=${BOARD} [--nowithdebug]
+
+# use test instead of dev to deploy via ssh
+chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
+... // more
 ```
+
+* You need additional 16GB
+ * out_amd64-generic_freon ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon`
+ * debug symbols ~2G: `~/chromiumos/chroot/build/amd64-generic_freon/usr/lib/debug/opt/google/chrome`
+
 ### Option l: check if the image is good
 ```
+# query latest image. absolute path is /mnt/host/source/src/build/images/..
 chroot $ get_latest_image.sh --board=${BOARD}
+
+# mount and unmount the image
 chroot $ mount_gpt_image.sh --board=${BOARD} -f $(./get_latest_image.sh --board=${BOARD})
 chroot $ mount_gpt_image.sh --board=${BOARD} -u
 ```
+
 ### Option 2: make a qemu image to run it on your PC.
 ```
 ./image_to_vm.sh --board=${BOARD} [--test_image]
@@ -52,59 +87,24 @@ chroot $ mount_gpt_image.sh --board=${BOARD} -u
 See below section how to launch the image on qemu
 
 ## Make a bootable usb drive
-/mnt/host/source/src/build/images
 ```
-cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
+chroot $ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
-* For more overlays, refer to `./src/overlays`
- * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
 
 ## After repo sync
-* You don't need to run setup_board again, although it's really small part.
+* You don't need to run setup_board every time.
 ```
-~/trunk/src/scripts/update_chroot
+chroot $ ~/trunk/src/scripts/update_chroot
 export BOARD=amd64-generic_freon
-./build_packages --board=${BOARD} --nowithdebug
+chroot $ setup_board --board=${BOARD}
 ...
 ```
 
-# Build Chromium and deploy
+# Incremental build and Deploy
 I guess there is a better way but it is the best way among what I found.
 
-## Build
-### Background
-* chrome os build system does not build chromium actually. It just downloads pre-built chromium from gs server during `./build_package`.
- * this file include your chrome. `~/chromiumos/chroot/build/peppy/packages/chromeos-base/chromeos-chrome-37.0.2006.4_rc-r1.tbz2`
- * If wanna know more, see [Portage Build FAQ](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/portage-build-faq#TOC-What-does-build_packages-actually-d)
-
-* If you want to build your own change, you need to touch [cros_workon](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories), because it requires to know how Gentoo distribution is packaged.
- * However, chromium provides convenient hack for you to not need to make your own branch.
-
-### Build
-#### Standard way
-* Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
- * See `~/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
- * Enter chroot with --chrome_root option to inform the location of your chromium checkout.
-```
-$ cd $HOME/chromiumos
-$ cros_sdk --enter --chrome_root=$HOME/chromium
-```
- * Now that you are inside the chroot. Create chromium os image from `build_packages` step. CHROME_ORIGIN=LOCAL_SOURCE inform chromium os build system to build chromium using your chromium checkout.
-```
-$ export CHROME_ORIGIN=LOCAL_SOURCE
-$ export BOARD=amd64-generic_freon  # or peppy or peppy_freon
-$ ./build_packages --board=${BOARD} --nowithdebug
-$ ./build_image --board=${BOARD} --noenable_rootfs_verification test
-// use test instead of dev to deploy via ssh
-... // more
-```
- * Install & reboot chromebook to test
-
-* You need additional 16GB
- * out_peppy ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_peppy`
- * debug symbols ~2G: `~/chromiumos/chroot/build/peppy/usr/lib/debug/opt/google/chrome`
-
-#### package build
+## Incremental build
+### package build
  * If you want to build a single package, instead of running buid_packages you can manually run emerge. For instance the chromium package can be built with:
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
@@ -113,23 +113,24 @@ $ emerge-peppy chromeos-base/chromeos-chrome
  * However, above command rollback your local source to release branch :( Don't do that.
  * It takes 15 min when you change one line in chromium source code. :(
 
-#### Build only chromium
- * If you don't add/remove any file, you can
+### Build only chromium
+* If you don't add/remove any file, you can build via ninja
+ * It's the fastest way for development. build & deploy combo saves your time.
 ```
-# inside chroot
-~/trunk/src/scripts $ cd ~/chrome_root/src/
-~/chrome_root/src $ ninja -C c/Release chrome
+chroot $ cd ~/chrome_root/src/
+chroot $ ninja -C c/Release chrome
 ```
 
-#### Build Simple chromium
+### Build Simple chromium
 * you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic_freon
- * you can build it outside chroot after gyp_chromium once, which means you can use icecc.
+ * you can build it outside chroot after gyp_chromium once, which means you probably can use icecc. (I failed to use icecc :( )
  * don't forget `--nogoma`
  * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, amd64-generic_freon doesn't work :(
 ```
 > cros chrome-sdk --board=amd64-generic --nogoma
 ```
 
+## Deploy
 ### Booting and getting to a command prompt
 * Plug the USB stick into the machine and reboot.
  * First, you need to enable developer mode on your chrome book: [How to enable developer mode on Acer C720](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices/acer-c720-chromebook)
@@ -139,7 +140,7 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 * Login as chronos, password test0000.
 * Get back to the browser. Just press: ```[ Ctrl ] [ Alt ] [ <= ]```
 
-#### Deploy (generic)
+### Deploy (generic)
 ```
 # in host. e.g. deploy to amd64-generic_freon
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
@@ -150,7 +151,7 @@ $ emerge-peppy chromeos-base/chromeos-chrome
 ```
 * It works only for amd64-generic :(
 
-#### Deploy (hack)
+### Deploy (hack)
 Copying chrome executable file into chromebook.
 * Remount and prepare in device
 ```
@@ -255,7 +256,7 @@ cros $ /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 
 * Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
 
-## Faster build hack
+# Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
 # Contact
