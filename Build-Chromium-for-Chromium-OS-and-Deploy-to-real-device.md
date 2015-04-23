@@ -1,17 +1,17 @@
-* My opinion: It's so burdensome. After this course, you might like Tizen more...
+* My opinion: It's so burdensome. After following up on this instruction, you might feel like working on Tizen development more...
  * Major reasons:
- * You can not launch your custom chrome in command line. What you can do is to reboot everytime.
- * Emerge, chromium os and Gentoo build tool, is so slow to build & package.
-* Target listener: chromium dev to want to test their changes on real device.
+ * You can not launch your custom chrome in command line. What you can do is to reboot CrOS every time.
+ * Building CrOS with Gentoo build tool is so slow to build packages.
+* Target listener: chromium developers who want to test their changes on real devices.
 * Why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/amd64/arm, not real device. and there is no document about it.
  * Although Ryan Cui improve [ChromeSDK and --sdk-path option](http://code.metager.de/source/history/google/chromiumos/chromite/lib/gs.py), there is not official document.
-* I explain for peppy (Acer C720/C720P) but it can be applied for [all devices](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices).
+* This was written for peppy (Acer C720/C720P), but it can be applied for [all devices](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices).
 * I made it on Ubuntu 14.04. I guess it could work fine on 12.04
 
 # Build image and flash to the device
 * Follow [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories) until installing Chromium OS on your Device. It works well for peppy also.
 * Don't read [Quick Start Guide](http://www.chromium.org/chromium-os/quick-start-guide). It makes you confused.
-* Intel employee: Don't read [Intel 'Getting Started With Chrome OS' Guide](https://otc-chromeos1.jf.intel.com/wiki/getting-started-chromeos.html). The internal repo seems to be not maintained. It wastes my 1 day.
+* Intel employees: Don't read [Intel 'Getting Started With Chrome OS' Guide](https://otc-chromeos1.jf.intel.com/wiki/getting-started-chromeos.html). The internal repo seems to be not maintained. It wastes my one day.
 * You probably run following commands in chroot.
 
 ## Get the source code
