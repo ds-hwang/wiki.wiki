@@ -1,5 +1,5 @@
 # DEPRECATED
-* See [[Build Chromium for Chromium OS and Deploy to real device.]]
+* See [[Build Chromium for Chromium OS and Deploy to real device]]
 * This doc includes some useful hack, so I remain it.
 
 # Overview
