@@ -137,6 +137,17 @@ chroot $ ninja -C c/Release chrome
 > cros chrome-sdk --board=amd64-generic --nogoma
 ```
 
+### Making changes to packages whose source code is checked into Chromium OS git repositories
+* I want to build kernel with https://chromium-review.googlesource.com/#/c/266900
+```
+> cd src/third_party/kernel/v3.14/
+# apply the patch
+
+chroot $ cros_workon start --board=amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+chroot $ emerge-amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+# or build_package
+```
+
 ## Deploy
 ### Booting and getting to a command prompt
 * Plug the USB stick into the machine and reboot.
