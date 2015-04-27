@@ -25,22 +25,37 @@ export PATH=</where/you/want/to/install>/bin:</where/you/want/to/install>/instal
 export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz
 ```
 
-# Set up clang for chromium linux <NOT WORK>
-* Make clang env: ``` > icecc-create-env --clang <your chromium src>/third_party/llvm-build/Release+Asserts/bin/clang```
-* Edit ~/.bashrc
+# Set up clang for chromium linux
+* Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/lib/icecc/compilerwrapper```
+* export env before compiling.
 ```
-export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/clang.tar.gz=clang
-export PATH=$PATH:<your chromium src>/third_party/llvm-build/Release+Asserts/bin
+export ICECC_VERSION=$ICECCPATH/clang.tar.gz
+export PATH=/home/dshwang/chromium/icecc/bin:$PATH:<your chromium src>/third_party/llvm-build/Release+Asserts/bin
 ```
 * Create symbolic link of clang
 ```
-> cd </where/you/want/to/install>/libexec/icecc/bin
+> cd /home/dshwang/chromium/icecc/bin
 > ln -s </where/you/want/to/install>/bin/icecc clang
 > ln -s </where/you/want/to/install>/bin/icecc clang++
 ```
 * Add GYP_DEFINE
 ```
-export GYP_DEFINES=$GYP_DEFINES' clang=1 make_clang_dir=</where/you/want/to/install>/libexec/icecc clang_use_chrome_plugins=0'
+export GYP_DEFINES=$GYP_DEFINES' clang_use_chrome_plugins=0 make_clang_dir=/home/dshwang/chromium/icecc linux_use_bundled_binutils=0 linux_use_debug_fission=0'
+```
+
+## my build script
+* I don't change `.bashrc` because the script set the env.
+ * build + gyp : `> ./buildClang.sh gyp`
+ * incremental build : `> ./buildClang.sh`
+```
+export GYP_GENERATOR_FLAGS="output_dir=out_clang"
+export GYP_DEFINES='clang_use_chrome_plugins=0 make_clang_dir=/home/dshwang/chromium/icecc linux_use_bundled_binutils=0 linux_use_debug_fission=0'
+export ICECC_VERSION=/home/dshwang/chromium/icecc/chromium-clang.tar.gz
+export PATH=/home/dshwang/chromium/icecc/bin:$PATH:/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin
+if [[ $1 == "gyp" ]]; then
+./build/gyp_chromium
+fi
+ninja -C out_clang/Release -j 80 chrome
 ```
 
 # Set up the arm cross-compilation paths for icecc to use
@@ -63,7 +78,8 @@ export PATH=$PATH:<your src>/third_party/android_tools/ndk/toolchains/arm-linux-
 export GYP_DEFINES=$GYP_DEFINES' android_toolchain=</where/you/want/to/install>/libexec/icecc/bin'
 ```
 
-* my android build script for chromium. I don't change `.bashrc` because the script set the env.
+## my android build script for chromium.
+* I don't change `.bashrc` because the script set the env.
 ```
 export GYP_GENERATOR_FLAGS="output_dir=out_android"
 export GYP_DEFINES='OS=android dcheck_always_on=1 blink_asserts_always_on=1 werror='
