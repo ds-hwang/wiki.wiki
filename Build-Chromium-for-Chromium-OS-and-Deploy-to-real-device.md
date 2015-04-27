@@ -104,15 +104,15 @@ chroot $ setup_board --board=${BOARD}
 ### Failure to compile an image
 * You may not be able to create an image in chroot for some reasons once you created an image many times.
 * The best way to fix is to setup board again and build again.
-
+```
+chroot $ ./setup_board --board=${BOARD} --force
+```
 ### Enabling debugging features
 When we create a image, we pass the --noenable_rootfs_verification flag in order to disable the rootfs verification, but it enables automatically once we change chrome file or reboot CrOS.
 
 In this case, you should enable debugging feature in the welcome menu of CrOS when first booting it.
 
-```
-chroot $ ./setup_board --board=${BOARD} --force
-```
+
 
 # Incremental build and Deploy
 I guess there is a better way but it is the best way among what I found.
