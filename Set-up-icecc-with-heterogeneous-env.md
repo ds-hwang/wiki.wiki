@@ -58,6 +58,24 @@ fi
 ninja -C out_clang/Release -j 80 chrome
 ```
 
+## perf comparison
+* gcc vs clang to compile chromium from scratch.
+ * Haswell i7 with 32GB memory.
+ * 100 node icecc cluster
+* clang (9m34s) vs gcc (11m10s)
+ * caveat: clang prints out tons of warning logs. If not, it would be more faster.
+```
+clang
+real	9m34.485s
+user	49m39.868s
+sys	6m36.096s
+
+gcc
+real	11m10.051s
+user	50m0.824s
+sys	8m14.068s
+```
+
 # Set up the arm cross-compilation paths for icecc to use
 * Make clang env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
 * Edit ~/.bashrc
