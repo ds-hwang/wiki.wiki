@@ -64,7 +64,7 @@ ninja -C out_clang/Release -j 80 chrome
  * 100 node icecc cluster
 * clang (9m34s) vs gcc (11m10s)
  * caveat: clang prints out tons of warning logs. If not, it would be more faster.
- * clang debug build takes 11m40s
+ * clang debug build takes 11m40s without gyp
 ```
 clang
 real	9m34.485s
