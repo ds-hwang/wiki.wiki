@@ -173,7 +173,7 @@ function cr-setup-android-toolchain()
 }
 ```
 
-# clang on icess
+# clang on icecc
 
 * [clang dev](http://llvm.org/apt/)
 * [ubuntu bug for icecc with clang](https://github.com/icecc/icecream/issues/58)
