@@ -42,6 +42,8 @@ chroot $ export BOARD=amd64-generic_freon  # or peppy or peppy_freon
 ```
 * For more overlays, refer to `./src/overlays`
  * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
+* You can change build configuration by `USE`
+ * e.g. `host $ USE=chrome_media cros_sdk --enter --chrome_root=$HOME/chromium`
 
 ### Setup board
 * setup board per each target board.
