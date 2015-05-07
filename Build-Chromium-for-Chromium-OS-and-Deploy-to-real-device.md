@@ -38,10 +38,10 @@ Optional: Add the "-g minilayout" option to do a minilayout checkout.
 ```
 host $ cd $HOME/chromiumos
 host $ cros_sdk --enter --chrome_root=$HOME/chromium
-chroot $ export BOARD=amd64-generic_freon  # or peppy or peppy_freon
+chroot $ export BOARD=amd64-generic_freon  # or peppy or peppy_freon or strago
 ```
 * For more overlays, refer to `./src/overlays`
- * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`
+ * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`, `strago`
 * You can change build configuration by `USE`
  * e.g. `host $ USE=chrome_media cros_sdk --enter --chrome_root=$HOME/chromium`
 
