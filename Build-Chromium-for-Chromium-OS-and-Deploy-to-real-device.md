@@ -64,9 +64,10 @@ chroot $ export CHROME_ORIGIN=LOCAL_SOURCE
 chroot $ ./build_packages --board=${BOARD} [--nowithdebug]
 
 # use test instead of dev to deploy via ssh
-chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
+chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test [--disk_layout=2gb-rootfs-updatable]
 ... // more
 ```
+ * `--disk_layout=2gb-rootfs-updatable` makes 2gb root partition.
 
 * You need additional 16GB
  * out_amd64-generic_freon ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon`
