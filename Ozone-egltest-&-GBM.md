@@ -499,3 +499,26 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 #8 0x7f54bbfcf44d IPC::internal::ChannelReader::DispatchInputData()
 ...
 ```
+
+# dri device
+## Init
+* Browser Process : Send OzoneGpuMsg_AddGraphicsDevice to GPU Process
+```
+#0 0x7f4e0f4de438 ui::DrmDisplayHostManager::OnAddGraphicsDevice()
+#1 0x7f4e0f4de438 ui::DrmDisplayHostManager::ProcessEvent()
+#2 0x7f4e0f4e0203 ui::DrmDisplayHostManager::OnDeviceEvent()
+#3 0x7f4e0c238b32 ui::DeviceManagerUdev::ScanDevices()
+#4 0x7f4e0f4dd253 ui::DrmDisplayHostManager::OnChannelEstablished()
+#5 0x7f4e0f4e23a2 ui::DrmGpuPlatformSupportHost::OnChannelEstablished()
+#6 0x7f4e1490b06f content::GpuProcessHostUIShim::GpuProcessHostUIShim()
+#7 0x7f4e1490b913 content::GpuProcessHostUIShim::Create()
+#8 0x7f4e16c804b2 base::debug::TaskAnnotator::RunTask()
+...
+#22 0x000000456f6a main
+```
+
+* GPU Process
+```
+#0 DrmDeviceManager::AddDrmDevice
+#1 DrmGpuPlatformSupport::OnAddGraphicsDevice
+```
