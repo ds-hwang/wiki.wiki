@@ -31,7 +31,6 @@
  * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
  * [VSync-Aligned Buffered Input
 ](https://docs.google.com/document/d/1L2JTgYMksmXgujKxxhyV45xL8jNhbCh60NQHoueKyS4)
-* [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
 * Chrome GPU Rasterization
  * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
  * [Phase2](https://docs.google.com/a/intel.com/document/d/1ZWOgutW0RxsTj7oatw7W04sdv_AnKZnMt3z3KikoDQo/edit#heading=h.w4tmmds36w6q)
@@ -53,6 +52,9 @@
  * [Representation and implementation of Paint Lists in Blink](https://docs.google.com/a/intel.com/document/d/1fWvFIY41BJHtB4qBHw3_IZYqScurID4KmE2_a6Be0J4/edit#heading=h.li8ekvua4l0d)
  * [Layerization based on display lists](https://docs.google.com/a/intel.com/document/d/1L6vb9JEPFoyt6eNjVla2AbzSUTGyQT93tQKgE3f1EMc/edit#heading=h.dzvfidxapjif)
 * [UIWorker Explainer VERY WIP](https://docs.google.com/a/intel.com/document/d/1XqGkqqoLIYuotk4uvKMES5BgKSLmirRu0tHZmPoEIbI/edit#)
+* Ozone
+ * [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
+ * [Ozone & Freon: video playback benchmark](https://docs.google.com/document/d/1v1gqaaZhOcghcfKM_qNyILGee2Eaq-hoqItfZ57X0tc)
 
 ## Android
 * [Improved vsync scheduling for Chrome on Android](https://docs.google.com/document/d/16822du6DLKDZ1vQVNWI3gDVYoSqCSezgEmWZ0arvkP8/edit?pli=1)
