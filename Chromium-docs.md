@@ -25,7 +25,12 @@
  * [GPU Service Scheduling Latency](https://docs.google.com/a/intel.com/document/d/1hjVckIpb9WBE7A9HUxAmutRJEgSkZO_JAFfgwOE-8NE/edit#heading=h.8n022yi38aij)
  * [Scheduler testing using synthetic delays (great seq. diagram)](https://docs.google.com/a/intel.com/document/d/17yhE5Po9By0sCdM1yZT3LiUECaUr_94rQt9j-4tOQIM/edit)
  * [State of GPU Scheduling](https://docs.google.com/document/d/15gbHgXPyhSlNu1Ku9HF-of8BNOpvsziV1F8IE-kRax4/edit#)
-* [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
+ * [Unified BeginFrame](https://docs.google.com/presentation/d/1S9QntwRBa89ktD0npMjclTL77h_RysOBoyNsk5O6ctk)
+ * [Rendering for “Glass Time”](https://docs.google.com/presentation/d/1oKEunkaeiTwznGaIX_yIhe6HPfZBXhtv8r5J5hz52UI)
+* Input
+ * [ZilCh (Zero Input Latency Chrome)](https://docs.google.com/a/intel.com/document/d/1HmS0YQtWg2ToY67fE8A33PJUyPSwGUwUCLMk_zjK7ik/edit)
+ * [VSync-Aligned Buffered Input
+](https://docs.google.com/document/d/1L2JTgYMksmXgujKxxhyV45xL8jNhbCh60NQHoueKyS4)
 * [OZONE Implementation using KMS/DRM](https://docs.google.com/a/intel.com/document/d/1P99c6ygzVWPP2f2m2wtWS3XRnsBYy6Po3ydNfwtsgMU/edit)
 * Chrome GPU Rasterization
  * [Phase1](https://docs.google.com/a/intel.com/document/d/1Vi1WNJmAneu1IrVygX7Zd1fV7S_2wzWuGTcgGmZVRyE/edit#)
