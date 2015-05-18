@@ -103,6 +103,8 @@ chroot $ setup_board --board=${BOARD}
 ...
 ```
 
+* Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
+
 ## Trouble shooting.
 ### Failure to compile an image
 * You may not be able to create an image in chroot for some reasons once you created an image many times.
@@ -282,7 +284,20 @@ cros $ restart ui
 cros $ /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 ```
 
-* Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
+### Run app_shell
+* mount your host machine
+```
+localhost # mkdir -p /opt/google/chrome/remote/
+localhost # sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
+```
+
+* run app_shell
+```
+localhost # /opt/google/chrome/remote/Release/
+localhost # ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
+```
+
+* For some reason, `chrome` crash and `content_shell` black out :( [relevant issue](https://code.google.com/p/chromium/issues/detail?id=489212)
 
 # Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
