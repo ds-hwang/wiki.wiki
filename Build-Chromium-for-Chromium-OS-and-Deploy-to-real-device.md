@@ -287,14 +287,15 @@ cros $ /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 ### Run app_shell
 * mount your host machine
 ```
-localhost # mkdir -p /opt/google/chrome/remote/
-localhost # sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
+# after login via ssh
+cros $ mkdir -p /opt/google/chrome/remote/
+cros $ sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
 ```
 
 * run app_shell
 ```
-localhost # /opt/google/chrome/remote/Release/
-localhost # ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
+cros $ /opt/google/chrome/remote/Release/
+cros $ ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
 ```
 
 * For some reason, `chrome` crash and `content_shell` black out :( [relevant issue](https://code.google.com/p/chromium/issues/detail?id=489212)
