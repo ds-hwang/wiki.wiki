@@ -33,7 +33,7 @@ Optional: Add the "-g minilayout" option to do a minilayout checkout.
 
 ## Enter chroot
 * Chromium ebuild defines `CHROME_ORIGIN` for chromium dev.
- * See `~/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
+ * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
  * Enter chroot with --chrome_root option to inform the location of your chromium checkout, and chroot mount the directory as `~/chrome_root`
 ```
 host $ cd $HOME/chromiumos
