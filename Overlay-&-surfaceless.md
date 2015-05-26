@@ -15,7 +15,8 @@ It's follow-up of [[Ozone egltest & GBM]]
 ./app_shell --ozone-platform=gbm --no-sandbox --load-apps=/opt/google/chrome/remote/samples/overlay-video/ --ozone-use-surfaceless --ozone-test-single-overlay-support
 ```
 
-## Request
+## Flow
+### Get overlay
 * Browser compositor
 ```
 #1 0x7f433521055a cc::OverlayStrategyCommon::GetCandidateQuadInfo()
@@ -39,4 +40,26 @@ It's follow-up of [[Ozone egltest & GBM]]
 #19 0x7f4336721f7a content::ContentMainRunnerImpl::Run()
 #20 0x7f4336720509 content::ContentMain()
 #21 0x7f43341ce5ef main
+```
+
+### schedule overlay
+* overlay layer
+```
+#1 0x7f2292f84465 cc::GLRenderer::ScheduleOverlays()
+#2 0x7f2292f93743 cc::GLRenderer::FinishDrawingFrame()
+#3 0x7f2292fdce6a cc::DirectRenderer::DrawFrame()
+#4 0x7f22930ceac5 cc::Display::DrawAndSwap()
+#5 0x7f22930d0b7e cc::DisplayScheduler::DrawAndSwap()
+...
+#19 0x7f2291fd89cf main
+```
+
+* output surface
+```
+#1 0x7f2292366a4e content::GpuSurfacelessBrowserCompositorOutputSurface::SwapBuffers()
+#2 0x7f2292f93a5f cc::GLRenderer::SwapBuffers()
+#3 0x7f22930ceade cc::Display::DrawAndSwap()
+#4 0x7f22930d0b7e cc::DisplayScheduler::DrawAndSwap()
+...
+#18 0x7f2291fd89cf main
 ```
