@@ -1,17 +1,16 @@
-* My opinion: It's so burdensome. After following up on this instruction, you might feel like working on Tizen development more...
+* My opinion: It's so burdensome.
  * Major reasons:
- * You can not launch your custom chrome in command line. What you can do is to reboot CrOS every time.
- * Building CrOS with Gentoo build tool is so slow to build packages.
+ * It's very hard to launch your custom chrome in command line.
+ * Gentoo build tool which ChromeOS uses is so slow to build packages.
 * Target listener: chromium developers who want to test their changes on real devices.
 * Why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/amd64/arm, not real device. and there is no document about it.
  * Although Ryan Cui improve [ChromeSDK and --sdk-path option](http://code.metager.de/source/history/google/chromiumos/chromite/lib/gs.py), there is not official document.
 * This was written for peppy (Acer C720/C720P), but it can be applied for [all devices](http://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices).
-* I made it on Ubuntu 14.04. I guess it could work fine on 12.04
+* I made it on Ubuntu 15.04. I guess it could work fine on 12.04
 
 # Build image and flash to the device
-* Follow [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories) until installing Chromium OS on your Device. It works well for peppy also.
+* Follow [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide#TOC-Making-changes-to-packages-whose-source-code-is-checked-into-Chromium-OS-git-repositories) until installing Chromium OS on your Device. It works well for peppy and strago also.
 * Don't read [Quick Start Guide](http://www.chromium.org/chromium-os/quick-start-guide). It makes you confused.
-* Intel employees: Don't read [Intel 'Getting Started With Chrome OS' Guide](https://otc-chromeos1.jf.intel.com/wiki/getting-started-chromeos.html). The internal repo seems to be not maintained. It wastes my one day.
 * You probably run following commands in chroot.
 
 ## Get the source code
@@ -181,6 +180,13 @@ chroot $ emerge-amd64-generic_freon sys-kernel/chromeos-kernel-3_14
 ```
 * It works only for amd64-generic :(
 
+### SSH
+```
+> ssh chronos@10.10.15.136
+or > ssh root@10.10.15.136
+Password: test0000
+```
+
 ### Deploy (hack)
 Copying chrome executable file into chromebook.
 * Remount and prepare in device
@@ -188,7 +194,7 @@ Copying chrome executable file into chromebook.
 localhost $ ssh root@10.10.15.136
 
 # Remount your root for rw
-root # mount -o remount,rw /dev/root /
+root # mount -o remount,rw /
 
 # Backup
 root # cd /opt/google/chrome/
@@ -235,13 +241,6 @@ localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/c
  * The solution is to add "Defaults env_keep+="DISPLAY XAUTHORITY" after executing 'sudo visudo'.
  * Both env variables should be passed to sudo. I don't know why.
 
-### SSH
-```
-> ssh chronos@10.10.15.136
-or > ssh root@10.10.15.136
-Password: test0000
-```
-
 ### LOG
 * Logs are stored in
 ```
@@ -272,6 +271,7 @@ root # killall -9 chrome
 * Command line
 ```
 # Change the following file (read the comments in the file for more details)
+root # mount -o remount,rw /
 root # vi /etc/chrome_dev.conf
 
 # killall is not sufficient
@@ -288,6 +288,7 @@ root # /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 * mount your host machine
 ```
 # after login via ssh
+root # mount -o remount,rw /
 root # mkdir -p /opt/google/chrome/remote/
 root # sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
 ```
