@@ -188,11 +188,11 @@ Copying chrome executable file into chromebook.
 localhost $ ssh root@10.10.15.136
 
 # Remount your root for rw
-cros $ mount -o remount,rw /dev/root /
+root # mount -o remount,rw /dev/root /
 
 # Backup
-cros $ cd /opt/google/chrome/
-cros $ mv chrome chrome_bak
+root # cd /opt/google/chrome/
+root # mv chrome chrome_bak
 
 ```
 
@@ -249,7 +249,7 @@ Password: test0000
 # /var/log/messages
 # /var/log/ui/ui.LATEST.
 # /home/chronos/user/log/chrome # some browser process log. why?
-cros $ tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
+root # tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
 ```
 * How to log 
 ```
@@ -262,43 +262,70 @@ NOTIMPLEMENTED();
 * Restart chrome
 ```
 # Restart the UI via:
-cros $ restart ui
+root # restart ui
 
 # However, killing chrome is faster because the watchdog restarts chrome automatically.
-cros $ killall -9 chrome
+root # killall -9 chrome
 ```
 * refer to [chrome os debugging](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips) for more information
 
 * Command line
 ```
 # Change the following file (read the comments in the file for more details)
-cros $ vi /etc/chrome_dev.conf
+root # vi /etc/chrome_dev.conf
 
 # killall is not sufficient
-cros $ restart ui
+root # restart ui
 ```
 
 * remove rootfs verification
  * After failing to start ui repeatedly, sometimes rootfs is locked.
 ```
-cros $ /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
+root # /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 ```
 
 ### Run app_shell
 * mount your host machine
 ```
 # after login via ssh
-cros $ mkdir -p /opt/google/chrome/remote/
-cros $ sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
+root # mkdir -p /opt/google/chrome/remote/
+root # sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
 ```
 
 * run app_shell
 ```
-cros $ /opt/google/chrome/remote/Release/
-cros $ ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
+root # /opt/google/chrome/remote/Release/
+root # ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
 ```
 
-* For some reason, `chrome` crash and `content_shell` black out :( [relevant issue](https://code.google.com/p/chromium/issues/detail?id=489212)
+### Run your chrome on ssh
+* start only session
+```
+root # stop ui
+root # touch /var/run/disable_chrome_restart
+root # start ui
+```
+
+* login as chronos
+```
+root # su chronos
+```
+
+* mount via sshfs as above, but make sure via chronos
+```
+chronos $ sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon/ /opt/google/chrome/remote/
+```
+
+* run chrome
+```
+chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --login-manager --no-sandbox
+```
+
+* clean-up
+```
+chronos $ fusermount -u /opt/google/chrome/remote/
+root # rm /var/run/disable_chrome_restart
+```
 
 # Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
