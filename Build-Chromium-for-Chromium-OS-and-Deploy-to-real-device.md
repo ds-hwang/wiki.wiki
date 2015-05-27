@@ -328,6 +328,16 @@ chronos $ fusermount -u /opt/google/chrome/remote/
 root # rm /var/run/disable_chrome_restart
 ```
 
+### Run your chrome built for Ubuntu
+* now you reach highlight of this doc.
+* believe or not, you can run your chrome built for Ubuntu on ChromeOS in the same way to above section.
+* build chromium with `GYP_DEFINES='use_ozone=1 chromeos=1 ozone_platform_gbm=1'`
+* mount the `out` directory of the host on the ChromeOS device.
+* run chrome
+```
+chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --login-manager --no-sandbox
+```
+
 # Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
