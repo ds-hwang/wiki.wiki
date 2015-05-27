@@ -13,7 +13,7 @@ It's follow-up of [[Ozone egltest & GBM]]
 ## How to test
 ```
 ./app_shell --ozone-platform=gbm --no-sandbox --load-apps=/opt/google/chrome/remote/samples/overlay-video/ --ozone-use-surfaceless --ozone-test-single-overlay-support
-./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --no-sandbox --ozone-test-single-overlay-support --proxy-pac-url=http://autoproxy.intel.com http://www.quirksmode.org/html5/tests/video.html
+./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --no-sandbox --ozone-test-single-overlay-support --login-manager
 ```
 
 ## Flow
