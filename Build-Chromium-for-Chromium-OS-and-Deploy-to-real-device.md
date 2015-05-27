@@ -296,7 +296,7 @@ root # sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chr
 * run app_shell
 ```
 root # /opt/google/chrome/remote/Release/
-root # ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
+root # ./app_shell --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/hello-world/ --ozone-use-surfaceless --no-sandbox
 ```
 
 ### Run your chrome without deploy
@@ -339,6 +339,22 @@ chronos $ sshfs dshwang@10.237.72.107:/home/dshwang/chromium/src/out_ozone_cros 
 * run chrome
 ```
 chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --login-manager --no-sandbox
+```
+
+### Without --no-sandbox
+* create `chrome-sandbox` on you host
+```
+> ninja -C out/Release chrome_sandbox
+> cd out/Release
+> cp chrome_sandbox chrome-sandbox
+> sudo chown root:root chrome-sandbox
+> sudo chmod 4755 chrome-sandbox
+```
+
+* now you can run `chrome` and `app_shell` without `--no-sandbox`
+```
+chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --login-manager
+chronos $ ./app_shell --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/hello-world/ --ozone-use-surfaceless
 ```
 
 # Faster build hack
