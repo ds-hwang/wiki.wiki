@@ -333,6 +333,9 @@ root # rm /var/run/disable_chrome_restart
 * believe or not, you can run your chrome built for Ubuntu on ChromeOS in the same way to above section.
 * build chromium with `GYP_DEFINES='use_ozone=1 chromeos=1 ozone_platform_gbm=1'`
 * mount the `out` directory of the host on the ChromeOS device.
+```
+chronos $ sshfs dshwang@10.237.72.107:/home/dshwang/chromium/src/out_ozone_cros /opt/google/chrome/out/
+```
 * run chrome
 ```
 chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --login-manager --no-sandbox
