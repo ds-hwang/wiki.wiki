@@ -284,7 +284,7 @@ root # restart ui
 root # /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 ```
 
-### Run app_shell
+### Run app_shell without deploy
 * mount your host machine
 ```
 # after login via ssh
@@ -299,7 +299,7 @@ root # /opt/google/chrome/remote/Release/
 root # ./app_shell --no-sandbox --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/io2012-presentation/ --ozone-use-surfaceless
 ```
 
-### Run your chrome on ssh
+### Run your chrome without deploy
 * start only session
 ```
 root # stop ui
@@ -328,7 +328,7 @@ chronos $ fusermount -u /opt/google/chrome/remote/
 root # rm /var/run/disable_chrome_restart
 ```
 
-### Run your chrome built for Ubuntu
+### Run your chrome built for Ubuntu without deploy
 * now you reach highlight of this doc.
 * believe or not, you can run your chrome built for Ubuntu on ChromeOS in the same way to above section.
 * build chromium with `GYP_DEFINES='use_ozone=1 chromeos=1 ozone_platform_gbm=1'`
