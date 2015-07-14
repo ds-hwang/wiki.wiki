@@ -5,11 +5,10 @@
  * e.g. `./ppapi/tests/test_graphics_3d.cc`
 * ppapi_nacl
  * build
-```
+ ```
  > cd nacl_sdk/pepper_43/examples/api/graphics_3d
  > make serve
-```
-
+ ```
  * run `./out_nacl/Release/chrome http://localhost:5103/`
  * e.g. `nacl_sdk/pepper_43/examples/api/graphics_3d/graphics_3d.cc`
 
