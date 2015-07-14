@@ -31,7 +31,7 @@
 #28 0x7f855ee6e90a ChromeMain
 ```
 
-* per child process
+* gpu process
 ```
 #1 0x7fcbdd2afa43 content::BrowserChildProcessHostImpl::BrowserChildProcessHostImpl()
 #2 0x7fcbdd3c228c content::GpuProcessHost::GpuProcessHost()
@@ -50,4 +50,33 @@
 #15 0x7fcbda1b5b48 base::Thread::ThreadMain()
 #16 0x7fcbda1b037b base::(anonymous namespace)::ThreadFunc()
 #17 0x7fcbd5abe6aa start_thread
+```
+
+* ppapi process
+```
+#1 0x7ff0dda66a43 content::BrowserChildProcessHostImpl::BrowserChildProcessHostImpl()
+#2 0x7ff0de099fe7 content::PpapiPluginProcessHost::PpapiPluginProcessHost()
+#3 0x7ff0de09a24c content::PpapiPluginProcessHost::CreatePluginHost()
+#4 0x7ff0de096190 content::PluginServiceImpl::FindOrStartPpapiPluginProcess()
+#5 0x7ff0de0964de content::PluginServiceImpl::OpenChannelToPpapiPlugin()
+#6 0x7ff0ddcb7ced content::RenderMessageFilter::OnMessageReceived()
+#7 0x7ff0dd9e313f content::BrowserMessageFilter::Internal::OnMessageReceived()
+#8 0x7ff0d9b145be IPC::(anonymous namespace)::TryFiltersImpl()
+#9 0x7ff0d9b08c4e IPC::ChannelProxy::Context::TryFilters()
+#10 0x7ff0d9b08dc1 IPC::ChannelProxy::Context::OnMessageReceived()
+#11 0x7ff0d9b0a24d IPC::internal::ChannelReader::DispatchInputData()
+#12 0x7ff0d9b0a76b IPC::internal::ChannelReader::ProcessIncomingMessages()
+#13 0x7ff0d9b06e82 IPC::ChannelPosix::OnFileCanReadWithoutBlocking()
+#14 0x7ff0da8db678 base::MessagePumpLibevent::FileDescriptorWatcher::OnFileCanReadWithoutBlocking()
+#15 0x7ff0da8dba84 base::MessagePumpLibevent::OnLibeventNotification()
+#16 0x7ff0da991ff3 event_base_loop
+#17 0x7ff0da8da755 base::MessagePumpLibevent::Run()
+#18 0x7ff0da918987 base::MessageLoop::RunHandler()
+#19 0x7ff0da937368 base::RunLoop::Run()
+#20 0x7ff0da915692 base::MessageLoop::Run()
+#21 0x7ff0dda79de5 content::BrowserThreadImpl::IOThreadRun()
+#22 0x7ff0dda79eeb content::BrowserThreadImpl::Run()
+#23 0x7ff0da95cb48 base::Thread::ThreadMain()
+#24 0x7ff0da95737b base::(anonymous namespace)::ThreadFunc()
+#25 0x7ff0d7a3a6aa start_thread
 ```
