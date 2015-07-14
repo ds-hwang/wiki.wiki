@@ -7,7 +7,7 @@
  * you can mirror `> tools/perf/record_wpr tools/perf/page_sets/top_25.json`
  * however, currently, only googler can do it.
 * So all you can do is to use live sites
- * `> tools/perf/run_measurement --browser=content-shell-release smoothness tools/perf/page_sets/top_25.json --allow-live-sites`
+ * `tools/perf/run_benchmark smoothness.key_silk_cases --browser=release --use-live-sites --also-run-disabled-tests --extra-browser-args="--force-gpu-rasterization"`
 
 ## perf test
 * [Browser Tests](http://www.chromium.org/developers/testing/browser-tests)
