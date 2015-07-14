@@ -5,9 +5,10 @@
  * e.g. `./ppapi/tests/test_graphics_3d.cc`
 * ppapi_nacl
  * build
-  * `./build.sh out_nacl/Release/ ppapi_nacl_tests`
- * run `./out_nacl/Release/chrome --register-pepper-plugins="/home/dshwang/chromium/src/out_nacl/Release/libppapi_tests.so;application/x-ppapi-tests" --enable-pepper-testing ./ppapi/tests/test_case.html`
- * e.g. `./native_client_sdk/src/examples/api/graphics_3d/graphics_3d.cc`
+  * `cd nacl_sdk/pepper_43/examples/api/graphics_3d`
+  * `make serve`
+ * run `./out_nacl/Release/chrome http://localhost:5103/`
+ * e.g. `nacl_sdk/pepper_43/examples/api/graphics_3d/graphics_3d.cc`
 
 # Browser process
 * per Render process
