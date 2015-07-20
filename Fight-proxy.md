@@ -32,5 +32,9 @@
 ```
 --proxy-pac-url=http://autoproxy.***.com
 ```
+
+* use intel ssl certification.
+ * [certutil](http://superuser.com/a/598608)
+
 # Intel google apps
 * For some reason, 10.237.68.* ip is needed to initialize chrome account.
