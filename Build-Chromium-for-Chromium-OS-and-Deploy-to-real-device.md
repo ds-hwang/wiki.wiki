@@ -357,6 +357,13 @@ chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=
 chronos $ ./app_shell --ozone-platform=gbm --load-apps=/opt/google/chrome/remote/samples/hello-world/ --ozone-use-surfaceless
 ```
 
+### Without ui session
+* you can run `chrome` in guest mode without `start ui`
+```
+chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user
+```
+* It's particularly useful when your chrome-os image complains "Oops, something went wrong with signing in".
+
 # Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
