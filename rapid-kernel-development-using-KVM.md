@@ -2,21 +2,59 @@
 * `git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`
 
 # Build linux
+* clean current tree
+ * `make clean`: Delete most generated files
+ * `make mrproper`: Delete the current configuration, and all generated files
+ * `make distclean`: Remove editor backup files, patch leftover files and the like
+
 * Making the default config
  * Remember, a default config may not have the options you are currently using. Run
-```make defconfig```
+ * ```make defconfig```
 
 * Changing your config
  * If you need to make any changes to your configuration, you can run
-```make menuconfig```
+ * ```make menuconfig```
 
 * Building the kernel. It takes 1~2 min from scratch.
-```make -j 80```
+ * ```make -j80```
+ * ```make -j80 modules```
+ * ```make bzImage```
 
+# Install and uninstall kernel
+* Install kernel
+ * ```sudo make O=/d/workspace/linux/build modules_install install```
 
+* Uninstall
+```
+sudo rm -rf /lib/modules/kernel_version
+sudo rm -f /boot/vmlinuz-kernel_version*
+sudo rm -f /boot/initrd.img-kernel_version*
+sudo rm -f /boot/config-kernel_version*
+sudo rm -f /boot/System.map-kernel_version*
+sudo update-grub
+```
 
-make clean && make distclean && make mrproper
+# DIY image
+* make initrd image
+```
+$ cat hello.c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/reboot.h>
+
+int main(void) {
+    printf("Hello, world!\n");
+    reboot(0x4321fedc);
+    return 0;
+}
+$ mkdir initrd
+$ gcc -o initrd/init -static hello.c
+$ ( cd initrd/ && find . | cpio -o -H newc ) | gzip > initrd.gz
+```
+* run
+ * `kvm -kernel arch/x86/boot/bzImage -initrd initrd.gz -append "console=ttyS0" -nographic`
 
 # Reference
 * [KernelBuild](http://kernelnewbies.org/KernelBuild)
 * [FirstKernelPatch](http://kernelnewbies.org/FirstKernelPatch)
+* [How to install or uninstall kernel in linux](http://community.linuxmint.com/tutorial/view/1718)
