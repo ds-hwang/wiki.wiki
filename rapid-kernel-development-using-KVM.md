@@ -8,7 +8,11 @@
  * `make distclean`: Remove editor backup files, patch leftover files and the like
 
 * Making the default config
- * Remember, a default config may not have the options you are currently using. Run
+ * Duplicating your current config
+  * `cp /boot/config-`uname -r`* .config`
+  * `make menuconfig`: make `.config` meet to upstream
+
+ * or make a default config, which may not have the options you are currently using. Run
  * ```make defconfig```
 
 * Changing your config
