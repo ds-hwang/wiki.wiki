@@ -256,6 +256,10 @@ LOG(WARNING) << error_message;
 VLOG(1) << "Got display added event for ";
 NOTIMPLEMENTED();
 ```
+* Look at fd of browser
+```
+ls /proc/`ps -ef | grep login-user | grep chrome | awk '{print $2}'`/fd -la
+```
 
 ### Run chrome
 * Restart chrome
