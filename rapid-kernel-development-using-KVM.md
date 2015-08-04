@@ -38,7 +38,9 @@ sudo rm -f /boot/System.map-kernel_version*
 sudo update-grub
 ```
 
-# DIY image
+# Create initramfs
+## simplest image
+* It's copied from [Building initrds](https://blog.nelhage.com/2013/12/lightweight-linux-kernel-development-with-kvm/)
 * make initrd image
 ```
 $ cat hello.c
@@ -57,6 +59,10 @@ $ ( cd initrd/ && find . | cpio -o -H newc ) | gzip > initrd.gz
 ```
 * run
  * `kvm -kernel arch/x86/boot/bzImage -initrd initrd.gz -append "console=ttyS0" -nographic`
+
+## busybox image
+* Follow [Howto create an initramfs image](http://jootamam.net/howto-initramfs-image.htm)
+* run `kvm -kernel arch/x86/boot/bzImage -initrd ../work/initramfs.igz`
 
 # Reference
 * [KernelBuild](http://kernelnewbies.org/KernelBuild)
