@@ -61,10 +61,12 @@ $ ( cd initrd/ && find . | cpio -o -H newc ) | gzip > initrd.gz
  * `kvm -kernel arch/x86/boot/bzImage -initrd initrd.gz -append "console=ttyS0" -nographic`
 
 ## busybox image
-* Follow [Howto create an initramfs image](http://jootamam.net/howto-initramfs-image.htm)
+* Run [initramfs image maker](https://github.com/ds-hwang/initramfs-image-maker)
 * run `kvm -kernel arch/x86/boot/bzImage -initrd ../work/initramfs.igz`
 
 # Reference
 * [KernelBuild](http://kernelnewbies.org/KernelBuild)
 * [FirstKernelPatch](http://kernelnewbies.org/FirstKernelPatch)
 * [How to install or uninstall kernel in linux](http://community.linuxmint.com/tutorial/view/1718)
+* [How to create an initramfs image](http://jootamam.net/howto-initramfs-image.htm)
+* [Near instant kernel development cycle with KVM](http://blog.vmsplice.net/2011/02/near-instant-kernel-development-cycle.html)
