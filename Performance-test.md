@@ -58,6 +58,7 @@ PictureLayerTilingPerfTest.
 ```
 > build/android/test_runner.py gtest -s content_browsertests --gtest_filter
 WebRtcBrowserTest*
+> build/android/test_runner.py gtest -s gl_tests --verbose --release --gtest_filter *GLCopyTextureCHROMIUMTests*
 ```
 
 # Reference
