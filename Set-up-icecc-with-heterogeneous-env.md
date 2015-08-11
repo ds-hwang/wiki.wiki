@@ -76,15 +76,21 @@ export GYP_DEFINES=$GYP_DEFINES' android_toolchain=/home/dshwang/chromium/icecc/
 * I don't change `.bashrc` because the script set the env.
 ```
 export GYP_GENERATOR_FLAGS="output_dir=out_android"
-export GYP_DEFINES='OS=android dcheck_always_on=1 blink_asserts_always_on=1 werror='
+export GYP_DEFINES='OS=android target_arch=arm component=static_library dcheck_always_on=1 fastbuild=1'
+export GYP_DEFINES=$GYP_DEFINES' dcheck_always_on=1 blink_asserts_always_on=1 werror='
+export GYP_DEFINES=$GYP_DEFINES' linux_use_bundled_binutils=0 clang=0 host_clang=0 linux_use_debug_fission=0'
 export GYP_DEFINES=$GYP_DEFINES' android_toolchain=/home/dshwang/chromium/icecc/bin/'
-export ICECC_VERSION=/home/dshwang/chromium/icecc/arm-linux-androideabi-gcc.tar.gz
+export ICECC_VERSION=$ICECC_VERSION,/home/dshwang/chromium/icecc/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
 export PATH=/home/dshwang/chromium/icecc/bin:$PATH:/home/dshwang/chromium/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin
 if [[ $1 == "gyp" ]]; then
   . build/android/envsetup.sh
-  android_gyp
+  gclient runhooks
+elif [[ $1 != "" ]]; then
+  export default_target=$1
 fi
-ninja -C out_android/Release -j80 content_shell_apk chrome_shell_apk
+echo $PATH
+
+ninja -C out_android/Release -j80 content_shell_apk chrome_shell_apk chrome_public_apk
 ```
 
 # Trouble shooting
