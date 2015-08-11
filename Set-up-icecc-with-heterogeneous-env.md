@@ -85,11 +85,7 @@ export PATH=/home/dshwang/chromium/icecc/bin:$PATH:/home/dshwang/chromium/src/th
 if [[ $1 == "gyp" ]]; then
   . build/android/envsetup.sh
   gclient runhooks
-elif [[ $1 != "" ]]; then
-  export default_target=$1
 fi
-echo $PATH
-
 ninja -C out_android/Release -j80 content_shell_apk chrome_shell_apk chrome_public_apk
 ```
 
