@@ -53,7 +53,7 @@ sys	8m14.068s
 ```
 
 # Set up the arm cross-compilation paths for icecc to use
-* Make clang env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
+* Make android env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
 * Edit ~/.bashrc
 ```
 export ICECC_VERSION=/home/dshwang/chromium/icecc/arm-linux-androideabi-gcc.tar.gz
