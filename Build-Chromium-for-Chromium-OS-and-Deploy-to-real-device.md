@@ -294,7 +294,7 @@ root # /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 # after login via ssh
 root # mount -o remount,rw /
 root # mkdir -p /opt/google/chrome/remote/
-root # sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
+root # sshfs dshwang@10.237.72.72:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
 ```
 
 * run app_shell
@@ -318,7 +318,7 @@ root # su chronos
 
 * mount via sshfs as above, but make sure via chronos
 ```
-chronos $ sshfs dshwang@10.237.72.107:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon/ /opt/google/chrome/remote/
+chronos $ sshfs dshwang@10.237.72.72:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon/ /opt/google/chrome/remote/
 ```
 
 * run chrome
@@ -338,7 +338,7 @@ root # rm /var/run/disable_chrome_restart
 * build chromium with `GYP_DEFINES='use_ozone=1 chromeos=1 ozone_platform_gbm=1'`
 * mount the `out` directory of the host on the ChromeOS device.
 ```
-chronos $ sshfs dshwang@10.237.72.107:/home/dshwang/chromium/src/out_ozone_cros /opt/google/chrome/out/
+chronos $ sshfs dshwang@10.237.72.72:/home/dshwang/chromium/src/out_ozone_cros /opt/google/chrome/out/
 ```
 * run chrome
 ```
@@ -365,6 +365,10 @@ chronos $ ./app_shell --ozone-platform=gbm --load-apps=/opt/google/chrome/remote
 * you can run `chrome` in guest mode without `start ui`
 ```
 chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user
+```
+* `--incognito` makes `chrome` accept url.
+```
+./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --no-sandbox --incognito --enable-native-gpu-memory-buffers --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
 ```
 * It's particularly useful when your chrome-os image complains "Oops, something went wrong with signing in".
 
