@@ -61,6 +61,11 @@ WebRtcBrowserTest*
 > build/android/test_runner.py gtest -s gl_tests --verbose --release --gtest_filter *GLCopyTextureCHROMIUMTests*
 ```
 
+# ChromeOS test
+```
+> tools/perf/run_benchmark --browser=cros-chrome --extra-browser-args="--enable-native-gpu-memory-buffers" --remote=10.42.0.80 smoothness.tough_texture_upload_cases --results-label="vgem"
+```
+
 # Reference
 * [AndroidTestInstructions](https://code.google.com/p/chromium/wiki/AndroidTestInstructions)
 * [Telemetry: Run Benchmarks Locally](http://www.chromium.org/developers/telemetry/run_locally)
