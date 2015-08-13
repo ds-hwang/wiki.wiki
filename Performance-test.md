@@ -62,6 +62,7 @@ WebRtcBrowserTest*
 ```
 
 # ChromeOS test
+* [Running Telemetry on Chrome OS](http://www.chromium.org/developers/telemetry/running-telemetry-on-chrome-os)
 ```
 > tools/perf/run_benchmark --browser=cros-chrome --extra-browser-args="--enable-native-gpu-memory-buffers" --remote=10.42.0.80 smoothness.tough_texture_upload_cases --results-label="vgem"
 ```
