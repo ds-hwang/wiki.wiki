@@ -165,6 +165,12 @@ chroot $ FEATURES="noclean" cros_workon_make --board=${BOARD} --install chromeos
 chroot $ ~/trunk/src/scripts/update_kernel.sh --remote 10.10.15.214
 ```
 
+
+* clean up
+```
+chroot $ cros_workon stop --board=amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+```
+
 ## Deploy
 ### Booting and getting to a command prompt
 * Plug the USB stick into the machine and reboot.
