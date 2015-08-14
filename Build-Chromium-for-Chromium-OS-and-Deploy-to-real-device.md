@@ -155,8 +155,14 @@ chroot $ ninja -C c/Release chrome
 # apply the patch
 
 chroot $ cros_workon start --board=amd64-generic_freon sys-kernel/chromeos-kernel-3_14
-chroot $ emerge-amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+chroot $ FEATURES="noclean" cros_workon_make --board=${BOARD} --install chromeos-kernel-3_14
+# or chroot $ emerge-amd64-generic_freon sys-kernel/chromeos-kernel-3_14
 # or build_package
+```
+
+* update the kernel in the device, using the sdk script
+```
+chroot $ ~/trunk/src/scripts/update_kernel.sh --remote 10.10.15.214
 ```
 
 ## Deploy
