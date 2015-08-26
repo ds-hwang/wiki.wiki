@@ -380,7 +380,7 @@ chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=
 ```
 * `--incognito` makes `chrome` accept url.
 ```
-./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --no-sandbox --incognito --enable-native-gpu-memory-buffers --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
+./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --enable-native-gpu-memory-buffers --disable-persistent-gpu-memory-buffer --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
 ```
 * It's particularly useful when your chrome-os image complains "Oops, something went wrong with signing in".
 
