@@ -72,3 +72,4 @@ WebRtcBrowserTest*
 * [Telemetry: Run Benchmarks Locally](http://www.chromium.org/developers/telemetry/run_locally)
 * [Layout Test](https://sites.google.com/a/chromium.org/dev/developers/testing/webkit-layout-tests)
 * [Chrome Performance Dashboard](https://chromeperf.appspot.com/)
+* [Smoothness test overview](https://sites.google.com/a/chromium.org/dev/developers/design-documents/rendering-benchmarks)
