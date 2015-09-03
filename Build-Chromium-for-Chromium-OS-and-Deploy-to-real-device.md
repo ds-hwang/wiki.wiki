@@ -399,3 +399,4 @@ Send me at dongseong.hwang(at)intel.com if you know a better way.
 * [Directory Structure](https://www.chromium.org/chromium-os/developer-guide/directory-structure)
 * [Debugging tips](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
 * [Running a Chromium OS image under KVM](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
+* [ChromeOS contribution](https://www.chromium.org/chromium-os/developer-guide/gerrit-guide)
