@@ -32,7 +32,7 @@ src(master)> ./out/Release/performance_browser_tests --gtest_list_tests
 # Let's run perf test locally.
 * gpu test: content_shell is useless in this test.
  * `> ./content/test/gpu/run_gpu_test.py --browser=release run context_lost`
- * `> ./content/test/gpu/run_gpu_test.py webgl_conformance --browser=content-shell-release --page-filter=WebglConformance.conformance_textures_copy_tex_image_and_sub_image_2d --extra-browser-args="--ui-prioritize-in-gpu-process" --page-repeat=100`
+ * `> ./content/test/gpu/run_gpu_test.py webgl_conformance --browser=release --extra-browser-args="--ignore-gpu-blacklist" --story-filter=WebglConformance.conformance_textures --page-repeat=100`
  * [webgl conformance tests](http://www.chromium.org/developers/testing/webgl-conformance-tests)
 * blink_perf
  * run `> tools/perf/run_benchmark --browser=content-shell-release --extra-browser-args="--ignore-gpu-blacklist2" blink_perf.canvas --page-filter=webgl`
