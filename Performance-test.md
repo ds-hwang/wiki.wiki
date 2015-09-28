@@ -64,7 +64,7 @@ WebRtcBrowserTest*
 # ChromeOS test
 * [Running Telemetry on Chrome OS](http://www.chromium.org/developers/telemetry/running-telemetry-on-chrome-os)
 ```
-> tools/perf/run_benchmark --browser=cros-chrome --extra-browser-args="--proxy-server=http://proxy-ir.intel.com:911 --enable-native-gpu-memory-buffers" --remote=10.42.0.80 smoothness.tough_texture_upload_cases --results-label="vgem"
+> tools/perf/run_benchmark --browser=cros-chrome --extra-browser-args="--proxy-server=http://proxy-ir.intel.com:911 --enable-native-gpu-memory-buffers1" --remote=10.237.68.44 smoothness.tough_texture_upload_cases --results-label="base" --story-filter=background_color_animation.html
 ```
 
 # Reference
