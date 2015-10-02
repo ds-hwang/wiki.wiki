@@ -49,6 +49,7 @@
 * [Slimming Paint](https://sites.google.com/a/chromium.org/dev/blink/slimming-paint)
  * [Design doc](https://docs.google.com/a/intel.com/document/d/1w9vjJSV9Itk9UjhuaOMIIhd_LDYAfHbMepkwV5ZNPUI/edit#heading=h.gcmtb6aof29f)
  * [Slide on BlinkOn3](https://docs.google.com/a/intel.com/presentation/d/1zpGlx75eTNILTGf3s_F6cQP03OGaN2-HACsZwEobMqY/edit#slide=id.p)
+ * [Slimming Paint v2](https://docs.google.com/document/d/1gUCU_bY0FNGJ2cJ1NWPyZz0nvMVH8FrUNvSZfKYfBVM/edit#heading=h.nqe1a7seyxiq)
  * [Representation and implementation of Paint Lists in Blink](https://docs.google.com/a/intel.com/document/d/1fWvFIY41BJHtB4qBHw3_IZYqScurID4KmE2_a6Be0J4/edit#heading=h.li8ekvua4l0d)
  * [Layerization based on display lists](https://docs.google.com/a/intel.com/document/d/1L6vb9JEPFoyt6eNjVla2AbzSUTGyQT93tQKgE3f1EMc/edit#heading=h.dzvfidxapjif)
 * [UIWorker Explainer VERY WIP](https://docs.google.com/a/intel.com/document/d/1XqGkqqoLIYuotk4uvKMES5BgKSLmirRu0tHZmPoEIbI/edit#)
@@ -64,6 +65,7 @@
 ## Blink
 * [The Future Design of Blink Compositing Updates](https://docs.google.com/document/d/16beTnE-ovImtDgNZElo7PR0VzNyz3zGuJFiGf1TMTiE/edit#heading=h.8yfxxrv2a8s4)
  * [Patch Roadmap for Squashing](https://docs.google.com/a/intel.com/document/d/1eYVFvIO9JiXFXIPu1Dr7aAxX1uW5mCyhmW0ZDP4Ya98/edit)
+ * [Inflated Bounds and Overlap Testing](https://docs.google.com/document/d/1UNwT8VikUgwAKpv_DspVn-pMvmYM9nXLFj_3HBK_OU4/edit#heading=h.a2id7a3cr30h)
 * Blink RenderLayer
  * [Compositing in Blink / WebCore](https://docs.google.com/presentation/d/1dDE5u76ZBIKmsqkWi2apx3BqV8HOcNf4xxBdyNywZR8/edit#slide=id.p)
  * [Compositing in Blink: Recap, update, and squashing](https://docs.google.com/a/intel.com/presentation/d/1WOhbWLkhMyo4vZUaHq-FO-mt0B2sejXw-lMwohD5iUo/edit#slide=id.g2a949df15_00)
