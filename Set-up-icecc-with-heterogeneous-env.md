@@ -1,5 +1,37 @@
 * This doc is originally written by rakuco, and amended by me.
 
+
+# Use custom icecream from git.
+* REASON: Ubuntu 15.10 uses icecc 1.0.1, which is not sufficient for clang and Android build.
+* The current stable version does not support the "cross compiling for multiple targets in the same environment" feature that which mean ICECC_VERSION can point out multiple toolchains for each platform, so you have to clone and build a newer icecc yourself.
+```
+$ git clone https://github.com/icecc/icecream.git
+$ cd icecream
+$ ./autogen.sh
+$ ./configure --prefix=/where/you/want/to/install
+$ make && make install
+```
+
+If you're using a Debian-based distro, or basically any distro that uses sysv rc files to start iceccd and reads icecc.conf to configure the daemon, you can tell it to use your iceccd binary instead of the system-wide one. As root:
+* Stop iceccd if it's running. ``` > sudo service iceccd stop```
+* Edit icecc.conf and add a line like this: ```DAEMON="/path/to/your/new/iceccd"```
+* Restart iceccd. ```> sudo service iceccd start```
+
+## Set up the default compiler paths for icecc to use.
+* The instructions in the link at the beginning describe everything that needs to be done.
+* In short, you have to create symlinks to the icecc binary with the same name as the toolchain binaries in android_tools, and adjust your $PATH so that it comes _before_ the directory with the actual binaries, which also needs to be in $PATH. This is the same thing that needs to be done for your regular GCC binaries, the difference is that this is not done automatically for you.
+* Get native build env: ``` > icecc --build-native ```
+* Edit ~/.bashrc
+```
+export PATH=</where/you/want/to/install>/bin:</where/you/want/to/install>/install/libexec/icecc/bin:$PATH
+export ICECC_VERSION=</where/your/env/perhaps gcc49>.tar.gz
+```
+
+## Add arm toolchain
+```
+export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
+```
+
 # Set up clang for chromium linux
 * Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/lib/icecc/compilerwrapper```
 * export env before compiling.
@@ -105,39 +137,6 @@ ICECC[24079] 13:52:14: got exception 23 (10.237.72.78)
 
  * A1: purge stupid hardening-wrapper (which wastes my 2 days) `sudo apt-get purge hardening-wrapper hardening-includes`
  * A2: purge clang and all gcc and then reinstall only minimal gcc
-
-# Use custom icecream from git.
-* DECLAIMER: I use the default icecc.
-* The current stable version does not support the "cross compiling for multiple targets in the same environment" feature that which mean ICECC_VERSION can point out multiple toolchains for each platform, so you have to clone and build a newer icecc yourself.
-* I use just default icecc, because I just redefine ICECC_VERSION when building for each platform.
-```
-$ git clone https://github.com/icecc/icecream.git
-$ cd icecream
-$ ./autogen.sh
-$ ./configure --prefix=/where/you/want/to/install
-$ make && make install
-```
-
-If you're using a Debian-based distro, or basically any distro that uses sysv rc files to start iceccd and reads icecc.conf to configure the daemon, you can tell it to use your iceccd binary instead of the system-wide one. As root:
-* Stop iceccd if it's running. ``` > sudo service iceccd stop```
-* Edit icecc.conf and add a line like this: ```DAEMON="/path/to/your/new/iceccd"```
-* Restart iceccd. ```> sudo service iceccd start```
-
-## Set up the default compiler paths for icecc to use.
-* The instructions in the link at the beginning describe everything that needs to be done.
-* In short, you have to create symlinks to the icecc binary with the same name as the toolchain binaries in android_tools, and adjust your $PATH so that it comes _before_ the directory with the actual binaries, which also needs to be in $PATH. This is the same thing that needs to be done for your regular GCC binaries, the difference is that this is not done automatically for you.
-* Get native build env: ``` > icecc --build-native ```
-* Edit ~/.bashrc
-```
-export PATH=</where/you/want/to/install>/bin:</where/you/want/to/install>/install/libexec/icecc/bin:$PATH
-export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz
-```
-
-## Add arm toolchain
-```
-export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
-```
-
 
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
