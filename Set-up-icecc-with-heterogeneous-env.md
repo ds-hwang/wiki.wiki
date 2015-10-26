@@ -52,6 +52,12 @@ user	50m0.824s
 sys	8m14.068s
 ```
 
+## cease false positive warnings
+ also recommend setting the environment variable ICECC_CLANG_REMOTE_CPP to true, which will make Icecream run the C preprocessor on the remote nodes and only pre-process the #include directives locally. Without this, you’d get a lot of false positive warnings from Clang, because it would only see the files with expanded macros and report that, for example, you are using unnecessary double parenthesis.
+```
+$ export ICECC_CLANG_REMOTE_CPP=1
+```
+
 # Set up the arm cross-compilation paths for icecc to use
 * Make android env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
 * Edit ~/.bashrc
@@ -175,11 +181,10 @@ function cr-setup-android-toolchain()
 ```
 
 # clang on icecc
-
 * [clang dev](http://llvm.org/apt/)
 * [ubuntu bug for icecc with clang](https://github.com/icecc/icecream/issues/58)
 * [Nico's answer distcc + clang](https://groups.google.com/a/chromium.org/forum/#!topic/clang/WR07rBBzGuk)
-
+* [Martina's doc](http://mkollaro.github.io/2015/05/08/compiling-chromium-with-clang-and-icecc/)
 
 # Reference
 * [icecc wiki](https://github.com/icecc/icecream#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
