@@ -90,7 +90,7 @@ sys	8m14.068s
 $ export ICECC_CLANG_REMOTE_CPP=1
 ```
 
-# Set up the arm cross-compilation paths for icecc to use
+# Set up Android gcc (the arm cross-compilation paths) for icecc to use
 * Make android env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
 * Edit ~/.bashrc
 ```
