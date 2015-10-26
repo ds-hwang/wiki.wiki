@@ -90,7 +90,7 @@ sys	8m14.068s
 $ export ICECC_CLANG_REMOTE_CPP=1
 ```
 
-# Set up Android gcc (the arm cross-compilation paths) for icecc to use
+# Set up the arm cross-compilation gcc for chromium Android
 * Make android env: ``` > icecc-create-env --gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc <your src>/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++```
 * Edit ~/.bashrc
 ```
@@ -126,9 +126,8 @@ fi
 ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ```
 
-
-# Set up Android clang for icecc to use
-* Android clang builds uses clang as host and arm-linux-androideabi-gcc as target, so both are needed.
+# Set up clang for chromium Android
+* This configuration uses clang as host and arm-linux-androideabi-gcc as target.
 * So require both clang and Android gcc env setup above.
 
 ## my android build script for chromium.
