@@ -114,8 +114,7 @@ export GYP_DEFINES=$GYP_DEFINES' android_toolchain=/home/dshwang/chromium/icecc/
 * I don't change `.bashrc` because the script set the env.
 ```
 export GYP_GENERATOR_FLAGS="output_dir=out_android"
-export GYP_DEFINES='OS=android target_arch=arm component=static_library dcheck_always_on=1 fastbuild=1'
-export GYP_DEFINES=$GYP_DEFINES' dcheck_always_on=1 blink_asserts_always_on=1 werror='
+export GYP_DEFINES='OS=android target_arch=arm component=static_library fastbuild=1'
 export GYP_DEFINES=$GYP_DEFINES' linux_use_bundled_binutils=0 clang=0 host_clang=0 linux_use_debug_fission=0'
 export GYP_DEFINES=$GYP_DEFINES' android_toolchain=/home/dshwang/chromium/icecc/bin/'
 export ICECC_VERSION=$ICECC_VERSION,/home/dshwang/chromium/icecc/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
@@ -124,7 +123,36 @@ if [[ $1 == "gyp" ]]; then
   . build/android/envsetup.sh
   gclient runhooks
 fi
-ninja -C out_android/Release -j80 content_shell_apk chrome_shell_apk chrome_public_apk
+ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
+```
+
+
+# Set up Android clang for icecc to use
+* Android clang builds uses clang as host and arm-linux-androideabi-gcc as target, so both are needed.
+* So require both clang and Android gcc env setup above.
+
+## my android build script for chromium.
+* for gyp
+```
+export GYP_GENERATOR_FLAGS="output_dir=out_android"
+export GYP_DEFINES='OS=android target_arch=arm component=static_library fastbuild=1'
+export GYP_DEFINES=$GYP_DEFINES' linux_use_bundled_binutils=0 linux_use_debug_fission=0 clang_use_chrome_plugins=0 make_clang_dir=/home/dshwang/chromium/icecc'
+export GYP_DEFINES=$GYP_DEFINES' android_toolchain=/home/dshwang/chromium/icecc/bin/'
+export PATH=$PATH:/home/dshwang/chromium/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin
+. build/android/envsetup.sh
+gclient runhooks
+```
+* for build
+```
+export NO_NACL_GOMA=true
+#clang
+export ICECC_VERSION=/home/dshwang/chromium/icecc/chromium-clang.tar.gz
+export PATH=/home/dshwang/chromium/icecc/bin:$PATH:/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin
+#android
+export ICECC_VERSION=$ICECC_VERSION,/home/dshwang/chromium/icecc/arm-linux-androideabi-gcc.tar.gz=arm-linux-androideabi
+export PATH=$PATH:/home/dshwang/chromium/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin
+export ICECC_CLANG_REMOTE_CPP=1
+ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ```
 
 # Trouble shooting
