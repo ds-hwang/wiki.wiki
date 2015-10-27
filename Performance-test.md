@@ -35,7 +35,7 @@ src(master)> ./out/Release/performance_browser_tests --gtest_list_tests
  * `> ./content/test/gpu/run_gpu_test.py webgl_conformance --browser=release --extra-browser-args="--ignore-gpu-blacklist" --story-filter=WebglConformance.conformance_textures --page-repeat=100`
  * [webgl conformance tests](http://www.chromium.org/developers/testing/webgl-conformance-tests)
 * blink_perf
- * run `> tools/perf/run_benchmark --browser=content-shell-release --extra-browser-args="--ignore-gpu-blacklist2" blink_perf.canvas --page-filter=webgl`
+ * run `> tools/perf/run_benchmark --browser=content-shell-release --extra-browser-args="--ignore-gpu-blacklist" blink_perf.canvas --story-filter=video`
 * cc_perftests
  * all `> ./out/Release/cc_perftests`
  * some `> ./out/Release/cc_perftests --gtest_filter="LayerTreeHostPerfTestJsonReader.*"`
