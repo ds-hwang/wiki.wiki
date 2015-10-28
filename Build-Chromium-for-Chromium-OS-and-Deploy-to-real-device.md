@@ -385,14 +385,15 @@ chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=
 * It's particularly useful when your chrome-os image complains "Oops, something went wrong with signing in".
 
 ### Ubuntu 15.10 trouble shooting
-After upgrading Ubuntu 15.10, your host has brand-new libstdc++.so. Your host chrome linking with it is in trouble on your device. You encounters this linking error. Don't panic. You don't have to downgrade your Ubuntu.
+After upgrading Ubuntu 15.10, your host has brand-new libstdc++.so. Your host chrome linking with it is in trouble on your device. You encounter this ld error. Don't panic. You don't have to downgrade your Ubuntu.
 ```
+chronos $ ./chrome blahblah
 ./chrome: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by ./chrome)
 ./chrome: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by /opt/google/chrome/out/Release/lib/libnative_theme.so)
 ...
 ```
 
-*Copy following libraries in the folder which is mounted by your device
+* Copy following libraries in the folder which is mounted by your device
 ```
 libdbus-1.so.3 -> libdbus-1.so.3.14.3
 libdbus-1.so.3.14.3
