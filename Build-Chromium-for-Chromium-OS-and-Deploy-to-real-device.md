@@ -384,6 +384,28 @@ chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=
 ```
 * It's particularly useful when your chrome-os image complains "Oops, something went wrong with signing in".
 
+### Ubuntu 15.10 trouble shooting
+After upgrading Ubuntu 15.10, your host has brand-new libstdc++.so. Your host chrome linking with it is in trouble on your device. You encounters this linking error. Don't panic. You don't have to downgrade your Ubuntu.
+```
+./chrome: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by ./chrome)
+./chrome: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by /opt/google/chrome/out/Release/lib/libnative_theme.so)
+...
+```
+
+*Copy following libraries in the folder which is mounted by your device
+```
+libdbus-1.so.3 -> libdbus-1.so.3.14.3
+libdbus-1.so.3.14.3
+libstdc++.so.6 -> libstdc++.so.6.0.21
+libstdc++.so.6.0.21
+libsystemd.so.0 -> libsystemd.so.0.10.2
+libsystemd.so.0.10.2
+```
+* Run `chrome` with `LD_LIBRARY_PATH` pointing out the folder.
+```
+LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
+```
+
 # Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
