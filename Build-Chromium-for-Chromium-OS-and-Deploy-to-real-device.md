@@ -407,7 +407,14 @@ libsystemd.so.0.10.2
 LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
 ```
 
-### daisy_spring
+### Freq. commands
+* amd64-generic_freon
+```
+sshfs dshwang@10.237.72.52:/home/dshwang/chromium/src/out_ozone_cros /opt/google/chrome/out/
+LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://browsertests.herokuapp.com/webgl/index.html
+```
+
+* daisy_spring
 ```
 sshfs dshwang@10.237.72.52:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_daisy_spring /opt/google/chrome/out/
 ./chrome --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://browsertests.herokuapp.com/webgl/index.html
