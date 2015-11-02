@@ -106,8 +106,31 @@ chroot $ setup_board --board=${BOARD}
 
 ## Trouble shooting.
 ### Failure to compile an image
-* You may not be able to create an image in chroot for some reasons once you created an image many times.
-* The best way to fix is to setup board again and build again.
+* Sometimes `emerge` corrupts package files. I hope `emerge` would re-try to download corrupted files but `emerge` is not that smart. If some files are corrupted, you encounter as follows
+```
+~/trunk/src/scripts $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
+...
+Packages failed:
+	media-fonts/ja-ipafonts-003.03-r1
+=== Start output for job ja-ipafonts-003.03-r1 (0m0.2s) ===
+ja-ipafonts-003.03-r1: >>> Emerging binary (1 of 1) media-fonts/ja-ipafonts-003.03-r1::chromiumos for /mnt/host/source/src/build/images/daisy_spring/R48-7581.0.2015_11_02_1956-a1/rootfs/
+ja-ipafonts-003.03-r1: !!! Fetching Binary failed for 'media-fonts/ja-ipafonts-003.03-r1'
+ja-ipafonts-003.03-r1: >>> Failed to emerge media-fonts/ja-ipafonts-003.03-r1 for /mnt/host/source/src/build/images/daisy_spring/R48-7581.0.2015_11_02_1956-a1/rootfs/, Log file:
+ja-ipafonts-003.03-r1: >>>  '/build/daisy_spring/tmp/portage/logs/media-fonts:ja-ipafonts-003.03-r1:20151102-175732.log'
+```
+* You need to build the package again by yourself. In above example, you should run
+```
+~/trunk/src/scripts $ emerge-daisy_spring media-fonts/ja-ipafonts
+!!! CONFIG_PROTECT is empty for '/build/daisy_spring/'
+...
+>>> No outdated packages were found on your system.
+```
+* And then build image again
+```
+~/trunk/src/scripts $ ./build_image --board=${BOARD} --noenable_rootfs_verification test
+```
+
+* If it doesn't work, the best way to fix is to setup board again and build again.
 ```
 chroot $ ./setup_board --board=${BOARD} --force
 ```
