@@ -146,12 +146,12 @@ I guess there is a better way but it is the best way among what I found.
 
 ## Incremental build
 ### package build
- * If you want to build a single package, instead of running buid_packages you can manually run emerge. For instance the chromium package can be built with:
+ * If you want to build a single package, instead of running `build_packages` you can manually run emerge. For instance the chromium package can be built with:
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
 $ emerge-peppy chromeos-base/chromeos-chrome
 ```
- * However, above command rollback your local source to release branch :( Don't do that.
+ * However, above command rollback your local source to release branch :( I mean that it run `git checkout <commit for release branch>` on your chromium/src
  * It takes 15 min when you change one line in chromium source code. :(
 
 ### Build only chromium
