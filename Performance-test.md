@@ -34,6 +34,9 @@ src(master)> ./out/Release/performance_browser_tests --gtest_list_tests
  * `> ./content/test/gpu/run_gpu_test.py --browser=release run context_lost`
  * `> ./content/test/gpu/run_gpu_test.py webgl_conformance --browser=release --extra-browser-args="--ignore-gpu-blacklist" --story-filter=WebglConformance.conformance_textures --page-repeat=100`
  * [webgl conformance tests](http://www.chromium.org/developers/testing/webgl-conformance-tests)
+* webgl2 conformance tests
+ * run test: `./content/test/gpu/run_gpu_test.py webgl_conformance --browser=release --extra-browser-args="--ignore-gpu-blacklist --enable-unsafe-es3-apis --use-gl=egl" --webgl2-only=true -d --webgl-conformance-version=2.0.0 --story-filter=WebglConformance.deqp_functional_gles3_`
+ * run chrome: `./out/Release/chrome --ignore-gpu-blacklist --enable-unsafe-es3-apis --use-gl=egl /home/dshwang/chromium/src/third_party/webgl/src/sdk/tests/deqp/functional/gles3/readpixel.html`
 * blink_perf
  * run `> tools/perf/run_benchmark --browser=content-shell-release --extra-browser-args="--ignore-gpu-blacklist" blink_perf.canvas --story-filter=video`
 * cc_perftests
