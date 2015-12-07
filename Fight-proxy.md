@@ -38,3 +38,12 @@
 
 # Intel google apps
 * For some reason, 10.237.68.* ip is needed to initialize chrome account.
+
+# XChat
+* go to `Network > Network setup > Proxy Server`
+```
+Hostname: proxy.sc.intel.com
+Port: 1080
+Type: Socks5
+UseProxyFor: IRC Server Only
+```
