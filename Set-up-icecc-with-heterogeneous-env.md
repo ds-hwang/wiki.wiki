@@ -33,7 +33,7 @@ export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux
 ```
 
 # Set up clang for chromium linux
-* Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/lib/icecc/compilerwrapper```
+* Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/bin/gcc```
 * export env before compiling.
 ```
 export ICECC_VERSION=$ICECCPATH/clang.tar.gz
@@ -155,8 +155,8 @@ ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ```
 
 # Trouble shooting
-* exception 23
- * this means that your machine makes wrong toolchain.
+## exception 23
+* this means that your machine makes wrong toolchain.
 ```
 ICECC[24079] 13:52:14: compiler did not start - compiled on 10.237.72.78
 ICECC[24079] 13:52:14: got exception 23 (10.237.72.78) 
@@ -164,6 +164,39 @@ ICECC[24079] 13:52:14: got exception 23 (10.237.72.78)
 
  * A1: purge stupid hardening-wrapper (which wastes my 2 days) `sudo apt-get purge hardening-wrapper hardening-includes`
  * A2: purge clang and all gcc and then reinstall only minimal gcc
+
+## AVX512 issue
+* problem: you encounter following errors
+```
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.8.0/include/avx512fintrin.h:1170:20: error: use of undeclared identifier '__builtin_ia32_subsd_round'; did you mean '__builtin_ia32_subsd_mask'?
+  return (__m128d) __builtin_ia32_subsd_round ((__v2df) __A,
+                   ^
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.8.0/include/avx512fintrin.h:1141:19: note: '__builtin_ia32_subsd_mask' declared here
+  return (__m128) __builtin_ia32_subss_round ((__v4sf) __A,
+                  ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+ICECC[29093] 22:51:51: Compiled on 10.237.72.196
+[47/14298] CXX obj/third_party/skia/src/core/skia.SkRemote.o
+```
+
+* Reason
+ * linux changes avx512 intrinsics name from _mask to _round
+ * it might belong to linux-vdso.so.1, which is out of scope for icecc
+ * clang applied it in http://reviews.llvm.org/D15284
+ * but the client with old kernel don't know _round suffix, so fail to compile
+
+* Solution
+ * Fortunately(?), chromium doesn't use avx512;;;;
+ * make clang environment without avx512.
+```
+> cd src/third_party/llvm-build/Release+Asserts/lib/clang/3.8.0/include
+> vi immintrin.h
+go to 66 line
+remove #include <avx512***.h>
+
+> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/bin/gcc
+```
 
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
