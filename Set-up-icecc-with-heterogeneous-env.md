@@ -165,7 +165,7 @@ ICECC[24079] 13:52:14: got exception 23 (10.237.72.78)
  * A1: purge stupid hardening-wrapper (which wastes my 2 days) `sudo apt-get purge hardening-wrapper hardening-includes`
  * A2: purge clang and all gcc and then reinstall only minimal gcc
 
-## AVX512 issue
+## __builtin_ia32 AVX512 issue
 * problem: you encounter following errors
 ```
 /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.8.0/include/avx512fintrin.h:1170:20: error: use of undeclared identifier '__builtin_ia32_subsd_round'; did you mean '__builtin_ia32_subsd_mask'?
