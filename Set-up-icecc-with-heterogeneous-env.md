@@ -33,7 +33,7 @@ export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux
 ```
 
 # Set up clang for chromium linux
-* Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/bin/gcc```
+* Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /home/dshwang/thirdparty/icecream/compilerwrapper/compilerwrapper```
 * export env before compiling.
 ```
 export ICECC_VERSION=$ICECCPATH/clang.tar.gz
@@ -195,7 +195,7 @@ ICECC[29093] 22:51:51: Compiled on 10.237.72.196
 go to 66 line
 remove #include <avx512***.h>
 
-> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /usr/bin/gcc
+> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /home/dshwang/thirdparty/icecream/compilerwrapper/compilerwrapper
 ```
 
 # Reference
