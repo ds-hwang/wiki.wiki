@@ -37,10 +37,10 @@ Optional: Add the "-g minilayout" option to do a minilayout checkout.
 ```
 host $ cd $HOME/chromiumos
 host $ cros_sdk --enter --chrome_root=$HOME/chromium
-chroot $ export BOARD=amd64-generic_freon  # or peppy or peppy_freon or strago
+chroot $ export BOARD=amd64-generic  # or peppy or peppy_freon or strago
 ```
 * For more overlays, refer to `./src/overlays`
- * Personally, I'm interested in `amd64-generic`, `amd64-generic_freon`, `peppy`, `peppy_freon`, `strago`
+ * Personally, I'm interested in `amd64-generic`, `peppy`, `peppy_freon`, `strago`
 * You can change build configuration by `USE`
  * e.g. `host $ USE=chrome_media cros_sdk --enter --chrome_root=$HOME/chromium`
 
@@ -69,8 +69,8 @@ chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test [--d
  * `--disk_layout=2gb-rootfs-updatable` makes 2gb root partition.
 
 * You need additional 16GB
- * out_amd64-generic_freon ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon`
- * debug symbols ~2G: `~/chromiumos/chroot/build/amd64-generic_freon/usr/lib/debug/opt/google/chrome`
+ * out_amd64-generic ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic`
+ * debug symbols ~2G: `~/chromiumos/chroot/build/amd64-generic/usr/lib/debug/opt/google/chrome`
 
 ### Option l: check if the image is good
 ```
@@ -97,7 +97,7 @@ chroot $ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_
 * You don't need to run setup_board every time.
 ```
 chroot $ ~/trunk/src/scripts/update_chroot
-export BOARD=amd64-generic_freon
+export BOARD=amd64-generic
 chroot $ setup_board --board=${BOARD}
 ...
 ```
@@ -163,10 +163,10 @@ chroot $ ninja -C c/Release chrome
 ```
 
 ### Build Simple chromium
-* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic_freon
+* you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic
  * you can build it outside chroot after gyp_chromium once, which means you probably can use icecc. (I failed to use icecc :( )
  * don't forget `--nogoma`
- * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, amd64-generic_freon doesn't work :(
+ * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, amd64-generic doesn't work :(
 ```
 > cros chrome-sdk --board=amd64-generic --nogoma
 ```
@@ -177,9 +177,9 @@ chroot $ ninja -C c/Release chrome
 > cd src/third_party/kernel/v3.14/
 # apply the patch
 
-chroot $ cros_workon start --board=amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+chroot $ cros_workon start --board=amd64-generic sys-kernel/chromeos-kernel-3_14
 chroot $ FEATURES="noclean" cros_workon_make --board=${BOARD} --install chromeos-kernel-3_14
-# or chroot $ emerge-amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+# or chroot $ emerge-amd64-generic sys-kernel/chromeos-kernel-3_14
 # or build_package
 ```
 
@@ -191,7 +191,7 @@ chroot $ ~/trunk/src/scripts/update_kernel.sh --remote 10.10.15.214
 
 * clean up
 ```
-chroot $ cros_workon stop --board=amd64-generic_freon sys-kernel/chromeos-kernel-3_14
+chroot $ cros_workon stop --board=amd64-generic sys-kernel/chromeos-kernel-3_14
 ```
 
 ## Deploy
@@ -206,12 +206,12 @@ chroot $ cros_workon stop --board=amd64-generic_freon sys-kernel/chromeos-kernel
 
 ### Deploy (generic)
 ```
-# in host. e.g. deploy to amd64-generic_freon
+# in host. e.g. deploy to amd64-generic
 > cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
-> ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic_freon/Release --to=10.10.15.136
+> ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic/Release --to=10.10.15.136
 
 # deploy to qemu
-> ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic_freon/Release --to=dshwang-INTEL -p 9222
+> ~/chromiumos/chromite/bin/deploy_chrome --board=amd64-generic --build-dir=out_amd64-generic/Release --to=dshwang-INTEL -p 9222
 ```
 * It works only for amd64-generic :(
 
@@ -256,7 +256,7 @@ localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/c
 * Run qemu
 ```
 > cd ~/chromiumos/src/scripts
-> ./bin/cros_start_vm --image_path  ../build/images/amd64-generic_freon/latest/chromiumos_qemu_image.bin
+> ./bin/cros_start_vm --image_path  ../build/images/amd64-generic/latest/chromiumos_qemu_image.bin
 
 # ssh
 > ssh root@dshwang-INTEL -p 9222 -o StrictHostKeyChecking=no
@@ -329,7 +329,7 @@ root # /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification
 # after login via ssh
 root # mount -o remount,rw /
 root # mkdir -p /opt/google/chrome/remote/
-root # sshfs dshwang@10.237.72.72:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon /opt/google/chrome/remote/
+root # sshfs dshwang@10.237.72.72:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic /opt/google/chrome/remote/
 ```
 
 * run app_shell
@@ -353,7 +353,7 @@ root # su chronos
 
 * mount via sshfs as above, but make sure via chronos
 ```
-chronos $ sshfs dshwang@10.237.72.72:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic_freon/ /opt/google/chrome/remote/
+chronos $ sshfs dshwang@10.237.72.72:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/ /opt/google/chrome/remote/
 ```
 
 * run chrome
@@ -431,15 +431,15 @@ LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --ozone-us
 ```
 
 ### Freq. commands
-* amd64-generic_freon
+* amd64-generic
 ```
-sshfs dshwang@10.237.72.52:/home/dshwang/chromium/src/out_ozone_cros /opt/google/chrome/out/
+sshfs dshwang@10.237.72.162:/home/dshwang/chromium/src/out_ozone_cros /opt/google/chrome/out/
 LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://browsertests.herokuapp.com/webgl/index.html
 ```
 
 * daisy_spring
 ```
-sshfs dshwang@10.237.72.52:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_daisy_spring /opt/google/chrome/out/
+sshfs dshwang@10.237.72.162:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_daisy_spring /opt/google/chrome/out/
 ./chrome --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://browsertests.herokuapp.com/webgl/index.html
 ```
 
