@@ -22,6 +22,7 @@ src(master)> ./out/Release/performance_browser_tests --gtest_list_tests
 
 ## Frame rate test
 * http://www.chromium.org/developers/testing/frame-rate-test
+* fps counter command line `--show-fps-counter --enable-logging=stderr --vmodule="head*=1"`
 
 
 # Chrome Performance Dashboard
