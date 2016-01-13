@@ -26,6 +26,7 @@
 * Other Font technique
  * [Higher Quality 2D Text Rendering](http://jcgt.org/published/0002/01/04/paper.pdf) : Good gpu rendering history, and it explain how to translate sub-pixel layer by sub-pixel.
  * [Android Font Rendering](https://medium.com/on-coding/androids-font-renderer-c368bbde87d9)
+ * [grid bezier vector textures with webgl demo](https://plus.google.com/109138967112018538317)
 * Font general
  * [Adobe: Type rendering on the web series](http://blog.typekit.com/2010/10/05/type-rendering-on-the-web/)
  * [Hinting](https://www.typotheque.com/articles/hinting)
