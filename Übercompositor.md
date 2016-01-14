@@ -94,8 +94,13 @@
 ```
 
 # SwapBuffer
+* order: 
+ * SwapBuffer: renderer -> browser cc -> browser display -> (Swap|PartialSwapBuffers)
+ * GPU: Swap actually -> 
+
+
 ## SwapBuffer start
-* browser
+* browser: cc first
 ```
 #0 0x7faaff7004be base::debug::StackTrace::StackTrace()
 #1 0x7faafee1132c cc::SchedulerStateMachine::DidSwapBuffers()
@@ -111,6 +116,20 @@
 #11 0x7faaff7014ff base::debug::TaskAnnotator::RunTask()
 ...
 #25 0x000000446a6a main
+```
+
+* browser: display
+```
+#0 0x7f8391fc64be cc::DisplayScheduler::DidSwapBuffers()
+#1 0x7f838979312c cc::Display::DidSwapBuffers()
+#2 0x7f8390499f5c content::GpuBrowserCompositorOutputSurface::SwapBuffers()
+#3 0x7f8391676e53 cc::GLRenderer::SwapBuffers()
+#4 0x7f8389792d8e cc::Display::DrawAndSwap()
+#5 0x7f83897953d4 cc::DisplayScheduler::DrawAndSwap()
+#6 0x7f8389794663 cc::DisplayScheduler::OnBeginFrameDeadline()
+#7 0x7f8391fc74ff base::debug::TaskAnnotator::RunTask()
+...
+#10 0x7f8391fb4780 base::(anonymous namespace)::WorkSourceDispatch()
 ```
 
 * renderer: impl thread
@@ -132,7 +151,19 @@
 ```
 
 ## SwapBuffers Complete
-* browser
+* browser: display
+```
+#1 0x7fd61ff329f7 cc::DisplayScheduler::DidSwapBuffersComplete()
+#2 0x7fd61ff2f135 cc::Display::DidSwapBuffersComplete()
+#3 0x7fd626c36094 base::CancelableCallback<>::Forward()
+#4 0x7fd626ad5497 content::CommandBufferProxyImpl::OnSwapBuffersCompleted()
+#5 0x7fd626ad50f7 content::CommandBufferProxyImpl::OnMessageReceived() // GpuCommandBufferMsg_SwapBuffersCompleted
+#6 0x7fd6287634ff base::debug::TaskAnnotator::RunTask()
+...
+#9 0x7fd62875075a base::(anonymous namespace)::WorkSourceDispatch()
+```
+
+* browser: cc
 ```
 #1 0x7f9bd84d943b cc::SchedulerStateMachine::DidSwapBuffersComplete()
 #2 0x7f9bd84d4121 cc::Scheduler::DidSwapBuffersComplete()
@@ -142,6 +173,8 @@
 #6 0x7f9bd0597214 cc::DisplayScheduler::DrawAndSwap()
 #7 0x7f9bd05964a3 cc::DisplayScheduler::OnBeginFrameDeadline()
 #8 0x7f9bd8dc94ff base::debug::TaskAnnotator::RunTask()
+...
+#11 0x7f8391fb4780 base::(anonymous namespace)::WorkSourceDispatch()
 ```
 
 * renderer
@@ -149,7 +182,7 @@
 #1 0x7f51a23c343b cc::SchedulerStateMachine::DidSwapBuffersComplete()
 #2 0x7f51a23be121 cc::Scheduler::DidSwapBuffersComplete()
 #3 0x7f51a241e279 cc::ProxyImpl::DidSwapBuffersCompleteOnImplThread()
-#4 0x7f51a10b8a23 content::CompositorOutputSurface::OnMessageReceived()
+#4 0x7f51a10b8a23 content::CompositorOutputSurface::OnMessageReceived() // ViewMsg_SwapCompositorFrameAck
 #5 0x7f51a10b7ccb content::CompositorForwardingMessageFilter::ProcessMessageOnCompositorThread()
 #6 0x7f51a2cb34ff base::debug::TaskAnnotator::RunTask()
 ```
