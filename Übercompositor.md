@@ -105,7 +105,6 @@
 ## In detail
 * renderer: impl thread: SwapBuffer
 ```
-#0 0x7ff893ebe4be base::debug::StackTrace::StackTrace()
 #1 0x7ff8935cf32c cc::SchedulerStateMachine::DidSwapBuffers()
 #2 0x7ff8935c9f79 cc::Scheduler::DidSwapBuffers()
 #3 0x7ff89362a17f cc::ProxyImpl::DidSwapBuffersOnImplThread()
@@ -168,6 +167,24 @@
 ```
 
 * gpu: SwapBuffers
+ * **NOTE**: desktop linux goes to sync SwapBuffer `FinishSwapBuffers(surface_->SwapBuffers());`
+ * However, ChromeOS use **Async Swap**: see next chapter.
+```
+#1 0x7f1311901cbb content::GpuCommandBufferStub::SendSwapBuffersCompleted() // send GpuCommandBufferMsg_SwapBuffersCompleted
+#2 0x7f1311903eb9 content::PassThroughImageTransportSurface::SwapBuffers() // real SwapBuffer
+#3 0x7f130d0160e5 gpu::gles2::GLES2DecoderImpl::DoSwapBuffers()
+#4 0x7f130cff30d6 gpu::gles2::GLES2DecoderImpl::HandleSwapBuffers()
+#5 0x7f130d004423 gpu::gles2::GLES2DecoderImpl::DoCommandsImpl<>()
+#6 0x7f130cfc6406 gpu::CommandParser::ProcessCommands()
+#7 0x7f130d01f895 gpu::GpuScheduler::PutChanged()
+#8 0x7f13118fe87d content::GpuCommandBufferStub::OnAsyncFlush()
+#9 0x7f13118fc291 content::GpuCommandBufferStub::OnMessageReceived()
+#10 0x7f131191b447 content::MessageRouter::RouteMessage()
+#11 0x7f13118f2cf5 content::GpuChannel::HandleMessage()
+#12 0x7f130e1234ff base::debug::TaskAnnotator::RunTask()
+...
+#15 0x7f130e11075a base::(anonymous namespace)::WorkSourceDispatch()
+```
 
 * browser: SwapBuffers Complete
 ```
@@ -179,4 +196,46 @@
 #6 0x7fd6287634ff base::debug::TaskAnnotator::RunTask()
 ...
 #9 0x7fd62875075a base::(anonymous namespace)::WorkSourceDispatch()
+```
+
+## Async Swap
+* See following code in `gpu::gles2::GLES2DecoderImpl::DoSwapBuffers()`
+```
+surface_->SwapBuffersAsync(base::Bind(&GLES2DecoderImpl::FinishSwapBuffers,
+                                          base::AsWeakPtr(this)));
+```
+
+* it registers async swap to drm_treahd
+```
+#1 0x0000b270daba gfx::(anonymous namespace)::GLSurfaceOzoneSurfaceless::SwapBuffersAsync()
+#2 0x0000b576f08a content::PassThroughImageTransportSurface::SwapBuffersAsync()
+#3 0x0000b57c9c30 gpu::gles2::GLES2DecoderImpl::DoSwapBuffers()
+#4 0x0000b57ca2ca gpu::gles2::GLES2DecoderImpl::HandleSwapBuffers()
+#5 0x0000b57c902a gpu::gles2::GLES2DecoderImpl::DoCommandsImpl<>()
+#6 0x0000b580c3f6 gpu::CommandParser::ProcessCommands()
+#7 0x0000b57d9936 gpu::GpuScheduler::PutChanged()
+#8 0x0000b57691b2 content::GpuCommandBufferStub::OnAsyncFlush()
+#9 0x0000b576c6fe content::GpuCommandBufferStub::OnMessageReceived()
+#10 0x0000b5768932 content::GpuChannel::HandleMessage()
+#11 0x0000b1d6313a base::debug::TaskAnnotator::RunTask()
+```
+
+* **NOTE** ARM goes to |has_implicit_external_sync_| path.
+ * but strangely it use EGLSyncKHR while GLFenceARB is default
+```
+#1 0x0000b2596d5e ui::DrmWindowProxy::SchedulePageFlip()
+#2 0x0000b2597708 ui::GbmSurfaceless::OnSwapBuffersAsync()
+#3 0x0000b26ce958 gfx::(anonymous namespace)::GLSurfaceOzoneSurfaceless::SubmitFrame()
+#4 0x0000b1d09a6c base::(anonymous namespace)::PostTaskAndReplyRelay::RunReplyAndSelfDestruct()
+#5 0x0000b1d2413a base::debug::TaskAnnotator::RunTask()
+```
+
+* ack stack
+```
+#1 0x0000b5726486 content::GpuCommandBufferStub::SendSwapBuffersCompleted()
+#2 0x0000b57299ea content::PassThroughImageTransportSurface::FinishSwapBuffersAsync()
+#3 0x0000b5729562 SwapCompletionCallback() made by PassThroughImageTransportSurface::SwapBuffersAsync
+#4 0x0000b26c89e6 gfx::(anonymous namespace)::GLSurfaceOzoneSurfaceless::SwapCompleted()
+#5 0x0000b196895e SwapCompletionCallback() made by GLSurfaceOzoneSurfaceless::SwapBuffersAsync()
+#6 0x0000b1d1e13a base::debug::TaskAnnotator::RunTask()
 ```
