@@ -94,6 +94,7 @@
 ```
 
 # SwapBuffer
+## SwapBuffer start
 * browser
 ```
 #0 0x7faaff7004be base::debug::StackTrace::StackTrace()
@@ -108,22 +109,8 @@
 #9 0x7faafee0bc4e cc::Scheduler::ProcessScheduledActions()
 #10 0x7faafee0b238 cc::Scheduler::OnBeginImplFrameDeadline()
 #11 0x7faaff7014ff base::debug::TaskAnnotator::RunTask()
-#12 0x7faaff7285fb base::MessageLoop::RunTask()
-#13 0x7faaff728cab base::MessageLoop::DoWork()
-#14 0x7faaff6ee449 base::MessagePumpGlib::Run()
-#15 0x7faaff72811c base::MessageLoop::RunHandler()
-#16 0x7faaff74625c base::RunLoop::Run()
-#17 0x7faafd58f5ec content::BrowserMainLoop::MainMessageLoopRun()
-#18 0x7faafd58f394 content::BrowserMainLoop::RunMainMessageLoopParts()
-#19 0x7faafd5929a8 content::BrowserMainRunnerImpl::Run()
-#20 0x000000451fc3 ShellBrowserMain()
-#21 0x000000447b32 content::ShellMainDelegate::RunProcess()
-#22 0x7faafd4f0ca1 content::RunNamedProcessTypeMain()
-#23 0x7faafd4f17bb content::ContentMainRunnerImpl::Run()
-#24 0x7faafd4f0320 content::ContentMain()
+...
 #25 0x000000446a6a main
-#26 0x7faafb29ea40 __libc_start_main
-#27 0x000000446961 <unknown>
 ```
 
 * renderer: impl thread
@@ -140,14 +127,29 @@
 #9 0x7ff8935c9c4e cc::Scheduler::ProcessScheduledActions()
 #10 0x7ff8935c9238 cc::Scheduler::OnBeginImplFrameDeadline()
 #11 0x7ff893ebf4ff base::debug::TaskAnnotator::RunTask()
-#12 0x7ff893ee65fb base::MessageLoop::RunTask()
-#13 0x7ff893ee6cab base::MessageLoop::DoWork()
-#14 0x7ff893ee843f base::MessagePumpDefault::Run()
-#15 0x7ff893ee611c base::MessageLoop::RunHandler()
-#16 0x7ff893f0425c base::RunLoop::Run()
-#17 0x7ff893ee5290 base::MessageLoop::Run()
-#18 0x7ff893f2ff72 base::Thread::ThreadMain()
-#19 0x7ff893f29947 base::(anonymous namespace)::ThreadFunc()
+...
 #20 0x7ff88fe0d6aa start_thread
-#21 0x7ff88fb42eed clone
+```
+
+## SwapBuffers Complete
+* browser
+```
+#1 0x7f9bd84d943b cc::SchedulerStateMachine::DidSwapBuffersComplete()
+#2 0x7f9bd84d4121 cc::Scheduler::DidSwapBuffersComplete()
+#3 0x7f9bd853e9d9 cc::SingleThreadProxy::DidSwapBuffersCompleteOnImplThread()
+#4 0x7f9bd059a431 cc::Surface::RunDrawCallbacks()
+#5 0x7f9bd0594452 cc::Display::DrawAndSwap()
+#6 0x7f9bd0597214 cc::DisplayScheduler::DrawAndSwap()
+#7 0x7f9bd05964a3 cc::DisplayScheduler::OnBeginFrameDeadline()
+#8 0x7f9bd8dc94ff base::debug::TaskAnnotator::RunTask()
+```
+
+* renderer
+```
+#1 0x7f51a23c343b cc::SchedulerStateMachine::DidSwapBuffersComplete()
+#2 0x7f51a23be121 cc::Scheduler::DidSwapBuffersComplete()
+#3 0x7f51a241e279 cc::ProxyImpl::DidSwapBuffersCompleteOnImplThread()
+#4 0x7f51a10b8a23 content::CompositorOutputSurface::OnMessageReceived()
+#5 0x7f51a10b7ccb content::CompositorForwardingMessageFilter::ProcessMessageOnCompositorThread()
+#6 0x7f51a2cb34ff base::debug::TaskAnnotator::RunTask()
 ```
