@@ -206,11 +206,31 @@ remove #include <avx512***.h>
          ^
 ```
 
+* reason : http://reviews.llvm.org/D15837
+
 * solution
 ```
+> vi src/third_party/llvm-build/Release+Asserts/lib/clang/3.8.0/include/immintrin.h
 remove #include <pkuintrin.h>
 ```
 
+
+## __builtin_ia32 ia32 intrinsic issue
+* problem: you encounter following errors
+```
+In file included from /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/x86intrin.h:27:
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/ia32intrin.h:35:10: error: use of undeclared identifier '__builtin_ia32_readeflags_u64'
+  return __builtin_ia32_readeflags_u64();
+         ^
+```
+
+* reason : http://llvm.org/viewvc/llvm-project?view=revision&revision=256686
+
+* solution
+```
+> vi src/third_party/llvm-build/Release+Asserts/lib/clang/3.8.0/include/x86intrin.h
+remove #include <ia32intrin.h>
+```
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
 * [rakuco's script](https://gist.github.com/rakuco/96164b42db3e4600d384)
