@@ -157,6 +157,7 @@
 #0 0x7f8391fc64be cc::DisplayScheduler::DidSwapBuffers()
 #1 0x7f838979312c cc::Display::DidSwapBuffers()
 #2 0x7f8390499f5c content::GpuBrowserCompositorOutputSurface::SwapBuffers() // kick gpu
+#2 0x7f8390499f5c content::GpuSurfacelessBrowserCompositorOutputSurface::SwapBuffers() // if ozone freon
 #3 0x7f8391676e53 cc::GLRenderer::SwapBuffers()
 #4 0x7f8389792d8e cc::Display::DrawAndSwap()
 #5 0x7f83897953d4 cc::DisplayScheduler::DrawAndSwap()
