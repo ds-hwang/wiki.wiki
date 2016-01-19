@@ -194,6 +194,7 @@ ICECC[29093] 22:51:51: Compiled on 10.237.72.196
 > vi immintrin.h
 go to 66 line
 remove #include <avx512***.h>
+remove #include <pkuintrin.h>
 
 > /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /home/dshwang/thirdparty/icecream/compilerwrapper/compilerwrapper
 ```
