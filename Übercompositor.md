@@ -93,6 +93,24 @@
  clone
 ```
 
+# Display creation
+```
+#2 0x7f90e552f4e6 cc::Display::Initialize()
+// call cc::DisplayScheduler::DisplayScheduler() then
+#3 0x7f90e55322c0 cc::OnscreenDisplayClient::Initialize()
+#4 0x7f90e553aad2 cc::SurfaceDisplayOutputSurface::BindToClient()
+#5 0x7f90eac507d2 cc::LayerTreeHostImpl::InitializeRenderer()
+#6 0x7f90eac7a5aa cc::SingleThreadProxy::SetOutputSurface()
+#7 0x7f90eac379bd cc::LayerTreeHost::SetOutputSurface()
+#8 0x7f90ea735ce6 ui::Compositor::SetOutputSurface()
+// create  GpuBrowserCompositorOutputSurface, SurfaceDisplayOutputSurface and OnscreenDisplayClient (and Display)
+#9 0x7f90ee2961cf content::GpuProcessTransportFactory::EstablishedGpuChannel()
+#10 0x7f90ee2977de base::Closure::Run()
+#11 0x7f90edd5e469 content::BrowserGpuChannelHostFactory::GpuChannelEstablished()
+#12 0x7f90edd5e17c content::BrowserGpuChannelHostFactory::EstablishRequest::FinishOnMain()
+#13 0x7f90ea9575cf base::debug::TaskAnnotator::RunTask()
+```
+
 # SwapBuffer
 * order: 
  * renderer: impl thread: SwapBuffer
