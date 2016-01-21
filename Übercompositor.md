@@ -94,6 +94,7 @@
 ```
 
 # Display creation
+* [class diagram](http://www.chromium.org/developers/design-documents/chromium-graphics/surfaces)
 ```
 #2 0x7f90e552f4e6 cc::Display::Initialize()
 // call cc::DisplayScheduler::DisplayScheduler() then
@@ -119,6 +120,7 @@
  * browser: SwapBuffer
  * gpu: SwapBuffers
  * browser: SwapBuffers Complete
+* [Begin Frame](https://docs.google.com/presentation/d/1S9QntwRBa89ktD0npMjclTL77h_RysOBoyNsk5O6ctk)
 
 ## In detail
 * renderer: impl thread: SwapBuffer
@@ -258,3 +260,7 @@ surface_->SwapBuffersAsync(base::Bind(&GLES2DecoderImpl::FinishSwapBuffers,
 #5 0x0000b196895e SwapCompletionCallback() made by GLSurfaceOzoneSurfaceless::SwapBuffersAsync()
 #6 0x0000b1d1e13a base::debug::TaskAnnotator::RunTask()
 ```
+
+### max_pending_swaps
+* Desktop Linux : 1
+* ChromeOS : 2 
