@@ -385,9 +385,9 @@ chronos $ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=
 ```
 > ninja -C out/Release chrome_sandbox
 > cd out/Release
-> cp chrome_sandbox chrome-sandbox
-> sudo chown root:root chrome-sandbox
-> sudo chmod 4755 chrome-sandbox
+cp chrome_sandbox chrome-sandbox
+sudo chown root:root chrome-sandbox
+sudo chmod 4755 chrome-sandbox
 ```
 
 * now you can run `chrome` and `app_shell` without `--no-sandbox`
