@@ -158,7 +158,7 @@ ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ## Linux
 ```
 export GN_DEFINES='is_component_build=true symbol_level=1 dcheck_always_on=true'
-export GN_DEFINES=$GN_DEFINES' enable_nacl=false'
+export GN_DEFINES=$GN_DEFINES' enable_nacl=false proprietary_codecs=true ffmpeg_branding="Chrome" treat_warnings_as_errors=false'
 export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false clang_dir="/home/dshwang/chromium/icecc"'
 export GN_DEFINES=$GN_DEFINES' google_api_key="???" google_default_client_id="??.com" google_default_client_secret="??"'
 echo "GN_DEFINES:"$GN_DEFINES
@@ -169,9 +169,9 @@ gn gen out/Debug "--args=is_debug=true $GN_DEFINES"
 ## Android
 ```
 export GN_DEFINES='is_component_build=true symbol_level=1 dcheck_always_on=true'
-export GN_DEFINES=$GN_DEFINES' enable_nacl=false'
-export GN_DEFINES=$GN_DEFINES' target_os="android" android_toolchain="/home/dshwang/chromium/icecc/"'
-export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false clang_dir="/home/dshwang/chromium/icecc"'
+export GN_DEFINES=$GN_DEFINES' enable_nacl=false proprietary_codecs=true ffmpeg_branding="Chrome" treat_warnings_as_errors=false'
+export GN_DEFINES=$GN_DEFINES' target_os="android" faster_build="icecc"'
+export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false'
 export GN_DEFINES=$GN_DEFINES' google_api_key="???" google_default_client_id="??.com" google_default_client_secret="??"'
 echo "GN_DEFINES:"$GN_DEFINES
 
