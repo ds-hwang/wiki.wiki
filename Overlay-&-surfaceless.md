@@ -8,6 +8,8 @@ It's follow-up of [[Ozone egltest & GBM]]
 * --enable-overlay-fullscreen-video : When video element become in fullscreen mode, Blink makes it layer.
 * --ozone-use-surfaceless : Chromium did swapbuffer by itself via overlay plane switch instead of using eglSwapBuffer.
  * Browser process uses GpuSurfacelessBrowserCompositorOutputSurface instead of GpuBrowserCompositorOutputSurface.
+* --enable-webgl-image-chromium : overlay webgl
+* --enable-gpu-memory-buffer-video-frames : overlay sw video
 
 # Overlay
 ## How to test
