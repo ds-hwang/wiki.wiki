@@ -81,6 +81,8 @@ void wobble(stdlib, a_position, amplitude, amount) {
 }
 ```
 
+* use same way to [css painting](https://drafts.css-houdini.org/css-paint-api/#paintrenderingcontext2d)
+
 ### CSS Lattice
 ```
 <html>
