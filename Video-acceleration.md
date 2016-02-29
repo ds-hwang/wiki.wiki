@@ -52,6 +52,7 @@ __libc_start_main
 ```
 
 * media thread in render process
+ * NOTE: media::GpuVideoDecoder::Initialize() checks profiles
 ```
 content::GpuVideoDecodeAcceleratorHost::GpuVideoDecodeAcceleratorHost()
 content::CommandBufferProxyImpl::CreateVideoDecoder() // Send GpuCommandBufferMsg_CreateVideoDecoder to gpu process
