@@ -125,6 +125,27 @@ __libc_start_main
 #24 0x7fe704c40c08 ChromeMain
 ```
 
+# GpuVideoDecodeAccelerator::GetCapabilities()
+* GPU process
+```
+#1 0x7f98239352ec content::VaapiWrapper::GetSupportedProfileInfosForCodecModeInternal()
+#2 0x7f982393a1d1 content::VaapiWrapper::LazyProfileInfos::LazyProfileInfos()
+#3 0x7f9823934d75 content::VaapiWrapper::GetSupportedDecodeProfiles()
+#4 0x7f982392ba89 content::VaapiVideoDecodeAccelerator::GetSupportedProfiles()
+#5 0x7f98238eeeaa content::GpuVideoDecodeAccelerator::GetCapabilities()
+#6 0x7f98236fa10b content::GpuMain()
+#7 0x7f982438cbfb content::RunNamedProcessTypeMain()
+#8 0x7f982438d62b content::ContentMainRunnerImpl::Run()
+#9 0x7f982438c183 content::ContentMain()
+#10 0x56342e034e0a ChromeMain
+#11 0x7f981c369a40 __libc_start_main
+#12 0x56342e034ce1 <unknown>
+```
+
+* Renderer
+ * GpuVideoDecoder::Initialize() checks the profiles
+
+
 # Frame delivery
 ```
 // decode on video thread
