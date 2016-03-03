@@ -158,26 +158,40 @@ ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ## Linux
 ```
 export GN_DEFINES='is_component_build=true symbol_level=1 dcheck_always_on=true'
-export GN_DEFINES=$GN_DEFINES' enable_nacl=false proprietary_codecs=true ffmpeg_branding="Chrome" treat_warnings_as_errors=false'
-export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false clang_dir="/home/dshwang/chromium/icecc"'
+export GN_DEFINES=$GN_DEFINES' enable_nacl=false treat_warnings_as_errors=false'
+export GN_DEFINES=$GN_DEFINES' proprietary_codecs=true ffmpeg_branding="Chrome"'
+export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false cc_wrapper="icecc"'
 export GN_DEFINES=$GN_DEFINES' google_api_key="???" google_default_client_id="??.com" google_default_client_secret="??"'
 echo "GN_DEFINES:"$GN_DEFINES
 gn gen out/Release "--args=is_debug=false $GN_DEFINES"
 gn gen out/Debug "--args=is_debug=true $GN_DEFINES"
 ```
 
+## ChromeOS
+```
+export GN_DEFINES='is_component_build=true symbol_level=1 dcheck_always_on=true'
+export GN_DEFINES=$GN_DEFINES' proprietary_codecs=true ffmpeg_branding="Chrome" treat_warnings_as_errors=false'
+export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false cc_wrapper="icecc"'
+export GN_DEFINES=$GN_DEFINES' google_api_key="???" google_default_client_id="??.com" google_default_client_secret="??"'
+export GN_DEFINES=$GN_DEFINES' use_ozone=true current_os="chromeos" ozone_platform_gbm=true ozone_platform_wayland=true ozone_auto_platforms=true ozone_platform_ozonex=true'
+export GN_DEFINES=$GN_DEFINES' use_system_minigbm=true use_vgem_map=true'
+export GN_DEFINES=$GN_DEFINES' use_sysroot=false'
+echo "GN_DEFINES:"$GN_DEFINES
+gn gen out_ozone_cros/Release "--args=is_debug=false $GN_DEFINES"
+gn gen out_ozone_cros/Debug "--args=is_debug=true $GN_DEFINES"
+```
+
 ## Android
 ```
 export GN_DEFINES='is_component_build=true symbol_level=1 dcheck_always_on=true'
 export GN_DEFINES=$GN_DEFINES' enable_nacl=false proprietary_codecs=true ffmpeg_branding="Chrome" treat_warnings_as_errors=false'
-export GN_DEFINES=$GN_DEFINES' target_os="android" faster_build="icecc"'
-export GN_DEFINES=$GN_DEFINES' use_debug_fission=false linux_use_bundled_binutils=false clang_use_chrome_plugins=false'
+export GN_DEFINES=$GN_DEFINES' target_os="android" cc_wrapper="icecc"'
+export GN_DEFINES=$GN_DEFINES' linux_use_bundled_binutils=false clang_use_chrome_plugins=false'
 export GN_DEFINES=$GN_DEFINES' google_api_key="???" google_default_client_id="??.com" google_default_client_secret="??"'
+export GN_DEFINES=$GN_DEFINES' use_sysroot=false'
+export GN_DEFINES=$GN_DEFINES' enable_incremental_javac=true disable_incremental_isolated_processes=true'
 echo "GN_DEFINES:"$GN_DEFINES
 
-# for build tools. e.g. layout tests
-#export CHROMIUM_OUT_DIR=out_android
-export PATH=$PATH:/home/dshwang/chromium/src/third_party/android_tools/ndk/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin
 gn gen out_android/Release "--args=is_debug=false $GN_DEFINES"
 gn gen out_android/Debug "--args=is_debug=true $GN_DEFINES"
 ```
