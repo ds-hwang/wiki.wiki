@@ -134,6 +134,89 @@ ja-ipafonts-003.03-r1: >>>  '/build/daisy_spring/tmp/portage/logs/media-fonts:ja
 ```
 chroot $ ./setup_board --board=${BOARD} --force
 ```
+
+### Mount error (device "/proc/7318/fd/3" busy)
+* You might got
+```
+plain floppy: device "/proc/7318/fd/3" busy (Resource temporarily unavailable):
+Cannot initialize 'S:'
+Bad target s:/ldlinux.sys
+syslinux: failed to create ldlinux.sys
+ERROR   : Wed Mar 16 04:11:50 EET 2016
+ERROR   :  PGID  PPID   PID     ELAPSED     TIME %CPU COMMAND
+ERROR   :     9     6     9    06:31:41 00:00:00  0.0 -bash
+ERROR   :  8151     9  8151       09:38 00:00:00  0.0  \_ /bin/bash ./build_image --board=glados --noenable_rootfs_verification test
+ERROR   :  8151  8151  4684       00:14 00:00:00  0.7      \_ /bin/bash /mnt/host/source/src/scripts/bin/cros_make_image_bootable /mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1 chromiumos_test_image.bin --force_developer_mode
+ERROR   :  8151  4684  7114       00:00 00:00:00  0.0          \_ /bin/bash /mnt/host/source/src/scripts/update_bootloaders.sh --arch=amd64 --to=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/chromiumos_test_image.bin --from=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir/boot --vmlinuz=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir/boot/vmlinuz --to_offset=127926272 --to_size=16777216 --kernel_partition='/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/vmlinuz.image' --install_syslinux
+ERROR   :  8151  7114  7326       00:00 00:00:00  0.0              \_ /bin/bash /mnt/host/source/src/scripts/update_bootloaders.sh --arch=amd64 --to=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/chromiumos_test_image.bin --from=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir/boot --vmlinuz=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir/boot/vmlinuz --to_offset=127926272 --to_size=16777216 --kernel_partition='/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/vmlinuz.image' --install_syslinux
+ERROR   :  8151  7326  7327       00:00 00:00:00  0.0                  \_ ps f -o pgid,ppid,pid,etime,cputime,%cpu,command
+ERROR   : Arguments of 7114:  '--arch=amd64' '--to=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/chromiumos_test_image.bin' '--from=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir/boot' '--vmlinuz=/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir/boot/vmlinuz' '--to_offset=127926272' '--to_size=16777216' '--kernel_partition='/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/vmlinuz.image'' '--install_syslinux'
+ERROR   : Backtrace:  (most recent call is last)
+ERROR   :  update_bootloaders.sh:195:main(), called: die_err_trap  
+ERROR   : 
+ERROR   : Command failed:
+ERROR   :   Command 'sudo syslinux -d /syslinux "${ESP_DEV}"' exited with nonzero code: 1
+umount: /tmp/esp.mrqXy6: not mounted
+WARNING : Initial unmount failed. Possibly crosbug.com/23443. Retrying
+umount: /tmp/esp.mrqXy6: not mounted
+INFO    : Unmounting image from /mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/stateful_dir and /mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/rootfs_dir
+Cleaning up /usr/local symlinks for /mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/stateful_dir/dev_image
+ERROR   : Wed Mar 16 04:11:56 EET 2016
+ERROR   :  PGID  PPID   PID     ELAPSED     TIME %CPU COMMAND
+ERROR   :     9     6     9    06:31:47 00:00:00  0.0 -bash
+ERROR   :  8151     9  8151       09:44 00:00:00  0.0  \_ /bin/bash ./build_image --board=glados --noenable_rootfs_verification test
+ERROR   :  8151  8151  4684       00:20 00:00:00  0.5      \_ /bin/bash /mnt/host/source/src/scripts/bin/cros_make_image_bootable /mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1 chromiumos_test_image.bin --force_developer_mode
+ERROR   :  8151  4684  7669       00:00 00:00:00  0.0          \_ /bin/bash /mnt/host/source/src/scripts/bin/cros_make_image_bootable /mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1 chromiumos_test_image.bin --force_developer_mode
+ERROR   :  8151  7669  7670       00:00 00:00:00  0.0              \_ ps f -o pgid,ppid,pid,etime,cputime,%cpu,command
+ERROR   : Arguments of 4684:  '/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1' 'chromiumos_test_image.bin' '--force_developer_mode'
+ERROR   : Backtrace:  (most recent call is last)
+ERROR   :  cros_make_image_bootable:427:main(), called: make_image_bootable '/mnt/host/source/src/build/images/glados/R51-8068.0.2016_03_16_0402-a1/chromiumos_test_image.bin' 
+ERROR   :  cros_make_image_bootable:1:make_image_bootable(), called: die 'cros_make_image_bootable failed.' 
+ERROR   : 
+ERROR   : Error was:
+ERROR   :   cros_make_image_bootable failed.
+```
+
+* It often happen if you mount your local chromium. I don't know why.
+* solution
+```
+scripts> git diff
+diff --git a/update_bootloaders.sh b/update_bootloaders.sh
+index c81dce7..0d850ea 100755
+--- a/update_bootloaders.sh
++++ b/update_bootloaders.sh
+@@ -140,6 +140,7 @@ else
+ fi
+ 
+ ESP_FS_DIR=$(mktemp -d /tmp/esp.XXXXXX)
++ESP_LOOP_COPY=$(mktemp /tmp/esp-loop-copy.XXXXXX)
+ cleanup() {
+   set +e
+   if ! safe_umount "${ESP_FS_DIR}"; then
+@@ -154,6 +155,7 @@ cleanup() {
+     sudo losetup -d  "${ESP_DEV}"
+   fi
+   rm -rf "${ESP_FS_DIR}"
++  rm -f "${ESP_LOOP_COPY}"
+ }
+ trap cleanup EXIT
+ sudo mount "${ESP_DEV}" "${ESP_FS_DIR}"
+@@ -192,7 +194,12 @@ if [[ "${FLAGS_arch}" = "x86" || "${FLAGS_arch}" = "amd64" ]]; then
+   # we cut over from rootfs booting (extlinux).
+   if [[ ${FLAGS_install_syslinux} -eq ${FLAGS_TRUE} ]]; then
+     safe_umount "${ESP_FS_DIR}"
+-    sudo syslinux -d /syslinux "${ESP_DEV}"
++    # We cannot syslinux ESP_DEV directly because of a race condition with udev,
++    # see http://crbug.com/508713
++    sudo dd if="${ESP_DEV}" of="${ESP_LOOP_COPY}" status=none
++    sudo syslinux -d /syslinux "${ESP_LOOP_COPY}"
++    sudo flock --wait 10 -x "${ESP_DEV}" \
++      dd if="${ESP_LOOP_COPY}" of="${ESP_DEV}" status=none
+     # mount again for cleanup to free resource gracefully
+     sudo mount -o ro "${ESP_DEV}" "${ESP_FS_DIR}"
+   fi
+```
+
 ### Enabling debugging features
 When we create a image, we pass the --noenable_rootfs_verification flag in order to disable the rootfs verification, but it enables automatically once we change chrome file or reboot CrOS.
 
