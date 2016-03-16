@@ -26,6 +26,13 @@
 # Ubuntu
 * Use dconf-editor
 * [ignore hosts](http://askubuntu.com/questions/435163/how-to-make-ubuntu-honor-ignore-hosts-proxy-settings-for-ipv6)
+* vi /etc/apt/apt.conf
+```
+Acquire::http::proxy "http://proxy/";
+Acquire::https::proxy "https://proxy/";
+Acquire::ftp::proxy "ftp://proxy/";
+Acquire::socks::proxy "socks://proxy/";
+```
 
 # chrome
 * use following command line
