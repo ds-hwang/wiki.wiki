@@ -146,7 +146,38 @@ __libc_start_main
  * GpuVideoDecoder::Initialize() checks the profiles
 
 
-# Frame delivery
+# Software decode on GpuMemoryBufferVideoFramePool
+* enqueue in media thread
+```
+#1 0x7f085703c14c media::VideoRendererAlgorithm::EnqueueFrame()
+#2 0x7f085705eba5 media::VideoRendererImpl::AddReadyFrame_Locked()
+#3 0x7f085705e967 media::VideoRendererImpl::FrameReady()
+#4 0x7f085705f0b8 base::internal::Invoker<base::IndexSequence<0ul, 1ul, 2ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::VideoRendererImpl::*)(unsigned int, media::DecoderStream<(media::DemuxerStream::Type)2>::Status, scoped_refptr<media::VideoFrame> const&)>, void (media::VideoRendererImpl*, unsigned int, media::DecoderStream<(media::DemuxerStream::Type)2>::Status, scoped_refptr<media::VideoFrame> const&), base::WeakPtr<media::VideoRendererImpl>, unsigned int&, media::DecoderStream<(media::DemuxerStream::Type)2>::Status&>, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (media::VideoRendererImpl::*)(unsigned int, media::DecoderStream<(media::DemuxerStream::Type)2>::Status, scoped_refptr<media::VideoFrame> const&)> >, void (scoped_refptr<media::VideoFrame> const&)>::Run(base::internal::BindStateBase*, scoped_refptr<media::VideoFrame> const&)
+#5 0x7f0857061afb media::GpuMemoryBufferVideoFramePool::PoolImpl::BindAndCreateMailboxesHardwareFrameResources()
+#6 0x7f0857063370 base::internal::Invoker<base::IndexSequence<0ul, 1ul, 2ul, 3ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)(scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&)>, void (media::GpuMemoryBufferVideoFramePool::PoolImpl*, scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&), media::GpuMemoryBufferVideoFramePool::PoolImpl*, scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*&, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&>, base::internal::InvokeHelper<false, void, base::internal::RunnableAdapter<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)(scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&)> >, void ()>::Run(base::internal::BindStateBase*)
+#7 0x7f085ad777ec base::debug::TaskAnnotator::RunTask()
+```
+
+* CC get the frame
+```
+#1 0x7fd964f52c77 media::VideoRendererAlgorithm::Render()
+#2 0x7fd964f764cb media::VideoRendererImpl::Render()
+#3 0x7fd964f76f71 media::VideoRendererImpl::Render()
+#4 0x7fd95ea02cb5 media::VideoFrameCompositor::CallRender()
+#5 0x7fd95ea02e15 media::VideoFrameCompositor::UpdateCurrentFrame()
+#6 0x7fd964104fa5 cc::VideoFrameProviderClientImpl::OnBeginFrame()
+#7 0x7fd9641c5c9c cc::LayerTreeHostImpl::WillBeginImplFrame()
+#8 0x7fd9641f410f cc::ProxyImpl::WillBeginImplFrame()
+#9 0x7fd964186b15 cc::Scheduler::BeginImplFrame()
+#10 0x7fd9641861d6 cc::Scheduler::BeginImplFrameWithDeadline()
+#11 0x7fd96418371c cc::Scheduler::BeginRetroFrame()
+#12 0x7fd9640da5ac base::internal::Invoker<base::IndexSequence<0ul>, base::internal::BindState<base::internal::RunnableAdapter<void (cc::ScrollbarAnimationController::*)()>, void (cc::ScrollbarAnimationController*), base::WeakPtr<cc::ScrollbarAnimationController> >, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (cc::ScrollbarAnimationController::*)()> >, void ()>::Run(base::internal::BindStateBase*)
+#13 0x7fd9640da5ac base::internal::Invoker<base::IndexSequence<0ul>, base::internal::BindState<base::internal::RunnableAdapter<void (cc::ScrollbarAnimationController::*)()>, void (cc::ScrollbarAnimationController*), base::WeakPtr<cc::ScrollbarAnimationController> >, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (cc::ScrollbarAnimationController::*)()> >, void ()>::Run(base::internal::BindStateBase*)
+#14 0x7fd968c907ec base::debug::TaskAnnotator::RunTask()
+
+```
+
+# GPU Frame delivery
 ```
 // decode on video thread
 media::GpuVideoDecoder::Decode()
