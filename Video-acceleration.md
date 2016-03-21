@@ -147,6 +147,59 @@ __libc_start_main
 
 
 # Software decode on GpuMemoryBufferVideoFramePool
+* cc kick media thread
+```
+see media::VideoRendererImpl::Render(), which trigger media::AudioRendererImpl::AttemptRead()
+```
+
+* request to decode in media thread
+```
+#1 0x7ff13f997187 media::DecoderStream<>::Read()
+#2 0x7ff13f9e2df0 media::AudioRendererImpl::AttemptRead_Locked()
+#3 0x7ff13f9e451e media::AudioRendererImpl::AttemptRead()
+#4 0x7ff13f999cbc base::internal::Invoker<base::IndexSequence<0ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)()>, void (media::DecoderStream<(media::DemuxerStream::Type)1>*), base::WeakPtr<media::DecoderStream<(media::DemuxerStream::Type)1> > >, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)()> >, void ()>::Run(base::internal::BindStateBase*)
+#5 0x7ff1437077ec base::debug::TaskAnnotator::RunTask()
+```
+
+* ffmpeg decode in media thread
+```
+#1 0x7f1dc9aa5f56 media::FFmpegVideoDecoder::Decode()
+#2 0x7f1dc9a3955e media::DecoderStream<>::Decode()
+#3 0x7f1dc9a3a304 media::DecoderStream<>::OnBufferReady()
+#4 0x7f1dc9a3df6b base::internal::Invoker<base::IndexSequence<0ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)(media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&)>, void (media::DecoderStream<(media::DemuxerStream::Type)1>*, media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&), base::WeakPtr<media::DecoderStream<(media::DemuxerStream::Type)1> > >, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)(media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&)> >, void (media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&)>::Run(base::internal::BindStateBase*, media::DemuxerStream::Status&&, scoped_refptr<media::DecoderBuffer> const&)
+#5 0x7f1dc9a34037 base::internal::Invoker<base::IndexSequence<0ul, 1ul>, base::internal::BindState<base::Callback<void (media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&), (base::internal::CopyMode)1>, void (media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&), media::DemuxerStream::Status&, scoped_refptr<media::DecoderBuffer> const&>, base::internal::InvokeHelper<false, void, base::Callback<void (media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&), (base::internal::CopyMode)1> >, void ()>::Run(base::internal::BindStateBase*)
+#6 0x7f1dcd7ab7ec base::debug::TaskAnnotator::RunTask()
+
+```
+
+* request to copy decoded frame on GMB in media thread
+```
+#1 0x7f9075c48030 media::GpuMemoryBufferVideoFramePool::PoolImpl::CreateHardwareFrame()
+#2 0x7f9075c4b3b8 media::GpuMemoryBufferVideoFramePool::MaybeCreateHardwareFrame()
+#3 0x7f9075c46491 media::VideoRendererImpl::FrameReadyForCopyingToGpuMemoryBuffers()
+#4 0x7f9075bf1ecb base::internal::Invoker<base::IndexSequence<0ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)(media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&)>, void (media::DecoderStream<(media::DemuxerStream::Type)1>*, media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&), base::WeakPtr<media::DecoderStream<(media::DemuxerStream::Type)1> > >, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)(media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&)> >, void (media::DemuxerStream::Status, scoped_refptr<media::DecoderBuffer> const&)>::Run(base::internal::BindStateBase*, media::DemuxerStream::Status&&, scoped_refptr<media::DecoderBuffer> const&)
+#5 0x7f9075bf1b37 base::internal::Invoker<base::IndexSequence<0ul, 1ul>, base::internal::BindState<base::Callback<void (media::DecoderStream<(media::DemuxerStream::Type)1>::Status, scoped_refptr<media::AudioBuffer> const&), (base::internal::CopyMode)1>, void (media::DecoderStream<(media::DemuxerStream::Type)1>::Status, scoped_refptr<media::AudioBuffer> const&), media::DecoderStream<(media::DemuxerStream::Type)1>::Status, scoped_refptr<media::AudioBuffer>&>, base::internal::InvokeHelper<false, void, base::Callback<void (media::DecoderStream<(media::DemuxerStream::Type)1>::Status, scoped_refptr<media::AudioBuffer> const&), (base::internal::CopyMode)1> >, void ()>::Run(base::internal::BindStateBase*)
+#6 0x7f90799607ec base::debug::TaskAnnotator::RunTask()
+```
+
+* worker thread copy frame on GMB
+```
+#1 0x7fcb2bf378ba media::GpuMemoryBufferVideoFramePool::PoolImpl::CopyVideoFrameToGpuMemoryBuffers()
+#2 0x7fcb2bf3a570 base::internal::Invoker<base::IndexSequence<0ul, 1ul, 2ul, 3ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)(scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&)>, void (media::GpuMemoryBufferVideoFramePool::PoolImpl*, scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&), media::GpuMemoryBufferVideoFramePool::PoolImpl*, scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*&, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&>, base::internal::InvokeHelper<false, void, base::internal::RunnableAdapter<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)(scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&)> >, void ()>::Run(base::internal::BindStateBase*)
+#3 0x7fcb2ddd016b content::RasterWorkerPool::ClosureTask::RunOnWorkerThread()
+#4 0x7fcb2ddcffaf content::RasterWorkerPool::RunTaskInCategoryWithLockAcquired()
+#5 0x7fcb2ddceedc content::RasterWorkerPool::Run()
+
+#1 0x7fcb2bf382bd media::GpuMemoryBufferVideoFramePool::PoolImpl::OnCopiesDone() -> BindAndCreateMailboxesHardwareFrameResources()
+#2 0x7fcb2bf3a570 base::internal::Invoker<base::IndexSequence<0ul, 1ul, 2ul, 3ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)(scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&)>, void (media::GpuMemoryBufferVideoFramePool::PoolImpl*, scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&), media::GpuMemoryBufferVideoFramePool::PoolImpl*, scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*&, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&>, base::internal::InvokeHelper<false, void, base::internal::RunnableAdapter<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)(scoped_refptr<media::VideoFrame> const&, media::GpuMemoryBufferVideoFramePool::PoolImpl::FrameResources*, base::Callback<void (scoped_refptr<media::VideoFrame> const&), (base::internal::CopyMode)1> const&)> >, void ()>::Run(base::internal::BindStateBase*)
+#3 0x7fcb2fc46427 (anonymous namespace)::BarrierInfo::Run()
+#4 0x7fcb2bf3902f media::(anonymous namespace)::CopyRowsToI420Buffer()
+#5 0x7fcb2bf3a5e0 base::internal::Invoker<base::IndexSequence<0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul>, base::internal::BindState<base::internal::RunnableAdapter<void (*)(int, int, int, unsigned char const*, int, unsigned char*, int, base::Callback<void (), (base::internal::CopyMode)1> const&)>, void (int, int, int, unsigned char const*, int, unsigned char*, int, base::Callback<void (), (base::internal::CopyMode)1> const&), int&, int const&, int const&, unsigned char*, int, unsigned char*, int, base::Callback<void (), (base::internal::CopyMode)1> const&>, base::internal::InvokeHelper<false, void, base::internal::RunnableAdapter<void (*)(int, int, int, unsigned char const*, int, unsigned char*, int, base::Callback<void (), (base::internal::CopyMode)1> const&)> >, void ()>::Run(base::internal::BindStateBase*)
+#6 0x7fcb2ddd016b content::RasterWorkerPool::ClosureTask::RunOnWorkerThread()
+#7 0x7fcb2ddcffaf content::RasterWorkerPool::RunTaskInCategoryWithLockAcquired()
+#8 0x7fcb2ddceedc content::RasterWorkerPool::Run()
+```
+
 * enqueue in media thread
 ```
 #1 0x7f085703c14c media::VideoRendererAlgorithm::EnqueueFrame()
@@ -163,7 +216,7 @@ __libc_start_main
 #1 0x7fd964f52c77 media::VideoRendererAlgorithm::Render()
 #2 0x7fd964f764cb media::VideoRendererImpl::Render()
 #3 0x7fd964f76f71 media::VideoRendererImpl::Render()
-#4 0x7fd95ea02cb5 media::VideoFrameCompositor::CallRender()
+#4 0x7fd95ea02cb5 media::VideoFrameCompositor::CallRender() -> VideoFrameCompositor::ProcessNewFrame()
 #5 0x7fd95ea02e15 media::VideoFrameCompositor::UpdateCurrentFrame()
 #6 0x7fd964104fa5 cc::VideoFrameProviderClientImpl::OnBeginFrame()
 #7 0x7fd9641c5c9c cc::LayerTreeHostImpl::WillBeginImplFrame()
