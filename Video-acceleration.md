@@ -149,14 +149,14 @@ __libc_start_main
 # Software decode on GpuMemoryBufferVideoFramePool
 * cc kick media thread
 ```
-see media::VideoRendererImpl::Render(), which trigger media::AudioRendererImpl::AttemptRead()
+see media::VideoRendererImpl::Render(), which trigger media::VideoRendererImpl::AttemptRead()
 ```
 
 * request to decode in media thread
 ```
-#1 0x7ff13f997187 media::DecoderStream<>::Read()
-#2 0x7ff13f9e2df0 media::AudioRendererImpl::AttemptRead_Locked()
-#3 0x7ff13f9e451e media::AudioRendererImpl::AttemptRead()
+#1 0x7fdb4a66c987 media::DecoderStream<>::Read()
+#2 0x7fdb4a6c5a8d media::VideoRendererImpl::AttemptRead_Locked()
+#3 0x7fdb4a6c7098 media::VideoRendererImpl::AttemptRead()
 #4 0x7ff13f999cbc base::internal::Invoker<base::IndexSequence<0ul>, base::internal::BindState<base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)()>, void (media::DecoderStream<(media::DemuxerStream::Type)1>*), base::WeakPtr<media::DecoderStream<(media::DemuxerStream::Type)1> > >, base::internal::InvokeHelper<true, void, base::internal::RunnableAdapter<void (media::DecoderStream<(media::DemuxerStream::Type)1>::*)()> >, void ()>::Run(base::internal::BindStateBase*)
 #5 0x7ff1437077ec base::debug::TaskAnnotator::RunTask()
 ```
