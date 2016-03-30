@@ -230,6 +230,55 @@ see media::VideoRendererImpl::Render(), which trigger media::VideoRendererImpl::
 
 ```
 
+## VideoFrame creation
+* FFmpeg: mp4, ogg
+```
+#1 0x7f878a6eddbe media::VideoFramePool::PoolImpl::CreateFrame()
+#2 0x7f878a6ee379 media::VideoFramePool::CreateFrame()
+#3 0x7f87888c7fd6 media::FFmpegVideoDecoder::GetVideoBuffer()
+#4 0x7f87824907d2 ff_get_buffer
+#5 0x7f87824a4d1c ff_thread_decode_frame
+#6 0x7f8782492e17 avcodec_decode_video2
+#7 0x7f87888c8bf1 media::FFmpegVideoDecoder::FFmpegDecode()
+#8 0x7f87888c89e3 media::FFmpegVideoDecoder::Decode()
+#9 0x7f878885b5ae media::DecoderStream<>::Decode()
+#10 0x7f878885c354 media::DecoderStream<>::OnBufferReady()
+...
+```
+
+* VPX: vp8
+```
+#1 0x7f878a6eddbe media::VideoFramePool::PoolImpl::CreateFrame()
+#2 0x7f878a6ee379 media::VideoFramePool::CreateFrame()
+#3 0x7f87888cc349 media::VpxVideoDecoder::CopyVpxImageToVideoFrame()
+#4 0x7f87888cadbb media::VpxVideoDecoder::VpxDecode()
+#5 0x7f87888caa5b media::VpxVideoDecoder::DecodeBuffer()
+#6 0x7f87888cb62d media::VpxVideoDecoder::Decode()
+#7 0x7f878885b5ae media::DecoderStream<>::Decode()
+#8 0x7f878885c354 media::DecoderStream<>::OnBufferReady()
+...
+``` 
+
+* VPX: vp9
+```
+#6 0x7f3a3f149bb2 media::VpxVideoDecoder::MemoryPool::GetVP9FrameBuffer()
+#7 0x7f3a3f279b6b vpx_realloc_frame_buffer
+#8 0x7f3a3f264ece setup_frame_size
+#9 0x7f3a3f261ab0 vp9_decode_frame
+#10 0x7f3a3f26c2f7 vp9_receive_compressed_data
+#11 0x7f3a3f271f76 frame_worker_hook
+#12 0x7f3a3f27a7d7 execute
+#13 0x7f3a3f271e66 decode_one
+#14 0x7f3a3f270957 decoder_decode
+#15 0x7f3a3f2722c8 vpx_codec_decode
+#16 0x7f3a3f14ad79 media::VpxVideoDecoder::VpxDecode()
+#17 0x7f3a3f14aa9b media::VpxVideoDecoder::DecodeBuffer()
+#18 0x7f3a3f14b66d media::VpxVideoDecoder::Decode()
+#19 0x7f3a3f0db5ae media::DecoderStream<>::Decode()
+#20 0x7f3a3f0dc354 media::DecoderStream<>::OnBufferReady()
+...
+```
+
 # GPU Frame delivery
 ```
 // decode on video thread
