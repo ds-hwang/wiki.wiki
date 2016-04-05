@@ -19,7 +19,7 @@
 |**mp4** (H.264)|libva (GPU)|libva (GPU)|libva (GPU)|
 |**vp8**|libvpx|libva (GPU)|libva (GPU)|
 |**vp9** (Youtube default)|libvpx|libvpx|hybrid video driver (GPU)|
-|**ogg** (for Mac)|ffmpeg|ffmpeg|ffmpeg|
+|**ogg**|ffmpeg|ffmpeg|ffmpeg|
 
 
 # Initialization
