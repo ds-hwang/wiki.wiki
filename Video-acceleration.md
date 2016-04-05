@@ -13,6 +13,15 @@
  * i.e. RendererMediaPlayerManager::OnMediaMetadataChanged() -> WebMediaPlayerAndroid::OnMediaMetadataChanged()
 
 
+# Intel ChromeOS status
+| | <Gen7.5 (HSW) | Gen8 (BDW, BSW) | >Gen9 (SKL)|
+|---|---|---|---|
+|**mp4** (H.264)|libva (GPU)|libva (GPU)|libva (GPU)|
+|**vp8**|libvpx|libva (GPU)|libva (GPU)|
+|**vp9** (Youtube default)|libvpx|libvpx|hybrid video driver (GPU)|
+|**ogg** (for Mac)|ffmpeg|ffmpeg|ffmpeg|
+
+
 # Initialization
 * Intel gpu uses libva, so you need to install libva-intel*
 
