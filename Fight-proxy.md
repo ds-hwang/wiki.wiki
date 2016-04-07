@@ -34,7 +34,26 @@ Acquire::ftp::proxy "ftp://proxy/";
 Acquire::socks::proxy "socks://proxy/";
 ```
 
-# chrome
+# chromium
+## depot-tools
+* issue
+```
+> git cl upload fails with following error.
+third_party.httplib2.ServerNotFoundError: Unable to find the server at accounts.google.com
+```
+
+* solution
+```
+> cd <chromium>/depot_tools
+change third_party/httplib2/__init__.py file
+     def __init__(self, proxy_type, proxy_host, proxy_port,
+-                 proxy_rdns=None, proxy_user=None, proxy_pass=None):
++                 proxy_rdns=True, proxy_user=None, proxy_pass=None):
+```
+
+* [tracking bug](https://code.google.com/p/googleappengine/issues/detail?id=9533#c4)
+
+## chrome
 * use following command line
 ```
 --proxy-pac-url=http://autoproxy.***.com
