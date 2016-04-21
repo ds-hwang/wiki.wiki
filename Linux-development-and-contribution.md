@@ -1,3 +1,40 @@
+# How to send patch
+* Create patch or patches `git format-patch HEAD^`
+* Send the patch
+```
+git send-email --smtp-server=smtp.intel.com --to=intel-gfx@lists.freedesktop.org 0001-libdrm-fourcc-Add-formats-R8-RG88-GR88.patch
+```
+
+* if more patches. Be sure you only have your new patches present in the folder
+```
+git send-email --smtp-server=smtp.intel.com --to=dri-devel@lists.freedesktop.org --cc=intel-gfx@lists.freedesktop.org *.patch
+```
+
+* If you need to add new versions make sure to do this
+```
+git format-patch HEAD^
+git format-patch -v2 HEAD^ (depending on version)
+git format-patch -v3 HEAD^
+```
+
+* In `~/.gitconfig`, edit and add the below, replace with your own credentials:
+```
+[user]
+	email = dongseong.hwang@intel.com
+	name = Dongseong Hwang 
+[sendemail]
+         from="Dongseong Hwang <dongseong.hwang@intel.com>"
+         chainreplyto = false
+         smtpserver = smtp.intel.com
+         smtpserverport = 25
+         envelopesender = dongseong.hwang@intel.com
+```
+
+## Reference
+* [Submitting Patches](https://www.kernel.org/doc/Documentation/SubmittingPatches)
+* [email clients](https://www.kernel.org/doc/Documentation/email-clients.txt)
+* [git-tip-of-week-patches-by-email](http://alblue.bandlem.com/2011/12/git-tip-of-week-patches-by-email.html)
+
 # rapid linux kernel development using KVM
 ## Get source
 * `git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`
