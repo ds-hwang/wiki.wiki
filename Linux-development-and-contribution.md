@@ -1,7 +1,8 @@
-# Get source
+# rapid linux kernel development using KVM
+## Get source
 * `git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`
 
-# Build linux
+## Build linux
 * clean current tree
  * `make clean`: Delete most generated files
  * `make mrproper`: Delete the current configuration, and all generated files
@@ -24,7 +25,7 @@
  * ```make -j80 modules```
  * ```make bzImage```
 
-# Install and uninstall kernel
+## Install and uninstall kernel
 * Install kernel
  * ```sudo make O=/d/workspace/linux/build modules_install install```
 
@@ -38,8 +39,8 @@ sudo rm -f /boot/System.map-kernel_version*
 sudo update-grub
 ```
 
-# Create initramfs
-## simplest image
+## Create initramfs
+### simplest image
 * It's copied from [Building initrds](https://blog.nelhage.com/2013/12/lightweight-linux-kernel-development-with-kvm/)
 * make initrd image
 ```
@@ -60,7 +61,7 @@ $ ( cd initrd/ && find . | cpio -o -H newc ) | gzip > initrd.gz
 * run
  * `kvm -kernel arch/x86/boot/bzImage -initrd initrd.gz -append "console=ttyS0" -nographic`
 
-## busybox image
+### busybox image
 * Run [initramfs image maker](https://github.com/ds-hwang/initramfs-image-maker)
 * run `kvm -kernel arch/x86/boot/bzImage -initrd ../work/initramfs.igz`
 
