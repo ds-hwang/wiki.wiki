@@ -6,3 +6,8 @@
 
 ## Android
 * `adb shell dumpsys meminfo`
+
+## C/C++ code prettier
+```
+/usr/lib/llvm-3.7/bin/clang-format -style=file -i <file>
+```
