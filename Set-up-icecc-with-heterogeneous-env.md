@@ -33,7 +33,7 @@ export ICECC_VERSION=</where/your/env/perhaps gcc48>.tar.gz,$ICECCPATH/arm-linux
 ```
 
 # Set up clang for chromium linux
-* Make clang env: ```> /usr/lib/icecc/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /home/dshwang/thirdparty/icecream/compilerwrapper/compilerwrapper```
+* Make clang env: ```> /home/dshwang/thirdparty/icecream/install/bin/icecc-create-env --clang /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang /home/dshwang/thirdparty/icecream/compilerwrapper/compilerwrapper```
 * export env before compiling.
 ```
 export ICECC_VERSION=$ICECCPATH/clang.tar.gz
