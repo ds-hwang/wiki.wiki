@@ -342,6 +342,41 @@ In file included from /home/dshwang/chromium/src/third_party/llvm-build/Release+
 > vi src/third_party/llvm-build/Release+Asserts/lib/clang/3.8.0/include/x86intrin.h
 remove #include <ia32intrin.h>
 ```
+
+## error: unknown type name '__m128i' due to gcc
+* problem: missing very basic intrinsic such as '__m128i' and '__m128d'
+```
+In file included from ../../base/message_loop/message_pump_libevent.cc:5:
+In file included from ../../base/message_loop/message_pump_libevent.h:11:
+In file included from ../../base/observer_list.h:10:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/5.2.1/../../../../include/c++/5.2.1/algorithm:62:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/5.2.1/../../../../include/c++/5.2.1/bits/stl_algo.h:66:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/5.2.1/../../../../include/c++/5.2.1/random:50:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/5.2.1/../../../../include/x86_64-linux-gnu/c++/5.2.1/bits/opt_random.h:33:
+In file included from /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/x86intrin.h:29:
+In file included from /home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/immintrin.h:41:
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/avxintrin.h:780:48: error: use of undeclared identifier '__v2df'
+  return (__m128d)__builtin_ia32_vpermilvarpd((__v2df)__a, (__v2di)__c);
+                                               ^
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/avxintrin.h:819:51: error: use of undeclared identifier '__v4df'
+  return (__m256d)__builtin_ia32_vpermilvarpd256((__v4df)__a, (__v4di)__c);
+                                                  ^
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/avxintrin.h:872:31: error: unknown type name '__m128i'; did you mean '__m128'?
+_mm_permutevar_ps(__m128 __a, __m128i __c)
+                              ^
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/xmmintrin.h:31:15: note: '__m128' declared here
+typedef float __m128 __attribute__((__vector_size__(16)));
+              ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+```
+
+* solution
+```
+> vi src/third_party/llvm-build/Release+Asserts/lib/clang/3.9.0/include/xmmintrin.h
+- #if defined(__SSE2__) && !__building_module(_Builtin_intrinsics)
++ #if defined(__SSE2__)
+```
+
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
 * [rakuco's script](https://gist.github.com/rakuco/96164b42db3e4600d384)
