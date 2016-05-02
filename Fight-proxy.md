@@ -73,3 +73,7 @@ Port: 1080
 Type: Socks5
 UseProxyFor: IRC Server Only
 ```
+
+# Eclipse
+## PyDev
+* PyDev interactive console requires "127.0.0.1" in no_proxy
