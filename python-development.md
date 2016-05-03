@@ -10,6 +10,13 @@
 /usr/share/doc/python2.7/examples/Tools/scripts/reindent.py <file>
 ```
 
+# SciPy
+* [Install](http://www.scipy.org/install.html)
+* [Scipy Lecture Notes](http://www.scipy-lectures.org/)
+* [Github](https://github.com/scipy/scipy)
+* [Docs](http://docs.scipy.org/doc/)
+* [SciPy Tutorial](https://docs.scipy.org/doc/scipy/reference/tutorial/index.html)
+
 # command
 ## os
 ```
@@ -18,5 +25,4 @@ os.chdir("/d/workspace/practice/machine_learning/deep_learning_udacity/playgroun
 os.getcwd()
 os.environ['PYTHONPATH'].split(os.pathsep)
 ```
-
 
