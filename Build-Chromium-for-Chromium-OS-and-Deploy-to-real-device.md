@@ -278,6 +278,13 @@ chroot $ ~/trunk/src/scripts/update_kernel.sh --remote 10.10.15.214
 chroot $ cros_workon stop --board=amd64-generic sys-kernel/chromeos-kernel-3_14
 ```
 
+### tests
+* [autotest](http://www.chromium.org/chromium-os/testing/test-code-labs/autotest-client-tests)
+```
+$ emerge-amd64-generic autotest
+$ test_that 10.237.68.57 graphics_Gbm
+```
+
 ## Deploy
 ### Booting and getting to a command prompt
 * Plug the USB stick into the machine and reboot.
