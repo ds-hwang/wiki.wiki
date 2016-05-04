@@ -16,6 +16,7 @@
 * [Github](https://github.com/scipy/scipy)
 * [Docs](http://docs.scipy.org/doc/)
 * [SciPy Tutorial](https://docs.scipy.org/doc/scipy/reference/tutorial/index.html)
+* [Numpy for Matlab users](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html)
 
 # command
 ## os
