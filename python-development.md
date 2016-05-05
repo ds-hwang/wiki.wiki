@@ -33,7 +33,7 @@ pip install notebook --upgrade
 * [Docs](http://docs.scipy.org/doc/)
 * [SciPy Tutorial](https://docs.scipy.org/doc/scipy/reference/tutorial/index.html)
 * [Numpy for Matlab users](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html)
-* [SciPy 2015 Scikit-learn Tutorial](https://github.com/amueller/scipy_2015_sklearn_tutorial)
+* [SciPy 2015 Scikit-learn Tutorial](https://github.com/amueller/scipy_2015_sklearn_tutorial): It's the best tutorial among what I've seen.
 
 # command
 ## os
