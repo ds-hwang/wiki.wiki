@@ -19,12 +19,20 @@ vi ~/.local/share/applications/liclipse.desktop
 ```
 
 # SciPy
+## install
+```
+pip install ipython
+pip install notebook --upgrade
+```
+
+## referece
 * [Install](http://www.scipy.org/install.html)
 * [Scipy Lecture Notes](http://www.scipy-lectures.org/)
 * [Github](https://github.com/scipy/scipy)
 * [Docs](http://docs.scipy.org/doc/)
 * [SciPy Tutorial](https://docs.scipy.org/doc/scipy/reference/tutorial/index.html)
 * [Numpy for Matlab users](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html)
+* [SciPy 2015 Scikit-learn Tutorial](https://github.com/amueller/scipy_2015_sklearn_tutorial)
 
 # command
 ## os
