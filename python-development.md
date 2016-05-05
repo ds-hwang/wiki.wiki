@@ -5,6 +5,14 @@
 * PyDev interactive console requires "127.0.0.1" in no_proxy
 * Add sub directory to PYTHONPATH on the project properties.
 
+## eclipse window manager issue
+* Don't use GTK3
+```
+vi ~/.local/share/applications/liclipse.desktop
+-- Exec=/home/dshwang/workspace/eclipses/liclipse/LiClipse
+++ Exec=env SWT_GTK3=0 /home/dshwang/workspace/eclipses/liclipse/LiClipse
+```
+
 # auto indent
 ```
 /usr/share/doc/python2.7/examples/Tools/scripts/reindent.py <file>
