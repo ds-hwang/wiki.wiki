@@ -72,6 +72,9 @@ chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test [--d
  * out_amd64-generic ~13G: `~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic`
  * debug symbols ~2G: `~/chromiumos/chroot/build/amd64-generic/usr/lib/debug/opt/google/chrome`
 
+* Image is baked in `~/dshwang/chromiumos/src/build/images`
+ * need to remove old images sometime
+
 ### Option l: check if the image is good
 ```
 # query latest image. absolute path is /mnt/host/source/src/build/images/..
