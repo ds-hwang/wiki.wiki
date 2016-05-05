@@ -21,6 +21,7 @@ vi ~/.local/share/applications/liclipse.desktop
 # SciPy
 ## install
 ```
+sudo apt-get install python-numpy python-scipy python-matplotlib python-pandas python-sympy python-nose
 pip install ipython
 pip install notebook --upgrade
 ```
