@@ -72,6 +72,11 @@ change third_party/httplib2/__init__.py file
 * use intel ssl certification.
  * [certutil](http://superuser.com/a/598608)
 
+## gsutil
+* run `depot_tools/gsutil.py config`
+* NOTE: When prompted for a project ID, enter 134157665460 as your project ID (this is the Chrome OS project ID).
+* [Have you setup gsutil yet?](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser#TOC-Run-cros-chrome-sdk-)
+
 # Intel google apps
 * For some reason, 10.237.68.* ip is needed to initialize chrome account.
 
