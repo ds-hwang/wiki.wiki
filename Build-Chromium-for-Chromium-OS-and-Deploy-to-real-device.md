@@ -546,7 +546,8 @@ Send me at dongseong.hwang(at)intel.com if you know a better way.
 # Reference
 * [Chromium OS Developer Guide](http://www.chromium.org/chromium-os/developer-guide)
 * [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
-* [Debugging tips](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
+* [ChromeOS Debugging tips](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
+* [Kernel Crash Logs in Chromium OS](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/ramoops-in-chromium-os)
 * [ChromeOS by Triplett](https://events.linuxfoundation.org/sites/events/files/slides/chrome.pdf)
 * https://www.chromium.org/chromium-os/poking-around-your-chrome-os-device
 * [Directory Structure](https://www.chromium.org/chromium-os/developer-guide/directory-structure)
