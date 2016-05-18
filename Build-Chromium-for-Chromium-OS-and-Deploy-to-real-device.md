@@ -524,6 +524,18 @@ libsystemd.so.0.10.2
 LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
 ```
 
+### Tips etc.
+* don't launch ui session at booting
+```
+$ cd /etc/init
+$ mv ui.conf ui-respawn.conf ~
+```
+
+* launch ui session without chrome
+```
+$ touch /var/run/disable_chrome_restart
+```
+
 ### Freq. commands
 * amd64-generic
 ```
