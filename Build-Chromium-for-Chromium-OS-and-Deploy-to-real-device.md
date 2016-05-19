@@ -387,7 +387,7 @@ NOTIMPLEMENTED();
 ```
 * Look at fd of browser
 ```
-ls /proc/`ps -ef | grep login-user | grep chrome | awk '{print $2}'`/fd -la
+ls `ps -ef | grep "chrome\/chrome " | awk '{print $2}' | sed "s/^/\/proc\//g" | sed "s/$/\/fd/g"` -la
 ```
 
 ### Run chrome
