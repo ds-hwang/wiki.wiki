@@ -20,10 +20,10 @@ vi ~/.local/share/applications/liclipse.desktop
 
 or
 
-``
+```
 > pip install reindent --user
 > reindent *.py
-``
+```
 
 # Docker
 * [Docker get start](https://docs.docker.com/linux/)
