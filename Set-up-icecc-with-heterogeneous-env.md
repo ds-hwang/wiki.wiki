@@ -377,6 +377,19 @@ fatal error: too many errors emitted, stopping now [-ferror-limit=]
 + #if defined(__SSE2__)
 ```
 
+# mwaitxintrin.h:42:25: error: cannot initialize a parameter of type 'void *'
+* problem
+```
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/3.9.0/include/mwaitxintrin.h:42:25: error: cannot initialize a parameter of type 'void *' with an lvalue of type 'unsigned int'
+  __builtin_ia32_mwaitx(__extensions, __hints, __clock);
+```
+
+* solution
+```
+in x86intrin.h
+remove '#include <mwaitxintrin.h>'
+```
+
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
 * [rakuco's script](https://gist.github.com/rakuco/96164b42db3e4600d384)
