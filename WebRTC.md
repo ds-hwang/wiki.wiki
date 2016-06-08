@@ -199,6 +199,34 @@ Create WebMediaPlayerMS
 #25 0x7f8da33ad2f8 ChromeMain
 ```
 
+# WebCam
+## Creation
+* GetDeviceNames: in media thread in broswer process
+```
+#1 0x7f1e68a02d18 media::VideoCaptureDeviceFactoryLinux::GetDeviceNames()
+#2 0x7f1e68a04ee0 media::VideoCaptureDeviceFactory::EnumerateDeviceNames()
+#3 0x7f1e6a9494b3 base::debug::TaskAnnotator::RunTask()
+```
+
+* GetDeviceSupportedFormats
+```
+#1 0x7f79558c6347 media::VideoCaptureDeviceFactoryLinux::GetDeviceSupportedFormats()
+#2 0x7f79553dd721 content::VideoCaptureManager::ConsolidateDevicesInfoOnDeviceThread()
+#3 0x7f79553e4530 RunnableAdapter<void (content::VideoCaptureManager::*)(ARG..)>::Run<..>(..)
+#4 0x7f79558c7fa1 media::VideoCaptureDeviceFactory::EnumerateDeviceNames()
+#5 0x7f1e6a9494b3 base::debug::TaskAnnotator::RunTask()
+```
+
+* Create VideoCaptureDevice
+```
+#1 0x7f79558c5958 media::VideoCaptureDeviceFactoryLinux::Create()
+#2 0x7f79553dfe1a content::VideoCaptureManager::DoStartDeviceCaptureOnDeviceThread()
+#3 0x7f79553e4860 RunnableAdapter<void (content::VideoCaptureManager::*)(ARG..)>::Run<..>(..)
+#4 0x7f7955161ac6 base::internal::ReturnAsParamAdapter<>()
+#5 0x7f795788ee43 base::(anonymous namespace)::PostTaskAndReplyRelay::Run()
+#6 0x7f795780c4b3 base::debug::TaskAnnotator::RunTask()
+```
+
 # gpu accl point
 * need huge change of VideoCaptureDeviceLinux
 * V4L2 support needed: http://elinux.org/images/4/4a/Video4Linux_Current_Status_and_Future_Work.pdf
