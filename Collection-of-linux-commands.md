@@ -10,7 +10,10 @@
 # Video converting
 * `avconv -i foo.mkv -strict experimental -y foo.mp4`
 
-
+## query video devices
+```
+v4l2-ctl --list-formats-ext -d 1
+```
 
 # C/C++ code prettier
 ```
