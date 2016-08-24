@@ -390,6 +390,25 @@ in x86intrin.h
 remove '#include <mwaitxintrin.h>'
 ```
 
+# undeclared identifier '__builtin_ia32_cvttss2si'
+* problem
+```
+/home/dshwang/chromium/src/third_party/llvm-build/Release+Asserts/bin/../lib/clang/4.0.0/include/xmmintrin.h:1353:10: error: use of undeclared identifier '__builtin_ia32_cvttss2si'; did you mean '__builtin_ia32_cvtss2si'?
+  return __builtin_ia32_cvttss2si((__v4sf)__a);
+         ^
+```
+
+* solution: no solution.... use the last working clang :(
+ * ask your boss to buy 48 core Xeon workstation...
+```
+> vi tools/clang/scripts/update.py
+-CLANG_REVISION = '278861'
++CLANG_REVISION = '274369'
+
+> python tools/clang/scripts/update.py
+```
+
+
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
 * [rakuco's script](https://gist.github.com/rakuco/96164b42db3e4600d384)
