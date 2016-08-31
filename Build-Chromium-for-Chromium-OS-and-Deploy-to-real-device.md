@@ -411,6 +411,14 @@ root # vi /etc/chrome_dev.conf
 root # restart ui
 ```
 
+* [provice api-key](https://www.chromium.org/developers/how-tos/api-keys)
+```
+root # vi /etc/chrome_dev.conf
+GOOGLE_API_KEY=your_api_key
+GOOGLE_DEFAULT_CLIENT_ID=your_client_id
+GOOGLE_DEFAULT_CLIENT_SECRET=your_client_secret
+```
+
 * remove rootfs verification
  * After failing to start ui repeatedly, sometimes rootfs is locked.
 ```
