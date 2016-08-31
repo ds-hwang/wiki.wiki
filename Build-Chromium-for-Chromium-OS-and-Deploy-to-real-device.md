@@ -411,7 +411,7 @@ root # vi /etc/chrome_dev.conf
 root # restart ui
 ```
 
-* [provice api-key](https://www.chromium.org/developers/how-tos/api-keys)
+* [provide api-key](https://www.chromium.org/developers/how-tos/api-keys)
 ```
 root # vi /etc/chrome_dev.conf
 GOOGLE_API_KEY=your_api_key
