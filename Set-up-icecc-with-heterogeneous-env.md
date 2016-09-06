@@ -155,6 +155,7 @@ ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ```
 
 # Set up gcc for cros simple
+* [Building Chromium for Chromium OS (simple chrome)](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser)
 * This configuration uses clang as host and x86_64-cros-linux-gnu as target.
 * So require both clang and cros gcc env setup above.
 * Make cros env: ``` > icecc-create-env --gcc /home/dshwang/chromium/.cros_cache/chrome-sdk/tarballs/amd64-generic+8772.0.0+target_toolchain/usr/x86_64-pc-linux-gnu/x86_64-cros-linux-gnu/gcc-bin/4.9.x/x86_64-cros-linux-gnu-gcc.real.elf /home/dshwang/chromium/.cros_cache/chrome-sdk/tarballs/amd64-generic+8772.0.0+target_toolchain/usr/x86_64-pc-linux-gnu/x86_64-cros-linux-gnu/gcc-bin/4.9.x/x86_64-cros-linux-gnu-g++.real.elf```
