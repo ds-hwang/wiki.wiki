@@ -154,6 +154,15 @@ export ICECC_CLANG_REMOTE_CPP=1
 ninja -C out_android/Release -j80 content_shell_apk chrome_public_apk
 ```
 
+# Set up gcc for cros simple
+* This configuration uses clang as host and x86_64-cros-linux-gnu as target.
+* So require both clang and cros gcc env setup above.
+* Make cros env: ``` > icecc-create-env --gcc /home/dshwang/chromium/.cros_cache/chrome-sdk/tarballs/amd64-generic+8772.0.0+target_toolchain/usr/x86_64-pc-linux-gnu/x86_64-cros-linux-gnu/gcc-bin/4.9.x/x86_64-cros-linux-gnu-gcc.real.elf /home/dshwang/chromium/.cros_cache/chrome-sdk/tarballs/amd64-generic+8772.0.0+target_toolchain/usr/x86_64-pc-linux-gnu/x86_64-cros-linux-gnu/gcc-bin/4.9.x/x86_64-cros-linux-gnu-g++.real.elf```
+* Edit ~/.bashrc
+```
+export export ICECC_VERSION=/home/dshwang/chromium/icecc/chromium-clang.tar.gz,/home/dshwang/chromium/icecc/x86_64-cros-linux-gnu.tar.gz=x86_64-cros-linux-gnu
+```
+
 # Use GN
 ## Linux
 ```
