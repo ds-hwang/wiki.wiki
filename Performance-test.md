@@ -8,6 +8,7 @@
  * however, currently, only googler can do it.
 * So all you can do is to use live sites
  * `tools/perf/run_benchmark smoothness.key_silk_cases --browser=release --use-live-sites --also-run-disabled-tests --extra-browser-args="--force-gpu-rasterization"`
+ * `tools/perf/run_benchmark smoothness.tough_texture_upload_cases --browser=release --use-live-sites --also-run-disabled-tests --story-filter=background_color_animation.html`
 
 ## perf test
 * [Browser Tests](http://www.chromium.org/developers/testing/browser-tests)
