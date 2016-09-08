@@ -254,7 +254,7 @@ chroot $ ninja -C c/Release chrome
  * don't forget `--nogoma`
  * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, amd64-generic doesn't work :(
 ```
-> cros chrome-sdk --board=amd64-generic --nogoma
+> cros chrome-sdk --board=amd64-generic --nogoma --clang --component
 ```
 
 ### Making changes to packages whose source code is checked into Chromium OS git repositories
