@@ -6,7 +6,7 @@
 * [[Chromium docs]]
 
 ## Blink
-
+* [Chromium Confessions: Passing Messages from Renderer to Browser in Chromium by example](https://chromiumconfessions.blogspot.com/2016/09/passing-messages-from-renderer-to.html)
 
 ## Android
 * [[Clank (a.k.a chrome for android) vs Android Webview based on Chromium vs Aura]]
