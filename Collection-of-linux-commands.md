@@ -15,7 +15,11 @@
 v4l2-ctl --list-formats-ext -d 1
 ```
 
-# C/C++ code prettier
+# For coding
+## C/C++ code prettier
 ```
 /usr/lib/llvm-3.7/bin/clang-format -style=file -i <file>
 ```
+
+## image diff
+* use [beyond compare](http://www.scootersoftware.com/download.php)
