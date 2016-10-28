@@ -58,6 +58,7 @@ chroot $ set_shared_user_password.sh
 ```
 # without this env, build system uses prebuilt chromium binary.
 chroot $ export CHROME_ORIGIN=LOCAL_SOURCE
+chroot $ cros_workon start --board=$BOARD chromeos-chrome
 
 # If you supply --nowithdebug, then NDEBUG will be defined and the debugging constructs will be removed.
 chroot $ ./build_packages --board=${BOARD} [--nowithdebug]
