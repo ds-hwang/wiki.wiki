@@ -71,6 +71,7 @@ WebRtcBrowserTest*
 * telemetry
 ```
 ./content/test/gpu/run_gpu_integration_test.py pixel --browser=android-chromium --test-filter OffscreenCanvasWebGLDefault
+./content/test/gpu/run_gpu_integration_test.py pixel --browser=android-content-shell --test-filter OffscreenCanvasWebGLDefault
 ```
 
 # ChromeOS test
