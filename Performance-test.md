@@ -62,10 +62,15 @@ PictureLayerTilingPerfTest.
 * load file:///[chromium]/src/tools/perf/results.html
 
 # Android test
+* unittest
 ```
 > build/android/test_runner.py gtest -s content_browsertests --gtest_filter
 WebRtcBrowserTest*
 > build/android/test_runner.py gtest -s gl_tests --verbose --release --gtest_filter *GLCopyTextureCHROMIUMTests*
+```
+* telemetry
+```
+./content/test/gpu/run_gpu_integration_test.py pixel --browser=android-chromium --test-filter OffscreenCanvasWebGLDefault
 ```
 
 # ChromeOS test
