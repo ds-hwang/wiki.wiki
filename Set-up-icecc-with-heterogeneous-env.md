@@ -426,6 +426,17 @@ remove '#include <mwaitxintrin.h>'
 > python tools/clang/scripts/update.py
 ```
 
+* I prevent chromium from updating clang :(
+```
+git remote update --prune
+git rebase origin/master
+git rebase-update
+export REV=`grep CLANG_REVISION tools/clang/scripts/update.py | head -1 | sed "s/'//g" | sed "s/CLANG_REVISION = //g"`
+export SUB_REV=`grep CLANG_SUB_REVISION tools/clang/scripts/update.py | head -1 | sed "s/CLANG_SUB_REVISION=//g"`
+echo $REV-$SUB_REV > third_party/llvm-build/cr_build_revision
+gclient sync
+```
+
 
 # Reference
 * [Using icecream in heterogeneous environments](https://github.com/icecc/icecream/#cross-compiling-for-multiple-targets-in-the-same-environment-using-icecream)
