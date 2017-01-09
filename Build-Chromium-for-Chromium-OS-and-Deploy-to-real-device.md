@@ -260,6 +260,7 @@ chroot $ ninja -C c/Release chrome
 
 ### Making changes to packages whose source code is checked into Chromium OS git repositories
 * I want to build kernel with https://chromium-review.googlesource.com/#/c/266900
+* reference [How to quickly test kernel modification](https://sites.google.com/a/chromium.org/dev/chromium-os/how-tos-and-troubleshooting/kernel-faq?pli=1#TOC-How-to-quickly-test-kernel-modifications-the-fast-way-)
 ```
 > cd src/third_party/kernel/v3.14/
 # apply the patch
