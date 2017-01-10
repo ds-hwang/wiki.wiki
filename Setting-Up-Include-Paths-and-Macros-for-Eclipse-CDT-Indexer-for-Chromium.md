@@ -3,7 +3,8 @@
 
 ## Build setting
 * Go to `C/C++ Build`
-* `Build command` is `/home/dshwang/chromium/depot_tools/ninja -C out/Debug -v -n`
+* In `Build directory`, click `Workspace` and choose `out/Debug`
+* `Build command` is `/home/dshwang/chromium/depot_tools/ninja -C ./ -v -n`
 * In `Behavior` tab, check `Enable parallel build`
 * `Build (Incremental build)` is `chrome`
 * Run build project!
