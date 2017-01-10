@@ -557,7 +557,7 @@ $ touch /var/run/disable_chrome_restart
 * amd64-generic
 ```
 sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/Release/ /opt/google/chrome/out/
-./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays
+./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic
 ```
 
 # Faster build hack
