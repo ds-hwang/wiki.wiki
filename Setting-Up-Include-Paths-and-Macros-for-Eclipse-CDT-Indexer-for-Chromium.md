@@ -10,7 +10,7 @@
 * Run build project!
 
 ## Parse Paths and Macros
-* Refer (Setting Up Include Paths and Macros for C/C++ Indexer)[http://www.eclipse.org/community/eclipse_newsletter/2013/october/article4.php]
+* Refer [Setting Up Include Paths and Macros for C/C++ Indexer](http://www.eclipse.org/community/eclipse_newsletter/2013/october/article4.php)
 * Go to `C/C++ General > Preprocessor Include Path, Macros etc.`
 * Click `Providers` tab, and click `CDT GCC Build Output Parser`
 * `Compiler command pattern` is `.*(clang)|(clang\+\+)`
