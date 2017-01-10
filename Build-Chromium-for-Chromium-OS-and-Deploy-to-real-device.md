@@ -557,13 +557,7 @@ $ touch /var/run/disable_chrome_restart
 * amd64-generic
 ```
 sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/Release/ /opt/google/chrome/out/
-./chrome --ozone-platform=gbm --ui-prioritize-in-gpu-process --use-gl=egl --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://browsertests.herokuapp.com/webgl/index.html
-```
-
-* daisy_spring
-```
-sshfs dshwang@10.237.72.162:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_daisy_spring /opt/google/chrome/out/
-./chrome --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://browsertests.herokuapp.com/webgl/index.html
+./chrome --ozone-platform=gbm --ui-prioritize-in-gpu-process --use-gl=egl --ozone-use-surfaceless --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays
 ```
 
 # Faster build hack
