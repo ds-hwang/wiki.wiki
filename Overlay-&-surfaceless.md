@@ -92,6 +92,17 @@ It's follow-up of [[Ozone egltest & GBM]]
 
 ## schedule PageFlip
 ```
+#1 0x7fe417310883 ui::HardwareDisplayPlaneManager::AssignOverlayPlanes()
+#2 0x7fe4172f2d0b ui::CrtcController::SchedulePageFlip()
+#3 0x7fe41730d6e7 ui::HardwareDisplayController::ActualSchedulePageFlip()
+#4 0x7fe4173073ff ui::DrmWindow::SchedulePageFlip()
+#5 0x7fe4172ff3ed ui::DrmThread::SchedulePageFlip()
+#6 0x7fe41d0b8738 base::debug::TaskAnnotator::RunTask()
+...
+#16 0x7fe4153795cd clone
+
+or
+
 #2 0x7fdcac9b19d1 ui::HardwareDisplayPlaneManager::AssignOverlayPlanes()
 #3 0x7fdcac993bdb ui::CrtcController::SchedulePageFlip()
 #4 0x7fdcac9ae5b7 ui::HardwareDisplayController::ActualSchedulePageFlip()
@@ -106,6 +117,17 @@ It's follow-up of [[Ozone egltest & GBM]]
 
 ## actual PageFlip
 ```
+#0 0x7f01e28a58f5 ui::DrmDevice::CommitProperties()
+#1 0x7f9a2b12c8be ui::HardwareDisplayPlaneManagerAtomic::Commit()
+#2 0x7f9a2b116755 ui::HardwareDisplayController::ActualSchedulePageFlip()
+#3 0x7f9a2b1103ff ui::DrmWindow::SchedulePageFlip()
+#4 0x7f9a2b1083ed ui::DrmThread::SchedulePageFlip()
+#5 0x7f9a30ec1738 base::debug::TaskAnnotator::RunTask()
+...
+#15 0x7f9a291825cd clone
+
+or
+
 #1 0x7f01e28a58f5 ui::DrmDevice::CommitProperties()
 #2 0x7f01e28a58f5 ui::HardwareDisplayPlaneManagerAtomic::Commit()
 #3 0x7f01e288f625 ui::HardwareDisplayController::ActualSchedulePageFlip()
