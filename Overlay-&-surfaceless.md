@@ -75,4 +75,45 @@ It's follow-up of [[Ozone egltest & GBM]]
 ```
 
 ## GPU process
+### scalar and format conversion
+* in DrmThread
+```
+#2 0x7f22a2216242 media::VaapiWrapper::ProcessPixmap()
+#3 0x7f22a221c7b8 base::internal::Invoker<base::internal::BindState<bool (media::VaapiWrapper::*)()>::Run()
+#4 0x7f22a284a5d5 ui::GbmPixmap::ProcessBuffer()
+#5 0x7f22a284abcd base::internal::Invoker<base::internal::BindState<scoped_refptr<ui::ScanoutBuffer> (ui::GbmPixmap::*)()>::Run()
+#6 0x7f22a283e6f6 ui::DrmOverlayValidator::PrepareBuffersForPageFlip()
+#7 0x7f22a2848208 ui::DrmWindow::SchedulePageFlip()
+#8 0x7f22a28402bd ui::DrmThread::SchedulePageFlip()
+#9 0x7f22a85f9738 base::debug::TaskAnnotator::RunTask()
+...
+#19 0x7f22a08ba5cd clone
+```
 
+## schedule PageFlip
+```
+#2 0x7fdcac9b19d1 ui::HardwareDisplayPlaneManager::AssignOverlayPlanes()
+#3 0x7fdcac993bdb ui::CrtcController::SchedulePageFlip()
+#4 0x7fdcac9ae5b7 ui::HardwareDisplayController::ActualSchedulePageFlip()
+#5 0x7fdcac9ae832 ui::HardwareDisplayController::TestPageFlip()
+#6 0x7fdcac99dc0e ui::DrmOverlayValidator::TestPageFlip()
+#7 0x7fdcac9a832c ui::DrmWindow::TestPageFlip()
+#8 0x7fdcac9a05a2 ui::DrmThread::CheckOverlayCapabilities()
+#9 0x7fdcb2759738 base::debug::TaskAnnotator::RunTask()
+...
+#19 0x7fdcaaa1a5cd clone
+```
+
+## actual PageFlip
+```
+#1 0x7f01e28a58f5 ui::DrmDevice::CommitProperties()
+#2 0x7f01e28a58f5 ui::HardwareDisplayPlaneManagerAtomic::Commit()
+#3 0x7f01e288f625 ui::HardwareDisplayController::ActualSchedulePageFlip()
+#4 0x7f01e288f832 ui::HardwareDisplayController::TestPageFlip()
+#5 0x7f01e287ec0e ui::DrmOverlayValidator::TestPageFlip()
+#6 0x7f01e288932c ui::DrmWindow::TestPageFlip()
+#7 0x7f01e28815a2 ui::DrmThread::CheckOverlayCapabilities()
+#8 0x7f01e863a738 base::debug::TaskAnnotator::RunTask()
+...
+#18 0x7f01e08fb5cd clone
+```
