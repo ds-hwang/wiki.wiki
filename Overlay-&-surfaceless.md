@@ -1,28 +1,38 @@
 It's follow-up of [[Ozone egltest & GBM]]
 
+
+./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic http://browsertests.herokuapp.com/media/fullscreen.html --force-video-overlays --force-overlay-fullscreen-video --enable-webgl-image-chromium --disable-accelerated-video-decode --enable-native-gpu-memory-buffers
+
+
 # Relevant Flags
 * --enable-hardware-overlays : if overlay is enable?
- * it's not enough to enable overlay because it needs overlay candidates. see next flag
  * BrowserCompositorOverlayCandidateValidatorOzone is created if conditions are met.
-* --ozone-test-single-overlay-support : it includes above flags. it provides test OverlayCandidatesOzone, which is SingleOverlay. see GbmSurfaceFactory::GetOverlayCandidates()
-* --enable-overlay-fullscreen-video : When video element become in fullscreen mode, Blink makes it layer.
-* --ozone-use-surfaceless : Chromium did swapbuffer by itself via overlay plane switch instead of using eglSwapBuffer.
+ * CompositorOverlayCandidateValidatorOzone::GetStrategies() provides OverlayStrategySingleOnTop and OverlayStrategyUnderlay
+* --enable-drm-atomic
+* --ozone-use-surfaceless : Chromium did swapbuffer by itself via overlay plane switch instead of using eglSwapBuffer. Deprecated. Ozone always use it.
  * Browser process uses GpuSurfacelessBrowserCompositorOutputSurface instead of GpuBrowserCompositorOutputSurface.
 * --enable-webgl-image-chromium : overlay webgl
-* --enable-gpu-memory-buffer-video-frames : overlay sw video
+* android flag
+ * --force-video-overlays
+ * --force-overlay-fullscreen-video : When video element become in fullscreen mode, WebMediaPlayerImpl makes it layer.
+* software video overlay test
+ * --disable-accelerated-video-decode
+ * --enable-native-gpu-memory-buffers
+ * --enable-gpu-memory-buffer-video-frames : overlay sw video
 
 # Overlay
 ## How to test
 ```
-./app_shell --ozone-platform=gbm --no-sandbox --load-apps=/opt/google/chrome/remote/samples/overlay-video/ --ozone-use-surfaceless --ozone-test-single-overlay-support
-./chrome --ozone-platform=gbm --ozone-use-surfaceless --user-data-dir=/home/chronos --no-sandbox --ozone-test-single-overlay-support --login-manager
+./app_shell --no-sandbox --load-apps=/opt/google/chrome/remote/samples/overlay-video/ --enable-hardware-overlays --enable-drm-atomic
+./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic http://browsertests.herokuapp.com/media/fullscreen.html --force-video-overlays --force-overlay-fullscreen-video --enable-webgl-image-chromium
 ```
 
-## Flow
+# Flow
+## Browser process
 ### Get overlay
 * Browser compositor
 ```
-#1 0x7f433521055a cc::OverlayStrategyCommon::GetCandidateQuadInfo()
+#1 0x7f433521055a cc::OverlayCandidate::FromDrawQuad()
 #2 0x7f4335208faa cc::OverlayStrategySingleOnTop::Attempt()
 #3 0x7f433520885a cc::OverlayProcessor::ProcessForOverlays()
 #4 0x7f4335206902 cc::DirectRenderer::DrawFrame()
@@ -66,3 +76,6 @@ It's follow-up of [[Ozone egltest & GBM]]
 ...
 #18 0x7f2291fd89cf main
 ```
+
+## GPU process
+
