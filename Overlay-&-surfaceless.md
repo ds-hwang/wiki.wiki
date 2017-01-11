@@ -1,9 +1,5 @@
 It's follow-up of [[Ozone egltest & GBM]]
 
-
-./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic http://browsertests.herokuapp.com/media/fullscreen.html --force-video-overlays --force-overlay-fullscreen-video --enable-webgl-image-chromium --disable-accelerated-video-decode --enable-native-gpu-memory-buffers
-
-
 # Relevant Flags
 * --enable-hardware-overlays : if overlay is enable?
  * BrowserCompositorOverlayCandidateValidatorOzone is created if conditions are met.
@@ -24,7 +20,8 @@ It's follow-up of [[Ozone egltest & GBM]]
 ## How to test
 ```
 ./app_shell --no-sandbox --load-apps=/opt/google/chrome/remote/samples/overlay-video/ --enable-hardware-overlays --enable-drm-atomic
-./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic http://browsertests.herokuapp.com/media/fullscreen.html --force-video-overlays --force-overlay-fullscreen-video --enable-webgl-image-chromium
+./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic http://browsertests.herokuapp.com/media/fullscreen.html
+./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic http://www.quirksmode.org/html5/tests/video.html
 ```
 
 # Flow
