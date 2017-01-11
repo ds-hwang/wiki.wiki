@@ -330,6 +330,52 @@ start_thread
 clone
 ```
 
+# Metadata delivery
+* media thread
+```
+#2 0x7f67ee6ba1b6 media::PipelineImpl::RendererWrapper::OnVideoOpacityChange()
+#3 0x7f67ee601eb0 media::RendererImpl::OnVideoOpacityChange()
+#4 0x7f67ee602050 media::RendererImpl::RendererClientInternal::OnVideoOpacityChange()
+#5 0x7f67ee60be63 media::VideoRendererImpl::CheckForMetadataChanges()
+
+#6 0x7f67ee60bb09 media::VideoRendererImpl::FrameReady()
+#7 0x7f67ee589b99 void base::internal::FunctorTraits<void (media::DecoderStream)>()
+#8 0x7f67ee6109ee media::GpuMemoryBufferVideoFramePool::PoolImpl::BindAndCreateMailboxesHardwareFrameResources()
+#9 0x7f67ee612ab9 base::internal::Invoker<base::internal::BindState<void (media::GpuMemoryBufferVideoFramePool::PoolImpl::*)>()
+#10 0x7f67f1f0a1ae base::debug::TaskAnnotator::RunTask()
+...
+#17 0x7f67f1fae457 base::Thread::ThreadMain()
+
+or GPU path
+
+#7 0x7f2f1b8ad490 media::VideoRendererImpl::FrameReady()
+#8 0x7f2f1b8aeb4e media::GpuMemoryBufferVideoFramePool::PoolImpl::CreateHardwareFrame()
+#9 0x7f2f1b8ad115 media::VideoRendererImpl::FrameReadyForCopyingToGpuMemoryBuffers()
+#10 0x7f2f1b85ee63 media::DecoderStream<>::OnDecodeOutputReady()
+#11 0x7f2f1b87099d media::GpuVideoDecoder::PictureReady()
+#12 0x7f2f1c5a451a media::GpuVideoDecodeAcceleratorHost::OnPictureReady()
+#13 0x7f2f1c5a435e bool IPC::MessageT<AcceleratedVideoDecoderHostMsg_PictureReady>::Dispatch<media::GpuVideoDecodeAcceleratorHost>
+#14 0x7f2f1c5a3c16 media::GpuVideoDecodeAcceleratorHost::OnMessageReceived()
+#15 0x7f2f1ed3a738 base::debug::TaskAnnotator::RunTask()
+...
+#22 0x7f2f1edb8cdd base::Thread::ThreadMain()
+```
+
+* main thread
+```
+#2 0x7fead0f439e0 media::WebMediaPlayerImpl::OnVideoOpacityChange()
+#3 0x7fead89cf401 media::PipelineImpl::OnVideoOpacityChange()
+#4 0x7fead888e705 void base::internal::FunctorTraits<void (media::DecoderSelector)>()
+#5 0x7feadc21f1ae base::debug::TaskAnnotator::RunTask()
+#6 0x7fead61070a0 blink::scheduler::TaskQueueManager::ProcessTaskFromWorkQueue()
+#7 0x7fead6105974 blink::scheduler::TaskQueueManager::DoWork()
+#8 0x7fead61086cb void base::internal::InvokeHelper<true, void>::MakeItSo<void (blink::scheduler::TaskQueueManager::* const&)>()
+#9 0x7feadc21f1ae base::debug::TaskAnnotator::RunTask()
+...
+#19 0x7feada18e640 content::ContentMain()
+#20 0x55bfdb2bdf61 ChromeMain
+```
+
 # Enable Intel hw video acceleration
 * `> sudo apt-get install libva*`
 * `export GYP_DEFINES='proprietary_codecs=1 ffmpeg_branding=Chrome'`
