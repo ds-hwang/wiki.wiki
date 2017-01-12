@@ -580,5 +580,5 @@ Send me at dongseong.hwang(at)intel.com if you know a better way.
 * [ChromeOS contribution](https://www.chromium.org/chromium-os/developer-guide/gerrit-guide)
 * Internal
  * [How to Update a Single Package](https://wiki.ith.intel.com/display/ChromeOS/How+to+Update+a+Single+Package)
- * [https://wiki.ith.intel.com/display/ChromeOS/Walkthrough-+Debugging+Chrome%27s+processes+with+remote+gdb](https://wiki.ith.intel.com/display/ChromeOS/Walkthrough-+Debugging+Chrome%27s+processes+with+remote+gdb)
+ * [Walkthrough- Debugging Chrome's processes with remote gdb](https://wiki.ith.intel.com/display/ChromeOS/Walkthrough-+Debugging+Chrome%27s+processes+with+remote+gdb)
  * [Arc Mesa build](https://docs.google.com/document/d/1e1fs3F-bEumJw8P_DMp7SkMFVthOvwEsUvxpJjHvVEU/edit)
