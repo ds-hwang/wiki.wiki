@@ -564,6 +564,19 @@ sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-ch
 # Faster build hack
 * If you want to know useless hacks, see [[Build-Chromium-for-Chromium-OS-and-Deploy-to-real-device.-(deprecated)#build-chromium-and-deploy]]
 
+# Test
+## Power measurement
+* create `power.sh` script
+```
+power_supply_info | grep "energy rate" >> $1
+tail -1 $1
+```
+
+* run the script
+```
+TERM=xterm watch -n 1 ./power.sh 1.txt
+```
+
 # Contact
 Send me at dongseong.hwang(at)intel.com if you know a better way.
 
