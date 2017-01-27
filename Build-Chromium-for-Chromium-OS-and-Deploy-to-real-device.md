@@ -556,7 +556,7 @@ $ touch /var/run/disable_chrome_restart
 ### Freq. commands
 * amd64-generic
 ```
-export BOARD=amd64-generic; ./build_packages --board=${BOARD}; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-amd64-generic chromeos-chrome
+export BOARD=amd64-generic; ./build_packages --board=${BOARD}; ./build_image --board=${BOARD} --noenable_rootfs_verification test; 
 USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-amd64-generic chromeos-chrome
 sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/Release/ /opt/google/chrome/out/
 ./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --no-sandbox --enable-hardware-overlays --enable-drm-atomic
