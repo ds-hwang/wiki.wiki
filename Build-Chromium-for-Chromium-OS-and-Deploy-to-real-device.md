@@ -541,7 +541,8 @@ libsystemd.so.0.10.2
 LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com http://media.24ways.org/2009/15/space.html
 ```
 
-### Tips etc.
+## Tips etc.
+### Bypass ui session
 * don't launch ui session at booting
 ```
 $ cd /etc/init
@@ -551,6 +552,12 @@ $ mv ui.conf ui-respawn.conf ~
 * launch ui session without chrome
 ```
 $ touch /var/run/disable_chrome_restart
+```
+
+### lars build
+* lars (SKL) uses proprietary Intel gpu video decoder, so need additional license term.
+```
+./build_packages --board=${BOARD} --accept_licenses=Google-TOS
 ```
 
 ### Freq. commands
