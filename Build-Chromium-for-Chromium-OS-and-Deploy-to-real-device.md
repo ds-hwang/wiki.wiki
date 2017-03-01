@@ -268,8 +268,10 @@ chroot $ ninja -C c/Release chrome
 # apply the patch
 git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/30/335830/1 && git cherry-pick FETCH_HEAD
 
-chroot $ cros_workon start --board=amd64-generic sys-kernel/chromeos-kernel-3_14
-chroot $ FEATURES="noclean" cros_workon_make --board=${BOARD} --install chromeos-kernel-3_14
+chroot $ cros_workon start --board=amd64-generic sys-kernel/chromeos-kernel-4_4
+chroot $ cros_workon start --board=amd64-generic sys-kernel/linux-firmware
+chroot $ cros_workon_make --board=${BOARD} --install sys-kernel/linux-firmware
+chroot $ FEATURES="noclean" cros_workon_make --board=${BOARD} --install chromeos-kernel-4_4
 # or chroot $ emerge-amd64-generic sys-kernel/chromeos-kernel-3_14
 # or build_package
 ```
