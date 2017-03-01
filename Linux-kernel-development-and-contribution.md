@@ -35,6 +35,20 @@ git format-patch -v3 HEAD^
 * [email clients](https://www.kernel.org/doc/Documentation/email-clients.txt)
 * [git-tip-of-week-patches-by-email](http://alblue.bandlem.com/2011/12/git-tip-of-week-patches-by-email.html)
 
+# DRM development
+## see log
+* enable
+`echo 0x3f > /sys/module/drm/parameters/debug`
+
+* see `dmesg`
+ * in ChromeOS `tail -f /var/log/messages`
+
+## Reference
+* [01.org](https://01.org/linuxgraphics/documentation/bugs-and-debugging/tips-may-help-solve-your-issue-less-time)
+
+
+
+
 # rapid linux kernel development using KVM
 ## Get source
 * `git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`
