@@ -269,11 +269,37 @@ chroot $ ninja -C c/Release chrome
 git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/30/335830/1 && git cherry-pick FETCH_HEAD
 
 chroot $ cros_workon start --board=amd64-generic sys-kernel/chromeos-kernel-4_4
-chroot $ cros_workon start --board=amd64-generic sys-kernel/linux-firmware
-chroot $ cros_workon_make --board=${BOARD} --install sys-kernel/linux-firmware
 chroot $ FEATURES="noclean" cros_workon_make --board=${BOARD} --install chromeos-kernel-4_4
 # or chroot $ emerge-amd64-generic sys-kernel/chromeos-kernel-3_14
 # or build_package
+```
+
+* If build fails due to radeon something.
+```
+ * Detected file collision(s):
+*
+ *            /build/amd64-generic/lib/firmware/radeon/RS780_pfp.bin
+*            /build/amd64-generic/lib/firmware/radeon/RV710_me.bin
+*            /build/amd64-generic/lib/firmware/radeon/RS780_me.bin
+```
+
+* Solution: build linux-firmware first
+ * Apply following change in chromiumos/src/third_party/chromiumos-overlay/sys-kernel/linux-firmware/linux-firmware-9999.ebuild
+```
+diff --git a/sys-kernel/linux-firmware/linux-firmware-9999.ebuild b/sys-kernel/linux-firmware/linux-firmware-9999.ebuild
+index 6e28055..c6dab9d 100644
+--- a/sys-kernel/linux-firmware/linux-firmware-9999.ebuild
++++ b/sys-kernel/linux-firmware/linux-firmware-9999.ebuild
+@@ -158,7 +158,6 @@ src_install() {
+        use_fw nvidia-xusb && doins_subdir nvidia/tegra*/xusb.bin
+        use_fw rockchip-dptx && doins_subdir rockchip/dptx.bin
+-       use video_cards_radeon && doins_subdir radeon/*
+        use video_cards_amdgpu && doins_subdir amdgpu/{carrizo,stoney}*
+```
+```
+// Build firmware
+chroot $ cros_workon start --board=amd64-generic sys-kernel/linux-firmware
+chroot $ cros_workon_make --board=${BOARD} --install sys-kernel/linux-firmware
 ```
 
 * update the kernel in the device, using the sdk script
