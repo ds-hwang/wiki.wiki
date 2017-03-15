@@ -603,6 +603,7 @@ sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-ch
 ```
 chromiumos/chroot/build/${BOARD}
 chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}
+chromiumos/src/build/images/${BOARD}
 ```
 
 # Faster build hack
