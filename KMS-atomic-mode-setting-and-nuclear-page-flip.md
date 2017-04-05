@@ -1,0 +1,16 @@
+# Legacy mode setting
+## Doc
+* [Linux Docs](https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms.html)
+* [jbarnes's blog](http://virtuousgeek.org/blog/index.php/jbarnes/2011/10/31/writing_stanalone_programs_with_egl_and_)
+
+## Sample
+* [my gbm es2 demo](https://github.com/ds-hwang/gbm_es2_demo)
+* [dvdhrm's blog](https://dvdhrm.wordpress.com/2012/12/21/advanced-drm-mode-setting-api/) and his awesome [github code](https://github.com/dvdhrm/docs)
+* famous [kmscube](https://github.com/robclark/kmscube)
+
+# Atomic mode setting
+## Doc
+* Vetter's [Atomic mode setting design overview, part 1](https://lwn.net/Articles/653071/) and [part 2](https://lwn.net/Articles/653466/)
+* [From pre-history to beyond the global thermonuclear war](http://ppaalanen.blogspot.com/2014/06/from-pre-history-to-beyond-global.html)
+* [Youtube XDC2012 - Atomic Mode-Setting](https://www.youtube.com/watch?v=Hg-NLICrDB8) and [slide](https://www.x.org/wiki/Events/XDC2012/XDC2012AbstractRobClark-KMS/xdc2012-atomic-pagefilp.pdf)
+[phoronix collection](http://www.phoronix.com/scan.php?page=search&q=atomic+mode-setting)
