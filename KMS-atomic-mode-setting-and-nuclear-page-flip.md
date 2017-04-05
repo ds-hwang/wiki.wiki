@@ -13,4 +13,9 @@
 * Vetter's [Atomic mode setting design overview, part 1](https://lwn.net/Articles/653071/) and [part 2](https://lwn.net/Articles/653466/)
 * [From pre-history to beyond the global thermonuclear war](http://ppaalanen.blogspot.com/2014/06/from-pre-history-to-beyond-global.html)
 * [Youtube XDC2012 - Atomic Mode-Setting](https://www.youtube.com/watch?v=Hg-NLICrDB8) and [slide](https://www.x.org/wiki/Events/XDC2012/XDC2012AbstractRobClark-KMS/xdc2012-atomic-pagefilp.pdf)
-[phoronix collection](http://www.phoronix.com/scan.php?page=search&q=atomic+mode-setting)
+* [phoronix collection](http://www.phoronix.com/scan.php?page=search&q=atomic+mode-setting)
+
+## Sample
+* famous [kmscube](https://github.com/robclark/kmscube)
+* [igt kms_atomic.c](https://cgit.freedesktop.org/xorg/app/intel-gpu-tools/tree/tests/kms_atomic.c) and [patch: Add COMIT_ATOMIC to	igt_display_commit2()](https://lists.freedesktop.org/archives/intel-gfx/2016-January/085397.html)
+* [cros drm-tests atomictest.c](https://chromium.googlesource.com/chromiumos/platform/drm-tests/+/master/atomictest.c)
