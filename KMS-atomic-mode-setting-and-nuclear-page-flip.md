@@ -1,6 +1,8 @@
 # Legacy mode setting
+[[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-dade12aa9127c64406e41cdf8d7f80694c134db2.svg]]
+[[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-6445c75fc4859992454fd377127d4d309e82f09a.svg]]
 ## Doc
-* [Linux Docs](https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms.html)
+* [Linux Docs drm-kms.html](https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms.html)
 * [jbarnes's blog](http://virtuousgeek.org/blog/index.php/jbarnes/2011/10/31/writing_stanalone_programs_with_egl_and_)
 
 ## Sample
@@ -9,7 +11,9 @@
 * famous [kmscube](https://github.com/robclark/kmscube)
 
 # Atomic mode setting
+[[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-69c6997054dbfdfb0892fa0cab076cfd8074c7ed.svg]]
 ## Doc
+* [Linux Docs drm-kms.html#atomic-mode-setting](https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms.html#atomic-mode-setting)
 * Vetter's [Atomic mode setting design overview, part 1](https://lwn.net/Articles/653071/) and [part 2](https://lwn.net/Articles/653466/)
 * Vetter's [migration guide](http://blog.ffwll.ch/2014/11/atomic-modeset-support-for-kms-drivers.html)
 * [From pre-history to beyond the global thermonuclear war](http://ppaalanen.blogspot.com/2014/06/from-pre-history-to-beyond-global.html)
