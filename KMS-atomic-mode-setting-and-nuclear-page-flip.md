@@ -20,6 +20,7 @@
 * [From pre-history to beyond the global thermonuclear war](http://ppaalanen.blogspot.com/2014/06/from-pre-history-to-beyond-global.html)
 * [Youtube XDC2012 - Atomic Mode-Setting](https://www.youtube.com/watch?v=Hg-NLICrDB8) and [slide](https://www.x.org/wiki/Events/XDC2012/XDC2012AbstractRobClark-KMS/xdc2012-atomic-pagefilp.pdf)
 * [phoronix collection](http://www.phoronix.com/scan.php?page=search&q=atomic+mode-setting)
+* [Anatomy of atomic KMS driver](http://events.linuxfoundation.org/sites/events/files/slides/20151005-elce.pdf) and [video](https://www.youtube.com/watch?v=5uHMpjz68HE)
 
 ## Sample
 * famous [kmscube](https://github.com/robclark/kmscube)
