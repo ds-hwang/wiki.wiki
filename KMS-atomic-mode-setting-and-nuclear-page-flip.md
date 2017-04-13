@@ -4,6 +4,7 @@
 ## Doc
 * [Linux Docs drm-kms.html](https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms.html)
 * [jbarnes's blog](http://virtuousgeek.org/blog/index.php/jbarnes/2011/10/31/writing_stanalone_programs_with_egl_and_)
+* [Why and How to use KMS](https://events.linuxfoundation.org/sites/events/files/lcjpcojp13_pinchart.pdf)
 
 ## Sample
 * [my gbm es2 demo](https://github.com/ds-hwang/gbm_es2_demo)
