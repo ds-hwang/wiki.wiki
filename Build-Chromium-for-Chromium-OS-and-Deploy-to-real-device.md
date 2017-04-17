@@ -140,6 +140,26 @@ ja-ipafonts-003.03-r1: >>>  '/build/daisy_spring/tmp/portage/logs/media-fonts:ja
 chroot $ ./setup_board --board=${BOARD} --force
 ```
 
+### android-container build fails.
+* symptoms
+```
+$ emerge-samus chromeos-base/android-container
+...
+cmd=['/mnt/host/source/.cache/common/gsutil_4.19.tar.gz/gsutil/gsutil', '-o', 'Boto:num_retries=10', '-o', 'Boto:proxy=proxy-ir.intel.com', '-o', 'Boto:proxy_port=911', 'cp', '-v', '--', 'gs://chromeos-arc-images/builds/git_mnc-dr-arc-dev-linux-cheets_x86-user/3918031/cheets_x86-target_files-3918031.zip', '/var/cache/chromeos-cache/distfiles/target/cheets_x86-target_files-3918031.zip.tmp'], extra env={'BOTO_CONFIG': '/mnt/host/source/src/private-overlays/overlay-samus-private/googlestorage_account.boto'}
+!!! Couldn't download 'cheets_x86-target_files-3918031.zip'. Aborting.
+ * Fetch failed for 'chromeos-base/android-container-3918031-r1', Log file:
+ *  '/build/samus/tmp/portage/logs/chromeos-base:android-container-3918031-r1:20170417-185221.log'
+...
+```
+
+* solution
+```
+cd chromiumos/src/private-overlays
+cp overlay-cyan-cheets-private/googlestorage_account.boto overlay-samus-private/ 
+emerge-samus chromeos-base/android-container
+emerge-samus chromeos-bsp-samus-private
+```
+
 ### Mount error (device "/proc/7318/fd/3" busy)
 * You might got
 ```
