@@ -140,6 +140,14 @@ ja-ipafonts-003.03-r1: >>>  '/build/daisy_spring/tmp/portage/logs/media-fonts:ja
 chroot $ ./setup_board --board=${BOARD} --force
 ```
 
+### Chromeos-mrc workaround
+* You need to have access permission of https://chrome-internal.googlesource.com/#
+* generate password in https://chrome-internal.googlesource.com/#
+* build with gitcookies
+```
+EGIT_OPTIONS="-c http.cookiefile=~/.gitcookies" emerge-$(BOARD) sys-boot/chromeos-mrc
+```
+
 ### android-container build fails.
 * symptoms
 ```
