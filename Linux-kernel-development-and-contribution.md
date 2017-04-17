@@ -36,12 +36,20 @@ git format-patch -v3 HEAD^
 * [git-tip-of-week-patches-by-email](http://alblue.bandlem.com/2011/12/git-tip-of-week-patches-by-email.html)
 
 # DRM development
-## see log
+## See log
 * enable
 `echo 0x3f > /sys/module/drm/parameters/debug`
 
 * see `dmesg`
  * in ChromeOS `tail -f /var/log/messages`
+
+## Add log
+```
+WARN_ON(1);
+dump_stack();
+printk(KERN_ERR "****** %s %d: size: %d, vm_end: %d, vm_start:%d ", __FUNCTION__,__LINE__,obj->base.size, vma->vm_end, vma->vm_start);
+```
+
 
 ## Reference
 * [01.org](https://01.org/linuxgraphics/documentation/bugs-and-debugging/tips-may-help-solve-your-issue-less-time)
