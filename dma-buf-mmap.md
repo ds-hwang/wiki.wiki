@@ -33,6 +33,7 @@
 
 * gem mmap (i.e. ./mmap_test -g -s)
 ```
+// see map_gtt() in intel_bufmgr_gem.c in libdrm
 // DRM_IOCTL_I915_GEM_MMAP_GTT first
 [  416.498031]  [<ffffffff8d34b0ef>] i915_gem_mmap_gtt+0x4f/0x158
 [  416.498037]  [<ffffffff8d34b215>] i915_gem_mmap_gtt_ioctl+0x1d/0x1f
