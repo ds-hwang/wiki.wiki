@@ -56,6 +56,20 @@
 [   73.990658] ---[ end trace 7a0f5788d825809a ]---
 ```
 
+* dumb mmap ioctl
+```
+[  522.491588]  [<ffffffff8d34b0ef>] i915_gem_mmap_gtt+0x4f/0x158
+[  522.491596]  [<ffffffff8d34b0a0>] ? i915_gem_inactive_scan+0xac/0xac
+[  522.491607]  [<ffffffff8d32dabc>] drm_mode_mmap_dumb_ioctl+0x33/0x35
+[  522.491616]  [<ffffffff8d31e162>] drm_ioctl+0x2f2/0x421
+[  522.491624]  [<ffffffff8d32da89>] ? drm_mode_create_dumb_ioctl+0x2f/0x2f
+[  522.491635]  [<ffffffff8d21f781>] ? ioctl_has_perm+0xa8/0xed
+[  522.491644]  [<ffffffff8d156f4b>] do_vfs_ioctl+0x354/0x416
+[  522.491653]  [<ffffffff8d157064>] SyS_ioctl+0x57/0x79
+[  522.491662]  [<ffffffff8d62e75c>] system_call_fastpath+0x20/0x25
+[  522.491669] ---[ end trace e0b22628a82ca427 ]---
+```
+
 * system mmap
 ```
 [  145.585728]  [<ffffffff9ed14245>] shmem_mmap+0x3d/0x79
