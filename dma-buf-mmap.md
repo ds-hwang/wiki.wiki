@@ -68,6 +68,8 @@
 [  522.491653]  [<ffffffff8d157064>] SyS_ioctl+0x57/0x79
 [  522.491662]  [<ffffffff8d62e75c>] system_call_fastpath+0x20/0x25
 [  522.491669] ---[ end trace e0b22628a82ca427 ]---
+
+// and then go to drm_gem_mmap_obj
 ```
 
 * system mmap
