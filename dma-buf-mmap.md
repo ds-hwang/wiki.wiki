@@ -84,3 +84,23 @@
 [  145.585798]  [<ffffffff9f22e75c>] system_call_fastpath+0x20/0x25
 [  145.585803] ---[ end trace bb07f152a29c822e ]---
 ```
+
+# Log
+```
+static int dma_buf_mmap_internal(struct file *file, struct vm_area_struct *vma)
+{
+...
+	/* check for overflowing the buffer's size */
+	if (WARN_ON(vma->vm_pgoff + ((vma->vm_end - vma->vm_start) >> PAGE_SHIFT) >
+	    dmabuf->size >> PAGE_SHIFT)) {
+		printk(KERN_ERR "****** %s %d: PAGE_SHIFT:%d bo_size:%zu"
+			"vm_start:%lu vm_end:%lu vm_pgoff:%lu\n",
+			__FUNCTION__,__LINE__, PAGE_SHIFT, dmabuf->size,
+			vma->vm_start, vma->vm_end, vma->vm_pgoff);
+		return -EINVAL;
+	}
+```
+```
+[  118.864403] ****** dma_buf_mmap_internal 94: PAGE_SHIFT:12 bo_size:20971520
+ vm_start:134800872505344 vm_end:134800889913344 vm_pgoff:0
+```
