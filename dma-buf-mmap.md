@@ -29,8 +29,6 @@
 * system mmap
 ```
 [  145.585728]  [<ffffffff9ed14245>] shmem_mmap+0x3d/0x79
-[  145.585734]  [<ffffffff9ef9c2cb>] i915_gem_dmabuf_mmap+0xba/0xe7
-[  145.585741]  [<ffffffff9efce60e>] dma_buf_mmap_internal+0xc6/0xcf
 [  145.585748]  [<ffffffff9ed28985>] mmap_region+0x23a/0x438
 [  145.585769]  [<ffffffff9ed28e51>] do_mmap_pgoff+0x2ce/0x332
 [  145.585776]  [<ffffffff9ed185de>] vm_mmap_pgoff+0x88/0xd0
