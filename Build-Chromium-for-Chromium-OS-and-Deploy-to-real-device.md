@@ -399,6 +399,12 @@ localhost $ cd ~/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src
 localhost $ strip out_peppy_freon/Release/chrome
 localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/chrome/chrome
 ```
+## Partner Image
+* Partner images: https://www.google.com/chromeos/partner/fe/#release
+* remove_rootfs_verification
+```
+/usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification --partitions 2
+```
 
 ## Run
 
