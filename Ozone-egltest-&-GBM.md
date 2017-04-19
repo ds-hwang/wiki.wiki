@@ -140,37 +140,103 @@ ninja -C out_ozone_cros/Release content_shell chrome app_shell eglplatform_shim_
 
 * Browser process: 
 ```
-### gpu memory: send(GpuMsg_CreateGpuMemoryBuffer) to gpu process
-#0 GpuProcessHost::CreateGpuMemoryBuffer()
-#1 BrowserGpuChannelHostFactory::CreateGpuMemoryBuffer()
+#1 0x718640c9eb72 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferForSurface()
+#2 0x718640c9ead9 content::BrowserGpuMemoryBufferManager::CreateGpuMemoryBuffer()
+#3 0x71863c56a87f display_compositor::BufferQueue::GetNextSurface()
+#4 0x71863c56a683 display_compositor::BufferQueue::BindFramebuffer()
+#5 0x71863fa5e148 cc::GLRenderer::BindFramebufferToOutputSurface()
+#6 0x71863fa4fcb0 cc::DirectRenderer::UseRenderPass()
+#7 0x71863fa4f3be cc::DirectRenderer::DrawRenderPass()
+#8 0x71863fa4ecdd cc::DirectRenderer::DrawRenderPassAndExecuteCopyRequests()
+#9 0x71863fa4ea86 cc::DirectRenderer::DrawFrame()
+#10 0x71863f8e5fb0 cc::Display::DrawAndSwap()
+#11 0x71863f8e86a9 cc::DisplayScheduler::DrawAndSwap()
+#12 0x71863f8e78b7 cc::DisplayScheduler::OnBeginFrameDeadline()
+#13 0x7186432fd1f3 base::debug::TaskAnnotator::RunTask()
+#14 0x7186433231ed base::MessageLoop::RunTask()
+#15 0x718643323498 base::MessageLoop::DeferOrRunPendingTask()
+#16 0x7186433238d6 base::MessageLoop::DoWork()
+#17 0x718643325269 base::MessagePumpLibevent::Run()
+#18 0x718643322f67 base::MessageLoop::RunHandler()
+#19 0x71864334c85e base::RunLoop::Run()
+#20 0x5d6edf5c35b6 ChromeBrowserMainParts::MainMessageLoopRun()
+#21 0x718640b90321 content::BrowserMainLoop::RunMainMessageLoopParts()
+#22 0x718640b92cbd content::BrowserMainRunnerImpl::Run()
+#23 0x718640b8ba06 content::BrowserMain()
+#24 0x71864121cdd8 content::ContentMainRunnerImpl::Run()
+#25 0x71863b06dd89 service_manager::Main()
+#26 0x71864121bd12 content::ContentMain()
+#27 0x5d6eded4ff44 ChromeMain
+#28 0x71863b22c816 __libc_start_main
+#29 0x5d6eded4fd79 _start
+
+or 
+
+#1 0x718640c9eb72 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferForSurface()
+#2 0x718640c9ead9 content::BrowserGpuMemoryBufferManager::CreateGpuMemoryBuffer()
+#3 0x71863fa8676b cc::OneCopyRasterBufferProvider::PlaybackToStagingBuffer()
+#4 0x71863fa8601b cc::OneCopyRasterBufferProvider::PlaybackAndCopyOnWorkerThread()
+#5 0x71863fa85e27 cc::OneCopyRasterBufferProvider::RasterBufferImpl::Playback()
+#6 0x71863faced64 cc::(anonymous namespace)::RasterTaskImpl::RunOnWorkerThread()
+#7 0x71863fa89273 cc::SingleThreadTaskGraphRunner::RunTaskWithLockAcquired()
+#8 0x71863fa89430 cc::SingleThreadTaskGraphRunner::Run()
+#9 0x71864337d95e base::SimpleThread::ThreadMain()
+#10 0x7186433790c3 base::(anonymous namespace)::ThreadFunc()
+#11 0x718643007558 <unknown>
+#12 0x71863b30308d clone
+
+// io thread
+### gpu memory: request to gpu process
+#1 0x755306ba6392 content::GpuProcessHost::CreateGpuMemoryBuffer()
+#2 0x755306b930ee content::BrowserGpuMemoryBufferManager::CreateGpuMemoryBufferOnIO()
 ### shared memory
-#1 0x7f04d28e0452 content::GpuMemoryBufferImplSharedMemory::AllocateForChildProcess()
+#1 0x7f04d28e0452 gpu::GpuMemoryBufferImplSharedMemory::Create()
 // if shared memory, Browser process creates GpuMemoryBuffer in #1. Otherwise, toss to GPU Process
-#2 0x7f04d24dcb88 content::BrowserGpuMemoryBufferManager::AllocateGpuMemoryBufferForChildProcess()
-#3 0x7f04d263736c content::RenderMessageFilter::OnAllocateGpuMemoryBuffer()
-#4 0x7f04d263c2dc content::RenderMessageFilter::OnMessageReceived()
-#5 0x7f04d237bf9f content::BrowserMessageFilter::Internal::OnMessageReceived()
-#6 0x7f04d3cf430e IPC::(anonymous namespace)::TryFiltersImpl()
-#7 0x7f04d3ce8a9b IPC::ChannelProxy::Context::TryFilters()
-#8 0x7f04d3ce8c11 IPC::ChannelProxy::Context::OnMessageReceived()
-#9 0x7f04c9fc2530 IPC::ChannelMojo::OnMessageReceived()
-#10 0x7f04c9fc7123 IPC::internal::MessagePipeReader::OnMessageReceived()
-#11 0x7f04c9fc721c IPC::internal::MessagePipeReader::ReadAvailableMessages()
-#12 0x7f04c9fc728b IPC::internal::MessagePipeReader::ReadMessagesThenWait()
-#13 0x7f04c9fc0b07 IPC::internal::AsyncHandleWaiter::InvokeCallback()
-#14 0x7f04c9fc0cdc IPC::internal::AsyncHandleWaiter::Context::DidProcessIOEvent()
-#15 0x7f04d44e59d9 base::MessagePumpLibevent::DidProcessIOEvent()
-#16 0x7f04d44e5c3e base::MessagePumpLibevent::OnLibeventNotification()
-#17 0x7f04d4599c23 event_base_loop
-#18 0x7f04d44e48f2 base::MessagePumpLibevent::Run()
-#19 0x7f04d45282a7 base::MessageLoop::RunHandler()
-#20 0x7f04d4545c98 base::RunLoop::Run()
-#21 0x7f04d4524205 base::MessageLoop::Run()
-#22 0x7f04d2401f25 content::BrowserThreadImpl::IOThreadRun()
-#23 0x7f04d240203b content::BrowserThreadImpl::Run()
-#24 0x7f04d456b690 base::Thread::ThreadMain()
-#25 0x7f04d4565a1a base::(anonymous namespace)::ThreadFunc()
-#26 0x7f04ce01f0a5 start_thread
+#3 0x755306b93924 content::BrowserGpuMemoryBufferManager::HandleCreateGpuMemoryBufferOnIO()
+#4 0x7553091f11f3 base::debug::TaskAnnotator::RunTask()
+#5 0x7553092171ed base::MessageLoop::RunTask()
+#6 0x755309217498 base::MessageLoop::DeferOrRunPendingTask()
+#7 0x7553092178d6 base::MessageLoop::DoWork()
+#8 0x755309219269 base::MessagePumpLibevent::Run()
+#9 0x755309216f67 base::MessageLoop::RunHandler()
+#10 0x75530924085e base::RunLoop::Run()
+#11 0x755306a8fa96 content::BrowserThreadImpl::IOThreadRun()
+#12 0x755306a8fc49 content::BrowserThreadImpl::Run()
+#13 0x755309272c42 base::Thread::ThreadMain()
+#14 0x75530926d0c3 base::(anonymous namespace)::ThreadFunc()
+#15 0x755308efb558 <unknown>
+#16 0x7553011f708d clone
+
+// callback
+#1 0x718640c9fa42 content::BrowserGpuMemoryBufferManager::HandleGpuMemoryBufferCreatedOnIO()
+#2 0x718640c9fe7e content::BrowserGpuMemoryBufferManager::GpuMemoryBufferCreatedOnIO()
+#3 0x718640ca03ed base::internal::Invoker<base::internal::BindState<void (content::BrowserGpuMemoryBufferManager::*)(gfx::GenericSharedMemoryId, int, int, int, base::Callback<void (gfx::GpuMemoryBufferHandle const&), (base::internal::CopyMode)1, (base::internal::RepeatMode)1> const&, gfx::GpuMemoryBufferHandle const&, content::GpuProcessHost::BufferCreationStatus), base::internal::UnretainedWrapper<content::BrowserGpuMemoryBufferManager>, gfx::GenericSharedMemoryId, int, int, int, base::Callback<void (gfx::GpuMemoryBufferHandle const&), (base::internal::CopyMode)1, (base::internal::RepeatMode)1> >, void (gfx::GpuMemoryBufferHandle const&, content::GpuProcessHost::BufferCreationStatus)>::Run(base::internal::BindStateBase*, gfx::GpuMemoryBufferHandle const&, content::GpuProcessHost::BufferCreationStatus&&)
+#4 0x718640cb27d6 content::GpuProcessHost::OnGpuMemoryBufferCreated()
+#5 0x718640aabb86 ui::mojom::GpuService_CreateGpuMemoryBuffer_ForwardToCallback::Accept()
+#6 0x718642fea76c mojo::InterfaceEndpointClient::HandleValidatedMessage()
+#7 0x718642ff123f mojo::internal::MultiplexRouter::ProcessIncomingMessage()
+#8 0x718642ff0c87 mojo::internal::MultiplexRouter::Accept()
+#9 0x718642fe826a mojo::Connector::ReadSingleMessage()
+#10 0x718642fe87d2 mojo::Connector::ReadAllAvailableMessages()
+#11 0x7186432503ab mojo::SimpleWatcher::OnHandleReady()
+#12 0x7186432505eb mojo::SimpleWatcher::Context::Notify()
+#13 0x71864324fcdd mojo::SimpleWatcher::Context::CallNotify()
+#14 0x71863f7969e8 mojo::edk::Watch::InvokeCallback()
+#15 0x71863f794eed mojo::edk::RequestContext::~RequestContext()
+#16 0x71863f78a304 mojo::edk::NodeChannel::OnChannelMessage()
+#17 0x71863f77c576 mojo::edk::Channel::OnReadComplete()
+#18 0x71863f77d773 mojo::edk::(anonymous namespace)::ChannelPosix::OnFileCanReadWithoutBlocking()
+#19 0x718643324f0c base::MessagePumpLibevent::OnLibeventNotification()
+#20 0x7186433c6817 event_base_loop
+#21 0x718643325226 base::MessagePumpLibevent::Run()
+#22 0x718643322f67 base::MessageLoop::RunHandler()
+#23 0x71864334c85e base::RunLoop::Run()
+#24 0x718640b9ba96 content::BrowserThreadImpl::IOThreadRun()
+#25 0x718640b9bc49 content::BrowserThreadImpl::Run()
+#26 0x71864337ec42 base::Thread::ThreadMain()
+#27 0x7186433790c3 base::(anonymous namespace)::ThreadFunc()
+#28 0x718643007558 <unknown>
+#29 0x71863b30308d clone
 ```
 
 * (Optional) GPU process: create GpuMemoryBuffer backed gpu memory
@@ -182,29 +248,34 @@ GpuMemoryBufferFactorySurfaceTexture::CreateGpuMemoryBuffer()
 #1 0x7fc39c63621e ui::GbmMapPixmapIntel::Initialize()
 #2 0x7fc39c636801 ui::GbmMapPixmapIntel::CreatePixmap()
 #3 0x7fc39c633aa1 ui::GbmSurfaceFactory::CreateNativePixmap()
-#4 0x7fc39a77569f ui::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
-#5 0x7fc3a1bffe16 content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateGpuMemoryBuffer()
+#1 0x7ab31b4ffe80 gpu::GpuMemoryBufferFactoryNativePixmap::CreateGpuMemoryBuffer()
 ####
 # in IO thread(!?)
-#6 0x7fc3a1bf5e28 content::(anonymous namespace)::GpuChannelManagerMessageFilter::OnMessageReceived()
-#7 0x7fc3a31df55e IPC::(anonymous namespace)::TryFiltersImpl()
-#8 0x7fc3a31df7ef IPC::MessageFilterRouter::TryFilters()
-#9 0x7fc3a31d3c6b IPC::ChannelProxy::Context::TryFilters()
-#10 0x7fc3a31dc889 IPC::SyncChannel::SyncContext::OnMessageReceived()
-#11 0x7fc3a31d544d IPC::internal::ChannelReader::DispatchInputData()
-#12 0x7fc3a31d596b IPC::internal::ChannelReader::ProcessIncomingMessages()
-#13 0x7fc3a31d1d62 IPC::ChannelPosix::OnFileCanReadWithoutBlocking()
-#14 0x7fc3a3a9f598 base::MessagePumpLibevent::FileDescriptorWatcher::OnFileCanReadWithoutBlocking()
-#15 0x7fc3a3a9f7ae base::MessagePumpLibevent::OnLibeventNotification()
-#16 0x7fc3a3b5b153 event_base_loop
-#17 0x7fc3a3a9e3b9 base::MessagePumpLibevent::Run()
-#18 0x7fc3a3adefe7 base::MessageLoop::RunHandler()
-#19 0x7fc3a3b02e88 base::RunLoop::Run()
-#20 0x7fc3a3adb0d5 base::MessageLoop::Run()
-#21 0x7fc3a3b2a2f6 base::Thread::ThreadMain()
-#22 0x7fc3a3b2490a base::(anonymous namespace)::ThreadFunc()
-#23 0x7fc39d328234 <unknown>
-#24 0x7fc39ca54e6d clone
+#2 0x7ab31be6d715 ui::GpuService::CreateGpuMemoryBuffer()
+#3 0x7ab31be7b1f4 ui::mojom::GpuServiceStubDispatch::AcceptWithResponder()
+#4 0x7ab31be70632 ui::mojom::GpuServiceStub<>::AcceptWithResponder()
+#5 0x7ab31e3b666c mojo::InterfaceEndpointClient::HandleValidatedMessage()
+#6 0x7ab31e3bd23f mojo::internal::MultiplexRouter::ProcessIncomingMessage()
+#7 0x7ab31e3bcc87 mojo::internal::MultiplexRouter::Accept()
+#8 0x7ab31e3b426a mojo::Connector::ReadSingleMessage()
+#9 0x7ab31e3b47d2 mojo::Connector::ReadAllAvailableMessages()
+#10 0x7ab31e61c3ab mojo::SimpleWatcher::OnHandleReady()
+#11 0x7ab31e61c5eb mojo::SimpleWatcher::Context::Notify()
+#12 0x7ab31e61bcdd mojo::SimpleWatcher::Context::CallNotify()
+#13 0x7ab31ab629e8 mojo::edk::Watch::InvokeCallback()
+#14 0x7ab31ab60eed mojo::edk::RequestContext::~RequestContext()
+#15 0x7ab31ab56304 mojo::edk::NodeChannel::OnChannelMessage()
+#16 0x7ab31ab48576 mojo::edk::Channel::OnReadComplete()
+#17 0x7ab31ab49773 mojo::edk::(anonymous namespace)::ChannelPosix::OnFileCanReadWithoutBlocking()
+#18 0x7ab31e6f0f0c base::MessagePumpLibevent::OnLibeventNotification()
+#19 0x7ab31e792817 event_base_loop
+#20 0x7ab31e6f1226 base::MessagePumpLibevent::Run()
+#21 0x7ab31e6eef67 base::MessageLoop::RunHandler()
+#22 0x7ab31e71885e base::RunLoop::Run()
+#23 0x7ab31e74ac42 base::Thread::ThreadMain()
+#24 0x7ab31e7450c3 base::(anonymous namespace)::ThreadFunc()
+#25 0x7ab31e3d3558 <unknown>
+#26 0x7ab3166cf08d clone
 ```
 
 * Render process: create GpuMemoryBuffer by handle
