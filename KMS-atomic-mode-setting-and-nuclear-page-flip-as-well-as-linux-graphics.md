@@ -1,7 +1,9 @@
 # Linux graphics
+[[http://moi.vonos.net/linux/graphics-stack-png.png]]
 ## Doc
-* [Linux graphics](https://keyj.emphy.de/files/linuxgraphics_en.pdf)
-* [The Linux graphics stack](http://blog.mecheye.net/2012/06/the-linux-graphics-stack/)
+* [Linux graphics demystified](https://keyj.emphy.de/files/linuxgraphics_en.pdf)
+* [POPULAR: The Linux graphics stack](http://blog.mecheye.net/2012/06/the-linux-graphics-stack/)
+* [Linux graphics stack overview](http://moi.vonos.net/linux/graphics-stack/)
 
 # Legacy mode setting
 [[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-dade12aa9127c64406e41cdf8d7f80694c134db2.svg]]
