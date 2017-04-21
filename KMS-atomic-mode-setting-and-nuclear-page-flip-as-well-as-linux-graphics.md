@@ -1,3 +1,7 @@
+# Linux graphics
+## Doc
+* [Linux graphics](https://keyj.emphy.de/files/linuxgraphics_en.pdf)
+
 # Legacy mode setting
 [[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-dade12aa9127c64406e41cdf8d7f80694c134db2.svg]]
 [[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-6445c75fc4859992454fd377127d4d309e82f09a.svg]]
