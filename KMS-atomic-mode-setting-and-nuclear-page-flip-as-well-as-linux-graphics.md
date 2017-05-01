@@ -2,6 +2,7 @@
 [[http://moi.vonos.net/linux/graphics-stack-png.png]]
 ## Doc
 * [Linux graphics demystified](https://keyj.emphy.de/files/linuxgraphics_en.pdf)
+* [Anatomy of an Atomic KMS Driver e.g. rcar](http://events.linuxfoundation.org/sites/events/files/slides/20151005-elce.pdf)
 * [POPULAR: The Linux graphics stack](http://blog.mecheye.net/2012/06/the-linux-graphics-stack/)
 * [Linux graphics stack overview](http://moi.vonos.net/linux/graphics-stack/)
 * [My dma-buf mmap page](https://github.com/ds-hwang/wiki/wiki/dma-buf-mmap)
