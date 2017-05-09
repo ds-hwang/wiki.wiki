@@ -6,6 +6,7 @@
 * [POPULAR: The Linux graphics stack](http://blog.mecheye.net/2012/06/the-linux-graphics-stack/)
 * [Linux graphics stack overview](http://moi.vonos.net/linux/graphics-stack/)
 * [My dma-buf mmap page](https://github.com/ds-hwang/wiki/wiki/dma-buf-mmap)
+* [Linux doc](https://www.kernel.org/doc/gorman/html/understand/)
 
 # Legacy mode setting
 [[https://01.org/linuxgraphics/gfx-docs/drm/_images/DOT-dade12aa9127c64406e41cdf8d7f80694c134db2.svg]]
