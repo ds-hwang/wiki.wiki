@@ -341,6 +341,10 @@ chroot $ ~/trunk/src/scripts/update_kernel.sh --remote 10.10.15.214
 chroot $ cros_workon stop --board=amd64-generic sys-kernel/chromeos-kernel-3_14
 ```
 
+### deploy single package
+* [cros deploy](https://sites.google.com/a/chromium.org/dev/chromium-os/build/cros-deploy?pli=1) 
+
+
 ### tests
 * [autotest](http://www.chromium.org/chromium-os/testing/test-code-labs/autotest-client-tests)
 ```
