@@ -593,3 +593,45 @@ content::GpuMemoryBufferFactoryOzoneNativeBuffer::CreateImageForGpuMemoryBuffer(
 #0 DrmDeviceManager::AddDrmDevice
 #1 DrmGpuPlatformSupport::OnAddGraphicsDevice
 ```
+
+## HardwareDisplayController install
+* Broswer process
+```
+#1 0x5c231771b570 ui::DrmGpuPlatformSupportHost::GpuConfigureNativeDisplay()
+#2 0x5c23177144a5 ui::DrmDisplayHost::Configure()
+#3 0x5c231b65ba96 display::ConfigureDisplaysTask::Run()
+#4 0x5c231b643463 display::UpdateDisplayConfigurationTask::EnterState()
+#5 0x5c231b64317e display::UpdateDisplayConfigurationTask::OnDisplaysUpdated()
+#6 0x5c23177161e7 ui::DrmDisplayHostManager::RunUpdateDisplaysCallback()
+#7 0x5c231958d5c6 base::debug::TaskAnnotator::RunTask()
+#8 0x5c2319509e7e base::MessageLoop::RunTask()
+#9 0x5c231950a26b base::MessageLoop::DeferOrRunPendingTask()
+#10 0x5c231950a5cd base::MessageLoop::DoWork()
+#11 0x5c231950c569 base::MessagePumpLibevent::Run()
+#12 0x5c2319531220 base::RunLoop::Run()
+#13 0x5c23190e4142 ChromeBrowserMainParts::MainMessageLoopRun()
+#14 0x5c2317a8ea84 content::BrowserMainLoop::RunMainMessageLoopParts()
+#15 0x5c2317a91502 content::BrowserMainRunnerImpl::Run()
+#16 0x5c2317a8a26c content::BrowserMain()
+#17 0x5c23190b0c14 content::ContentMainRunnerImpl::Run()
+#18 0x5c23190da0a9 service_manager::Main()
+#19 0x5c23190afa71 content::ContentMain()
+#20 0x5c231745cf7c ChromeMain
+```
+
+* GPU process
+```
+#1 0x581ed802daee ui::DrmWindow::SetController()
+#2 0x581ed803c852 ui::ScreenManager::UpdateControllerToWindowMapping()
+#3 0x581ed803c92d ui::ScreenManager::ConfigureDisplayController()
+#4 0x581ed801e75b ui::DrmDisplay::Configure()
+#5 0x581ed80204f2 ui::DrmGpuDisplayManager::ConfigureDisplay()
+#6 0x581ed802496d ui::DrmThread::ConfigureNativeDisplay()
+#7 0x581ed802b233 base::internal::Invoker<base::internal::BindState<void (ui::DrmThread::*)(long, std::unique_ptr<display::DisplayMode const, std::default_delete<display::DisplayMode const> >, gfx::Point const&, base::Callback<void (long, bool), (base::internal::CopyMode)0, (base::internal::RepeatMode)0>), base::internal::UnretainedWrapper<ui::DrmThread>, long, std::unique_ptr<display::DisplayMode const, std::default_delete<display::DisplayMode const> >, gfx::Point, base::Callback<void (long, bool), (base::internal::CopyMode)0, (base::internal::RepeatMode)0> >, void ()>::RunOnce(base::internal::BindStateBase*)
+#8 0x581ed9eb95b6 base::debug::TaskAnnotator::RunTask()
+#9 0x581ed9e35e6e base::MessageLoop::RunTask()
+#10 0x581ed9e3625b base::MessageLoop::DeferOrRunPendingTask()
+#11 0x581ed9e365bd base::MessageLoop::DoWork()
+#12 0x581ed9e38559 base::MessagePumpLibevent::Run()
+
+```
