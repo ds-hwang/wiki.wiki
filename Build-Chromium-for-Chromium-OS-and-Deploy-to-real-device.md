@@ -21,6 +21,18 @@ host $ repo sync
 ```
 Optional: Add the "-g minilayout" option to do a minilayout checkout.
 
+### Get the chromium sources
+
+```
+mkdir ~/chromium && cd ~/chromium
+fetch --nohooks chromium
+```
+
+Install Build tools for ubuntu:
+```
+./src/build/install-build-deps.sh
+```
+
 ## Background
 * explain how to build image using local chromium source tree. However, it's not very different to use pre-built chromium from gs server. See inline comments
 * If you don't set up local chromium build, chrome os build system does not build chromium actually. It just downloads pre-built chromium from gs server during `./build_package`.
