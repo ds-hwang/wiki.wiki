@@ -1,6 +1,7 @@
 It's follow-up of [[Ozone egltest & GBM]]
 
-# Relevant Flags
+# Intro
+## Relevant Flags
 * --enable-hardware-overlays : if overlay is enable?
  * BrowserCompositorOverlayCandidateValidatorOzone is created if conditions are met.
  * CompositorOverlayCandidateValidatorOzone::GetStrategies() provides OverlayStrategySingleOnTop and OverlayStrategyUnderlay
@@ -15,6 +16,12 @@ It's follow-up of [[Ozone egltest & GBM]]
  * --disable-accelerated-video-decode
  * --enable-native-gpu-memory-buffers
  * --enable-gpu-memory-buffer-video-frames : overlay sw video
+
+## Check
+```
+cat /sys/kernel/debug/dri/0/i915_display_info
+cat /sys/kernel/debug/dri/0/i915_fbc_status
+```
 
 # Overlay
 ## How to test
