@@ -23,5 +23,5 @@
 * [chromium eclipse cdt](https://chromium.googlesource.com/chromium/src/+/lkgr/docs/linux_eclipse_dev.md)
 * need more exclude
 ```
-out_.*|\.git|Release|LayoutTests|buildtools|native_client|android_tools|debian_.*
+out_.*|\.git|Release|LayoutTests|buildtools|native_client|android_tools|debian_.*|ubuntu_.*|third_party|
 ```
