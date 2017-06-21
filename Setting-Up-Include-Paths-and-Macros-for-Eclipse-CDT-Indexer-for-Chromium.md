@@ -14,7 +14,7 @@
 * Go to `C/C++ General > Preprocessor Include Path, Macros etc.`
 * Click `Providers` tab, and click `CDT GCC Build Output Parser`
 * `Compiler command pattern` is `.*(clang)|(clang\+\+)`
-* Check `Project' in `Container to keep discovered entries`
+* Check `Project` in `Container to keep discovered entries`
 * Click `Apply`
 
 # ENJOY
