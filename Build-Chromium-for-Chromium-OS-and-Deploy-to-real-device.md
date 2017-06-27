@@ -74,7 +74,7 @@ chroot $ export USE="component_build chrome_media clang"
 chroot $ cros_workon start --board=$BOARD chromeos-chrome
 
 # If you supply --nowithdebug, then NDEBUG will be defined and the debugging constructs will be removed.
-chroot $ ./build_packages --board=${BOARD} [--nowithdebug]
+chroot $ ./build_packages --board=${BOARD} --withtest [--nowithdebug]
 
 # use test instead of dev to deploy via ssh
 chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test [--disk_layout=2gb-rootfs-updatable]
@@ -635,16 +635,16 @@ $ touch /var/run/disable_chrome_restart
 ### lars build
 * lars (SKL) uses proprietary Intel gpu video decoder, so need additional license term.
 ```
-./build_packages --board=${BOARD} --accept_licenses=Google-TOS
+./build_packages --board=${BOARD} --accept_licenses=Google-TOS --withtest
 ```
 
 ### Freq. commands
 * amd64-generic
 ```
-export BOARD=amd64-generic; ./build_packages --board=${BOARD}; ./build_image --board=${BOARD} --noenable_rootfs_verification test; 
+export BOARD=amd64-generic; ./build_packages --board=${BOARD} --withtest; ./build_image --board=${BOARD} --noenable_rootfs_verification test; 
 export BOARD=amd64-generic; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
-export BOARD=amd64-generic; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
-export BOARD=amd64-generic; ./setup_board --board=${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS --withtest; ./build_image --board=${BOARD} --noenable_rootfs_verification test; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; ./setup_board --board=${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS --withtest; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
 sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/Release/ /opt/google/chrome/out/
 ./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --use-cras --enable-hardware-overlays --enable-drm-atomic http://dshwang-xeon.jf.intel.com/browsertests/public/media/fullscreen.html
 ```
