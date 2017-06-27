@@ -74,7 +74,7 @@ chroot $ export USE="component_build chrome_media clang"
 chroot $ cros_workon start --board=$BOARD chromeos-chrome
 
 # If you supply --nowithdebug, then NDEBUG will be defined and the debugging constructs will be removed.
-chroot $ ./build_packages --board=${BOARD} --withtest [--nowithdebug]
+chroot $ ./build_packages --board=${BOARD} [--withtest --nowithdebug]
 
 # use test instead of dev to deploy via ssh
 chroot $ ./build_image --board=${BOARD} --noenable_rootfs_verification test [--disk_layout=2gb-rootfs-updatable]
@@ -150,6 +150,24 @@ ja-ipafonts-003.03-r1: >>>  '/build/daisy_spring/tmp/portage/logs/media-fonts:ja
 * If it doesn't work, the best way to fix is to setup board again and build again.
 ```
 chroot $ ./setup_board --board=${BOARD} --force
+```
+
+### fail to build image at last minuite
+```
+Starting fast-emerge.
+ Building package virtual/target-os-test on /build/amd64-generic
+Calculating deps...
+emerge: there are no ebuilds to satisfy "dev-libs/protobuf-python" for /mnt/host/source/src/build/images/amd64-generic/R61-9691.0.2017_06_27_1338-a1/rootfs/usr/local/.
+(dependency required by "virtual/target-chromium-os-test-1-r47::chromiumos" [binary])
+(dependency required by "virtual/target-os-test-1-r2::chromiumos" [binary])
+(dependency required by "virtual/target-os-test" [argument])
+INFO    : Unmounting image from /mnt/host/source/src/build/images/amd64-generic/R61-9691.0.2017_06_27_1338-a1/stateful and /mnt/host/source/src/build/images/amd64-generic/R61-9691.0.2017_06_27_1338-a1/rootfs
+```
+* solution: build all dependancies
+```
+emergy-${BOARD} virtual/target-chromium-os-test
+emergy-${BOARD} virtual/target-os-test
+emergy-${BOARD} dev-python/protobuf-python
 ```
 
 ### Chromeos-mrc workaround
@@ -635,16 +653,16 @@ $ touch /var/run/disable_chrome_restart
 ### lars build
 * lars (SKL) uses proprietary Intel gpu video decoder, so need additional license term.
 ```
-./build_packages --board=${BOARD} --accept_licenses=Google-TOS --withtest
+./build_packages --board=${BOARD} --accept_licenses=Google-TOS
 ```
 
 ### Freq. commands
 * amd64-generic
 ```
-export BOARD=amd64-generic; ./build_packages --board=${BOARD} --withtest; ./build_image --board=${BOARD} --noenable_rootfs_verification test; 
+export BOARD=amd64-generic; ./build_packages --board=${BOARD}; ./build_image --board=${BOARD} --noenable_rootfs_verification test; 
 export BOARD=amd64-generic; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
-export BOARD=amd64-generic; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS --withtest; ./build_image --board=${BOARD} --noenable_rootfs_verification test; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
-export BOARD=amd64-generic; ./setup_board --board=${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS --withtest; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; ./setup_board --board=${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
 sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/Release/ /opt/google/chrome/out/
 ./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-pac-url=http://autoproxy.intel.com --use-cras --enable-hardware-overlays --enable-drm-atomic http://dshwang-xeon.jf.intel.com/browsertests/public/media/fullscreen.html
 ```
