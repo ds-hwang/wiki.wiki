@@ -8,6 +8,7 @@
  * however, currently, only googler can do it.
 * So all you can do is to use live sites
  * `tools/perf/run_benchmark smoothness.key_silk_cases --browser=release --use-live-sites --also-run-disabled-tests --extra-browser-args="--force-gpu-rasterization"`
+ * `tools/perf/run_benchmark smoothness.top_25_smooth --browser=release --extra-browser-args="--enable-native-gpu-memory-buffers --enable-zero-copy --disable-gpu-rasterization" --also-run-disabled-tests`
  * `tools/perf/run_benchmark smoothness.tough_texture_upload_cases --browser=release --use-live-sites --also-run-disabled-tests --story-filter=background_color_animation.html`
 
 ## perf test
@@ -77,7 +78,9 @@ WebRtcBrowserTest*
 # ChromeOS test
 * [Running Telemetry on Chrome OS](http://www.chromium.org/developers/telemetry/running-telemetry-on-chrome-os)
 ```
-tools/perf/run_benchmark --browser=cros-chrome --extra-browser-args="--proxy-pac-url=http://autoproxy.intel.com --enable-native-gpu-memory-buffers --enable-zero-copy --disable-gpu-rasterization" --remote=10.7.200.78 smoothness.tough_texture_upload_cases --results-label="base" --story-filter=background_color_animation.html
+tools/perf/run_benchmark --browser=cros-chrome --extra-browser-args="--proxy-auto-detect --enable-native-gpu-memory-buffers --enable-zero-copy --disable-gpu-rasterization" --remote=10.7.200.78 smoothness.tough_texture_upload_cases --results-label="base" --story-filter=background_color_animation.html
+
+tools/perf/run_benchmark --browser=cros-chrome smoothness.top_25_smooth --extra-browser-args="--proxy-auto-detect --enable-native-gpu-memory-buffers --enable-zero-copy --disable-gpu-rasterization" --remote=10.7.200.78 --also-run-disabled-tests
 ```
 
 # Reference
