@@ -70,7 +70,7 @@ chroot $ set_shared_user_password.sh
 ```
 # without this env, build system uses prebuilt chromium binary.
 chroot $ export CHROME_ORIGIN=LOCAL_SOURCE
-chroot $ export USE="component_build chrome_media clang"
+chroot $ export USE="component_build chrome_media vulkan clang"
 chroot $ cros_workon start --board=$BOARD chromeos-chrome
 
 # If you supply --nowithdebug, then NDEBUG will be defined and the debugging constructs will be removed.
@@ -295,7 +295,7 @@ I guess there is a better way but it is the best way among what I found.
  * If you want to build a single package, instead of running `build_packages` you can manually run emerge. For instance the chromium package can be built with:
 ```
 $ export CHROME_ORIGIN=LOCAL_SOURCE
-$ export USE="component_build chrome_media clang"
+$ export USE="component_build chrome_media vulkan clang"
 $ emerge-peppy chromeos-base/chromeos-chrome
 ```
  * However, above command rollback your local source to release branch :( I mean that it run `git checkout <commit for release branch>` on your chromium/src
@@ -660,9 +660,9 @@ $ touch /var/run/disable_chrome_restart
 * amd64-generic
 ```
 export BOARD=amd64-generic; ./build_packages --board=${BOARD}; ./build_image --board=${BOARD} --noenable_rootfs_verification test; 
-export BOARD=amd64-generic; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
-export BOARD=amd64-generic; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
-export BOARD=amd64-generic; ./setup_board --board=${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; USE="component_build chrome_media vulkan clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; rm -rf /var/cache/chromeos-chrome/chrome-src/src/out_${BOARD}; USE="component_build chrome_media vulkan clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
+export BOARD=amd64-generic; ./setup_board --board=${BOARD}; ./build_packages --board=${BOARD} --accept_licenses=Google-TOS; ./build_image --board=${BOARD} --noenable_rootfs_verification test; USE="component_build chrome_media vulkan clang" CHROME_ORIGIN=LOCAL_SOURCE emerge-${BOARD} chromeos-chrome
 sshfs dshwang@10.7.201.142:/home/dshwang/chromiumos/chroot/var/cache/chromeos-chrome/chrome-src/src/out_amd64-generic/Release/ /opt/google/chrome/out/
 ./chrome --ui-prioritize-in-gpu-process --use-gl=egl --user-data-dir=/home/chronos/ --bwsi --login-user='$guest' --login-profile=user --incognito --proxy-auto-detect --use-cras --enable-hardware-overlays --enable-drm-atomic http://dshwang-xeon.jf.intel.com/browsertests/public/media/fullscreen.html
 ```
