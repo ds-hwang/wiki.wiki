@@ -691,6 +691,11 @@ tail -1 $1
 TERM=xterm watch -n 1 ./power.sh 1.txt
 ```
 
+* another way
+```
+TERM=xterm watch -n1 -d 'power_supply_info 2>&1 | grep "energy rate" | tee -a 1.txt'
+```
+
 # Contact
 Send me at dongseong.hwang(at)intel.com if you know a better way.
 
