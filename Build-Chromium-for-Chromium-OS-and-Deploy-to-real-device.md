@@ -122,6 +122,20 @@ chroot $ setup_board --board=${BOARD}
 * Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
 
 ## Trouble shooting.
+### outdated toolchain
+* e.g.
+```
+python "../../../../../../../home/dshwang/chrome_root/src/build/toolchain/gcc_link_wrapper.py" --output="host/genmacro" -- x86_64-pc-linux-gnu-g++ -Wl,--fatal-warnings -fPIC -Wl,-z,noexecstack -Wl,-z,now -Wl,-z,relro -Wl,-z,defs -Wl,--no-as-needed -lpthread -Wl,--as-needed -fuse-ld=gold -B../../../../../../../home/dshwang/chrome_root/src/third_party/binutils/Linux_x64/Release/bin -m64 -Wl,-O1 -Wl,--gc-sections -Wl,--gdb-index -nostdlib++ -Wl,-rpath-link=host -Wl,--disable-new-dtags -o "host/genmacro" -Wl,--start-group @"host/genmacro.rsp"  -Wl,--end-group   -ldl -lpthread -lrt 
+x86_64-pc-linux-gnu-g++.real: error: unrecognized command line option '-nostdlib++'
+[15/25661] LINK host/genstring
+FAILED: host/genstring 
+```
+
+* solution
+```
+./update_chroot
+```
+
 ### Failure to compile an image
 * Sometimes `emerge` corrupts package files. I hope `emerge` would re-try to download corrupted files but `emerge` is not that smart. If some files are corrupted, you encounter as follows
 ```
