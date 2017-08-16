@@ -1,5 +1,13 @@
 I was very confused when I read Android chromium code, because there are two path; single process hack and similar to Aura.
 
+# Test
+* [android_test_instructions](https://chromium.googlesource.com/chromium/src.git/+/master/docs/android_test_instructions.md)
+* ARC++
+```
+adb connect 10.7.200.102:22
+adb install -r out_android/Release/apks/WebViewInstrumentation.apk
+```
+
 # In conclusion
 * Clank is very similar to Aura
  * Clank runs GPU thread, not GPU Process. Refer to InProcessGPU switch.
