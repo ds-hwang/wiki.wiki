@@ -10,6 +10,11 @@
 # Video converting
 * `avconv -i foo.mkv -strict experimental -y foo.mp4`
 
+# Gopro timelapse
+```
+ffmpeg -framerate 20 -pattern_type glob -i "G001*.JPG" -c:v libx264 -pix_fmt yuv420p -movflags +faststart output.mp4
+```
+
 ## query video devices
 ```
 v4l2-ctl --list-formats-ext -d 1
