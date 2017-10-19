@@ -10,9 +10,14 @@
 # Video converting
 * `avconv -i foo.mkv -strict experimental -y foo.mp4`
 
-# Gopro timelapse
+## Gopro timelapse
 ```
 ffmpeg -framerate 20 -pattern_type glob -i "G001*.JPG" -c:v libx264 -pix_fmt yuv420p -movflags +faststart output.mp4
+```
+
+## mp4 merge
+```
+MP4Box -cat file1.mp4 -cat file2.mp4 -new mergedFile.mp4
 ```
 
 ## query video devices
