@@ -710,6 +710,11 @@ TERM=xterm watch -n 1 ./power.sh 1.txt
 TERM=xterm watch -n1 -d 'power_supply_info 2>&1 | grep "energy rate" | tee -a 1.txt'
 ```
 
+# Version
+* [ChromiumOS version overview](https://www.chromium.org/developers/version-numbers)
+* [ChromiumOS revision reference](https://chromium.googlesource.com/chromiumos/manifest-versions/+/master/paladin/buildspecs)
+* [Current release](http://cros-omahaproxy.appspot.com/)
+
 # Contact
 Send me at dongseong.hwang(at)intel.com if you know a better way.
 
