@@ -36,6 +36,28 @@
 #25 0x0fd67200d9d9 _start
 ```
 
+# Important Callstack
+* MakeCurrent()
+```
+#2 0x0c5eeb8ee7e4 gpu::gles2::GLES2DecoderImpl::MakeCurrent()
+#3 0x0c5ee943c24e gpu::GpuCommandBufferStub::OnMessageReceived()
+#4 0x0c5ee9431b48 gpu::GpuChannel::HandleMessage()
+#5 0x0c5ee94199bd gpu::Scheduler::RunNextTask()
+#6 0x0c5ee87de35a base::debug::TaskAnnotator::RunTask()
+#7 0x0c5ee8766d5e base::MessageLoop::RunTask()
+#8 0x0c5ee876712b base::MessageLoop::DeferOrRunPendingTask()
+#9 0x0c5ee8767584 base::MessageLoop::DoWork()
+#10 0x0c5ee876851a base::MessagePumpDefault::Run()
+#11 0x0c5ee878a246 base::RunLoop::Run()
+#12 0x0c5eeb19f5d5 content::GpuMain()
+#13 0x0c5ee83f9f46 content::ContentMainRunnerImpl::Run()
+#14 0x0c5ee841becd service_manager::Main()
+#15 0x0c5ee83f8ef1 content::ContentMain()
+#16 0x0c5ee6ac9b6c ChromeMain
+#17 0x745964807816 __libc_start_main
+#18 0x0c5ee6ac99d9 _start
+```
+
 # Tips
 ## StackTrace in gles2_implemention.cc 
 ```
