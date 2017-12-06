@@ -1,4 +1,4 @@
-# Stack Trace
+# Initialization
 
 * gpu::GpuCommandBufferStub::Initialize()
 ```
@@ -34,4 +34,51 @@
 #6 0x0fd67497edd8 gpu::GpuCommandBufferStub::Initialize()
 ...
 #25 0x0fd67200d9d9 _start
+```
+
+# Tips
+## StackTrace in gles2_implemention.cc 
+```
+diff --git a/gpu/command_buffer/client/BUILD.gn b/gpu/command_buffer/client/BUILD.gn
+index 30c6f60..3c32b12 100644
+--- a/gpu/command_buffer/client/BUILD.gn
++++ b/gpu/command_buffer/client/BUILD.gn
+@@ -5,6 +5,8 @@
+ # The files here go into the "gpu" component in a component build (with
+ # "command_buffer_client" and "gles2_cmd_helper" just forwarding) and goes into
+ # separate static libraries in non-component build.
++import("//build/config/nacl/config.gni")
++
+ group("client") {
+   if (is_component_build) {
+     public_deps = [
+@@ -161,6 +163,9 @@ component("gles2_implementation") {
+     "//gpu/command_buffer/common:gles2_utils",
+     "//ui/gfx/geometry",
+   ]
++  if (is_nacl) {
++    defines += [ "NACL_WTF" ]
++  }
+ }
+ 
+ # Library emulates GLES2 using command_buffers.
+diff --git a/gpu/command_buffer/client/gles2_implementation.cc b/gpu/command_buffer/client/gles2_implementation.cc
+index 8cd75fe4..3025e15 100644
+--- a/gpu/command_buffer/client/gles2_implementation.cc
++++ b/gpu/command_buffer/client/gles2_implementation.cc
+@@ -4490,6 +4490,14 @@ void GLES2Implementation::BindTextureHelper(GLenum target, GLuint texture) {
+       changed = true;
+       break;
+   }
++
++  if (target == GL_FALSE) {
++    LOG(ERROR)<<"WTF GL ERROR :GL_INVALID_ENUM : glBindTexture: target was GL_FALSE";
++#ifndef NACL_WTF
++    base::debug::StackTrace().Print();
++#endif
++  }
++
+   // TODO(gman): See note #2 above.
+   if (changed) {
+     GetIdHandler(SharedIdNamespaces::kTextures)
 ```
