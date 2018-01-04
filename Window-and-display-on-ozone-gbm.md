@@ -104,6 +104,35 @@
 #11 0x7cfdaf6dffad clone
 ```
 
+## Sencondary display
+```
+#1 0x5c82c0b1075d ash::RootWindowController::CreateForSecondaryDisplay()
+#2 0x5c82c0b005f5 ash::WindowTreeHostManager::OnDisplayAdded()
+#3 0x5c82c0a8fab4 display::DisplayManager::NotifyDisplayAdded()
+#4 0x5c82c0a8c1ae display::DisplayManager::UpdateDisplaysWith()
+#5 0x5c82c0a8989c display::DisplayManager::OnNativeDisplaysChanged()
+#6 0x5c82c0a7d268 display::DisplayChangeObserver::OnDisplayModeChanged()
+#7 0x5c82c0a81e34 display::DisplayConfigurator::NotifyDisplayStateObservers()
+#8 0x5c82c0a80662 display::DisplayConfigurator::OnConfigured()
+#9 0x5c82c0a8721b display::UpdateDisplayConfigurationTask::OnStateEntered()
+#10 0x5c82c0a9c9c8 display::ConfigureDisplaysTask::Run()
+#11 0x5c82c0a9cccc display::ConfigureDisplaysTask::OnConfigured()
+#12 0x5c82bcfcbb26 _ZN4base8internal7InvokerINS0_9BindStateINS_17RepeatingCallbackIFvbEEEJbEEEFvvEE3RunEPNS0_13BindStateBaseE
+#13 0x5c82bec22ef9 base::debug::TaskAnnotator::RunTask()
+#14 0x5c82bec3e2a7 base::MessageLoop::RunTask()
+#15 0x5c82bec3eaa6 base::MessageLoop::DoWork()
+#16 0x5c82bec40429 base::MessagePumpLibevent::Run()
+#17 0x5c82bec6106a base::RunLoop::Run()
+#18 0x5c82be931678 ChromeBrowserMainParts::MainMessageLoopRun()
+#19 0x5c82bd525394 content::BrowserMainLoop::RunMainMessageLoopParts()
+#20 0x5c82bd5277c2 content::BrowserMainRunnerImpl::Run()
+#21 0x5c82bd520cac content::BrowserMain()
+#22 0x5c82be904e2c content::ContentMainRunnerImpl::Run()
+#23 0x5c82be9271df service_manager::Main()
+#24 0x5c82be903cf1 content::ContentMain()
+#25 0x5c82bce675e5 ChromeMain
+```
+
 # Initialize Display and set HardwareDisplayController
 * Browser main thread:
 ```
