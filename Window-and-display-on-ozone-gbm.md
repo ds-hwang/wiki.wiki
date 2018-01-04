@@ -104,7 +104,123 @@
 #11 0x7cfdaf6dffad clone
 ```
 
+# Initialize Display and set HardwareDisplayController
+* Browser main thread:
+```
+#1 0x59381291a309 ui::DrmGpuPlatformSupportHost::GpuRefreshNativeDisplays()
+#2 0x5938129162e6 ui::DrmDisplayHostManager::UpdateDisplays()
+#3 0x5938165e6f12 display::UpdateDisplayConfigurationTask::Run()
+#4 0x5938165e07be display::DisplayConfigurator::RunPendingConfiguration()
+#5 0x59381464f893 base::Timer::RunScheduledTask()
+#6 0x5938145e7199 base::debug::TaskAnnotator::RunTask()
+#7 0x593814602547 base::MessageLoop::RunTask()
+#8 0x593814602f5d base::MessageLoop::DoDelayedWork()
+#9 0x59381460459d base::MessagePumpLibevent::Run()
+#10 0x59381462530a base::RunLoop::Run()
+#11 0x5938142f53c8 ChromeBrowserMainParts::MainMessageLoopRun()
+#12 0x593812e886c4 content::BrowserMainLoop::RunMainMessageLoopParts()
+#13 0x593812e8aaf2 content::BrowserMainRunnerImpl::Run()
+#14 0x593812e83fdc content::BrowserMain()
+#15 0x5938142c8b7c content::ContentMainRunnerImpl::Run()
+#16 0x5938142eaf2f service_manager::Main()
+#17 0x5938142c7a41 content::ContentMain()
+#18 0x5938127b05f5 ChromeMain
+#19 0x7ce475cef736 __libc_start_main
+#20 0x5938127b0439 _start
+```
 
+* GPU proxy thread: display
+```
+#1 0x599d1901074b ui::DrmThreadMessageProxy::OnRefreshNativeDisplays()
+#3 0x599d1900f406 ui::DrmThreadMessageProxy::OnMessageReceived()
+#4 0x599d1b8c4e9d IPC::MessageFilterRouter::TryFilters()
+#5 0x599d1b8b885d IPC::ChannelProxy::Context::TryFilters()
+#6 0x599d1b8c22c7 IPC::SyncChannel::SyncContext::OnMessageReceived()
+#7 0x599d1b8b6334 IPC::ChannelMojo::OnMessageReceived()
+#8 0x599d1b8bb2fa IPC::internal::MessagePipeReader::Receive()
+#9 0x599d1b8c816f IPC::mojom::ChannelStubDispatch::Accept()
+#10 0x599d1b8cbd18 mojo::InterfaceEndpointClient::HandleValidatedMessage()
+#11 0x599d1b8bdea4 IPC::(anonymous namespace)::ChannelAssociatedGroupController::Accept()
+#12 0x599d1b8cafa2 mojo::Connector::ReadSingleMessage()
+#13 0x599d1b8cb721 mojo::Connector::ReadAllAvailableMessages()
+#14 0x599d193711f2 mojo::SimpleWatcher::DiscardReadyState()
+#15 0x599d1b8c7554 mojo::SimpleWatcher::OnHandleReady()
+#16 0x599d1b8c77cf mojo::SimpleWatcher::Context::Notify()
+#17 0x599d1b8c6af1 mojo::SimpleWatcher::Context::CallNotify()
+#18 0x599d1c180b8c mojo::edk::Watch::InvokeCallback()
+#19 0x599d1c17d661 mojo::edk::RequestContext::~RequestContext()
+#20 0x599d1c186967 mojo::edk::NodeChannel::OnChannelMessage()
+#21 0x599d1c184efe mojo::edk::Channel::OnReadComplete()
+#22 0x599d1c187abd mojo::edk::(anonymous namespace)::ChannelPosix::OnFileCanReadWithoutBlocking()
+#23 0x599d1ad182a9 base::MessagePumpLibevent::OnLibeventNotification()
+#24 0x599d1ada285c event_base_loop
+#25 0x599d1ad185f3 base::MessagePumpLibevent::Run()
+#26 0x599d1ad3925a base::RunLoop::Run()
+#27 0x599d1ad60dda base::Thread::ThreadMain()
+#28 0x599d1ad5bd6d base::(anonymous namespace)::ThreadFunc()
+#29 0x7ec3088e52b8 <unknown>
+#30 0x7ec30782afad clone
+```
+
+* GPU proxy thread: notify display changed to browser
+```
+#1 0x56c9c143ae40 ui::DrmThreadMessageProxy::OnRefreshNativeDisplaysCallback()
+#2 0x56c9c143be03 _ZN4base8internal7InvokerINS0_9BindStateIMN2ui21DrmThreadMessageProxyEKFvSt6vectorISt10unique_ptrIN7display15DisplaySnapshotESt14default_deleteIS8_EESaISB_EEEJNS_7WeakPtrIS4_EEEEEFvSD_EE7RunOnceEPNS0_13BindStateBaseEOSD_
+#3 0x56c9c143c0a2 _ZN4base8internal13FunctorTraitsINS_12OnceCallbackIFvSt6vectorISt10unique_ptrIN7display15DisplaySnapshotESt14default_deleteIS6_EESaIS9_EEEEEvE6InvokeISD_JSB_EEEvOT_DpOT0_
+#4 0x56c9c3122fd9 base::debug::TaskAnnotator::RunTask()
+#5 0x56c9c313e387 base::MessageLoop::RunTask()
+#6 0x56c9c313eb86 base::MessageLoop::DoWork()
+#7 0x56c9c3140509 base::MessagePumpLibevent::Run()
+...
+```
+
+* Browser main thread: notified
+```
+#1 0x592e868696f5 ui::DrmDisplayHostManager::GpuHasUpdatedNativeDisplays()
+#2 0x592e8686b719 ui::DrmGpuPlatformSupportHost::OnUpdateNativeDisplays()
+#3 0x592e8686b4ba ui::DrmGpuPlatformSupportHost::OnMessageReceivedForDrmDisplayHostManager()
+#4 0x592e8686b425 ui::DrmGpuPlatformSupportHost::OnMessageReceived()
+#5 0x592e88538ee9 base::debug::TaskAnnotator::RunTask()
+#6 0x592e88554297 base::MessageLoop::RunTask()
+#7 0x592e88554a96 base::MessageLoop::DoWork()
+#8 0x592e88556419 base::MessagePumpLibevent::Run()
+#9 0x592e8857705a base::RunLoop::Run()
+#10 0x592e88247118 ChromeBrowserMainParts::MainMessageLoopRun()
+#11 0x592e86dda414 content::BrowserMainLoop::RunMainMessageLoopParts()
+#12 0x592e86ddc842 content::BrowserMainRunnerImpl::Run()
+#13 0x592e86dd5d2c content::BrowserMain()
+#14 0x592e8821a8cc content::ContentMainRunnerImpl::Run()
+#15 0x592e8823cc7f service_manager::Main()
+#16 0x592e88219791 content::ContentMain()
+#17 0x592e867025f5 ChromeMain
+#18 0x79eb1a903736 __libc_start_main
+#19 0x592e86702439 _start
+```
+
+* Browser main thread: notify
+```
+#1 0x5babbb7b26ba ui::DrmGpuPlatformSupportHost::GpuConfigureNativeDisplay()
+#2 0x5babbb7ac7a5 ui::DrmDisplayHost::Configure()
+#3 0x5babbf494b71 display::ConfigureDisplaysTask::Run()
+#4 0x5babbf47f07f display::UpdateDisplayConfigurationTask::EnterState()
+#5 0x5babbf47eddf display::UpdateDisplayConfigurationTask::OnDisplaysUpdated()
+#6 0x5babbb7ae287 ui::DrmDisplayHostManager::RunUpdateDisplaysCallback()
+#7 0x5babbd47ecd9 base::debug::TaskAnnotator::RunTask()
+...
+```
+
+* GPU drm thread
+```
+#1 0x58e5323b9a68 ui::DrmWindow::SetController()
+#2 0x58e5323c7aa2 ui::ScreenManager::UpdateControllerToWindowMapping()
+#3 0x58e5323c7b7d ui::ScreenManager::ConfigureDisplayController()
+#4 0x58e5323ac74b ui::DrmDisplay::Configure()
+#5 0x58e5323ae475 ui::DrmGpuDisplayManager::ConfigureDisplay()
+#6 0x58e5323b0d1d ui::DrmThread::ConfigureNativeDisplay()
+#7 0x58e5323b7443 base::internal::BindState<void (ui::DrmThread::*)(long, std::unique_ptr<display::DisplayMode, std::default_delete<display::DisplayMode> >, gfx::Point const&, base::OnceCallback<void (long, bool)>),...
+#8 0x58e53409dc79 base::debug::TaskAnnotator::RunTask()
+...
+```
 
 # page flip and vsync
 * page flip
