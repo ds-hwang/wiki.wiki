@@ -1,7 +1,7 @@
 * Let's figure out how window and display is initialized and communicate between browsers and gpu.
 
 # Initialization
-* browser
+* browser main:
 ```
 #1 0x579cec2edc93 ui::DrmWindowHost::Initialize()
 #2 0x579cec2f0a89 ui::(anonymous namespace)::OzonePlatformGbm::CreatePlatformWindow()
@@ -33,7 +33,26 @@
 #28 0x579cec180439 _start
 ```
 
-* Browser send msg
+* browser io: gpu process launched and post OnChannelEstablished()
+```
+#1 0x5c6ddd175d84 ui::DrmGpuPlatformSupportHost::OnGpuProcessLaunched()
+#2 0x5c6ddd8331ff content::GpuProcessHost::Init()
+#3 0x5c6ddd832c6b content::GpuProcessHost::Get()
+#4 0x5c6ddd822443 content::BrowserGpuChannelHostFactory::EstablishRequest::EstablishOnIO()
+#5 0x5c6ddee443f9 base::debug::TaskAnnotator::RunTask()
+#6 0x5c6ddee5f7a7 base::MessageLoop::RunTask()
+#7 0x5c6ddee5ffa6 base::MessageLoop::DoWork()
+#8 0x5c6ddee61929 base::MessagePumpLibevent::Run()
+#9 0x5c6ddee8256a base::RunLoop::Run()
+#10 0x5c6ddd6efd08 content::BrowserThreadImpl::IOThreadRun()
+#11 0x5c6ddd6efee4 content::BrowserThreadImpl::Run()
+#12 0x5c6ddeeaa0ea base::Thread::ThreadMain()
+#13 0x5c6ddeea507d base::(anonymous namespace)::ThreadFunc()
+#14 0x7deb470612b8 <unknown>
+#15 0x7deb45fa6fad clone
+```
+
+* Browser main: send msg
 ```
 #1 0x5c3a3d50abbf ui::DrmGpuPlatformSupportHost::GpuCreateWindow()
 #2 0x5c3a3d50e4c1 ui::DrmWindowHost::OnGpuThreadReady()
@@ -54,6 +73,14 @@
 #17 0x7c8875b13736 __libc_start_main
 #18 0x5c3a3d3a0439 _start
 ``` 
+
+* (optional) browser main: request frame sink
+```
+#1 0x5b80ec851a69 content::GpuProcessTransportFactory::CreateLayerTreeFrameSink()
+#2 0x5b80eef06be4 ui::Compositor::RequestNewLayerTreeFrameSink()
+#3 0x5b80edb9e2b9 base::debug::TaskAnnotator::RunTask()
+...
+```
 
 * GPU mojo thread
 ```
