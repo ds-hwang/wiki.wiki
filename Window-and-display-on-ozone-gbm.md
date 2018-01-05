@@ -133,6 +133,38 @@
 #25 0x5c82bce675e5 ChromeMain
 ```
 
+# viz Display
+* Browser main:
+```
+#1 0x57ab96a4e159 viz::Display::Initialize()
+#2 0x57ab96a80760 viz::DirectLayerTreeFrameSink::BindToClient()
+#3 0x57ab9632075e cc::LayerTreeHostImpl::InitializeRenderer()
+#4 0x57ab96397fc8 cc::SingleThreadProxy::SetLayerTreeFrameSink()
+#5 0x57ab9638ee0b cc::LayerTreeHost::SetLayerTreeFrameSink()
+#6 0x57ab96a29db2 ui::Compositor::SetLayerTreeFrameSink()
+#7 0x57ab94376c82 content::GpuProcessTransportFactory::EstablishedGpuChannel()
+#8 0x57ab94378fab <void (content::GpuProcessTransportFactory::*)(base::WeakPtr<ui::Compositor>, bool, int, scoped_refptr<gpu::GpuChannelHost>), void>
+#9 0x57ab94378ef7 <void (content::GpuProcessTransportFactory::*)(base::WeakPtr<ui::Compositor>, bool, int, scoped_refptr<gpu::GpuChannelHost>),
+#10 0x57ab940a0fc9 content::BrowserGpuChannelHostFactory::EstablishGpuChannel()
+#11 0x57ab94375aa5 content::GpuProcessTransportFactory::CreateLayerTreeFrameSink()
+#12 0x57ab96a2aac4 ui::Compositor::RequestNewLayerTreeFrameSink()
+#13 0x57ab956c2199 base::debug::TaskAnnotator::RunTask()
+#14 0x57ab956dd547 base::MessageLoop::RunTask()
+#15 0x57ab956ddd46 base::MessageLoop::DoWork()
+#16 0x57ab956df6c9 base::MessagePumpLibevent::Run()
+#17 0x57ab9570030a base::RunLoop::Run()
+#18 0x57ab953d03c8 ChromeBrowserMainParts::MainMessageLoopRun()
+#19 0x57ab93f636c4 content::BrowserMainLoop::RunMainMessageLoopParts()
+#20 0x57ab93f65af2 content::BrowserMainRunnerImpl::Run()
+#21 0x57ab93f5efdc content::BrowserMain()
+#22 0x57ab953a3b7c content::ContentMainRunnerImpl::Run()
+#23 0x57ab953c5f2f service_manager::Main()
+#24 0x57ab953a2a41 content::ContentMain()
+#25 0x57ab9388b5f5 ChromeMain
+#26 0x7ab02bc5e736 __libc_start_main
+#27 0x57ab9388b439 _start
+```
+
 # Initialize Display and set HardwareDisplayController
 * Browser main thread:
 ```
