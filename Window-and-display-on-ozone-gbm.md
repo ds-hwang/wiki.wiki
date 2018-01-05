@@ -162,6 +162,7 @@
 
 # viz Display
 * Browser main:
+ * content::GpuProcessTransportFactory::EstablishedGpuChannel() creates lots of objects. e.g. display
 ```
 #1 0x57ab96a4e159 viz::Display::Initialize()
 #2 0x57ab96a80760 viz::DirectLayerTreeFrameSink::BindToClient()
