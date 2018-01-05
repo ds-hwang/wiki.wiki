@@ -54,6 +54,7 @@
 ```
 
 * Browser main: send msg
+  * send gfx::AcceleratedWidget to GPU
 ```
 #1 0x5c3a3d50abbf ui::DrmGpuPlatformSupportHost::GpuCreateWindow()
 #2 0x5c3a3d50e4c1 ui::DrmWindowHost::OnGpuThreadReady()
