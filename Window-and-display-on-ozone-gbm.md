@@ -164,7 +164,8 @@
 
 # viz Display
 * Browser main:
- * content::GpuProcessTransportFactory::EstablishedGpuChannel() creates lots of objects. e.g. display
+  * content::GpuProcessTransportFactory::EstablishedGpuChannel() creates lots of objects. 
+  * e.g. context_provider, output_surface, vsync_callback, display
 ```
 #1 0x57ab96a4e159 viz::Display::Initialize()
 #2 0x57ab96a80760 viz::DirectLayerTreeFrameSink::BindToClient()
@@ -221,6 +222,7 @@
 ```
 
 * GPU proxy thread: display
+  * DrmThreadMessageProxy::OnRefreshNativeDisplays() calls DrmThread::RefreshNativeDisplays(), which calls DrmGpuDisplayManager::GetDisplays(), which creates DrmDisplay!!
 ```
 #1 0x599d1901074b ui::DrmThreadMessageProxy::OnRefreshNativeDisplays()
 #3 0x599d1900f406 ui::DrmThreadMessageProxy::OnMessageReceived()
