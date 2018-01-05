@@ -2,7 +2,7 @@
 
 # Initialization
 * browser main:
- * AshWindowTreeHostPlatform::AshWindowTreeHostPlatform() create compositor
+ ** WindowTreeHostPlatform::WindowTreeHostPlatform() create compositor
 ```
 #1 0x579cec2edc93 ui::DrmWindowHost::Initialize()
 #2 0x579cec2f0a89 ui::(anonymous namespace)::OzonePlatformGbm::CreatePlatformWindow()
