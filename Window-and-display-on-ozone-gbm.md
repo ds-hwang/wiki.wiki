@@ -303,6 +303,7 @@
 ```
 
 * GPU drm thread
+  * ui::ScreenManager::UpdateControllerToWindowMapping() executes actual modeset.
 ```
 #1 0x58e5323b9a68 ui::DrmWindow::SetController()
 #2 0x58e5323c7aa2 ui::ScreenManager::UpdateControllerToWindowMapping()
