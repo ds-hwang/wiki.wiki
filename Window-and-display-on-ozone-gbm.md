@@ -355,3 +355,33 @@
 #14 0x58fc3ac1db39 base::debug::TaskAnnotator::RunTask()
 ...
 ```
+
+# how viz::Surface, cc::SurfaceLayer, OutputSurface, Overlay are associated
+* cc::SurfaceLayer got viz::SurfaceInfo
+  * DelegatedFrameHost access Layer via `render_widget_host_view_->window_->layer()`
+```
+0 0x5b2868e33f2c base::debug::StackTrace::StackTrace()
+#1 0x5b286c287343 cc::SurfaceLayer::SetPrimarySurfaceInfo()
+#2 0x5b286a19fe80 ui::Layer::SetShowPrimarySurface()
+#3 0x5b2867af0c2d content::DelegatedFrameHost::OnFirstSurfaceActivation()
+#4 0x5b286a1be497 viz::HostFrameSinkManager::OnFirstSurfaceActivation()
+#5 0x5b286a202923 viz::SurfaceManager::FirstSurfaceActivation()
+#6 0x5b286a1fdcc0 viz::Surface::ActivateFrame()
+#7 0x5b286a1fd534 viz::Surface::QueueFrame()
+#8 0x5b286a1efe1d viz::CompositorFrameSinkSupport::SubmitCompositorFrame()
+#9 0x5b2867af0965 content::DelegatedFrameHost::SubmitCompositorFrame()
+#10 0x5b2867991b70 content::RenderWidgetHostViewAura::SubmitCompositorFrame()
+#11 0x5b286798b64d content::RenderWidgetHostImpl::SubmitCompositorFrame()
+#12 0x5b286745e865 viz::mojom::CompositorFrameSinkStubDispatch::Accept()
+#13 0x5b2869a05358 mojo::InterfaceEndpointClient::HandleValidatedMessage()
+#14 0x5b2869a0c117 mojo::internal::MultiplexRouter::ProcessIncomingMessage()
+#15 0x5b2869a0b8ed mojo::internal::MultiplexRouter::Accept()
+#16 0x5b2869a045e2 mojo::Connector::ReadSingleMessage()
+#17 0x5b2869a04d61 mojo::Connector::ReadAllAvailableMessages()
+#18 0x5b28674aa832 mojo::SimpleWatcher::DiscardReadyState()
+#19 0x5b2869a00b94 mojo::SimpleWatcher::OnHandleReady()
+#20 0x5b2868e34729 base::debug::TaskAnnotator::RunTask()
+...
+#34 0x5b2866ffe439 _start
+```
+
