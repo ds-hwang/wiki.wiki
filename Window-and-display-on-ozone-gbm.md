@@ -337,7 +337,9 @@
 #16 0x58fc38de7439 _start
 ```
 
-* vsync
+## vsync
+* GPU process:
+  * PassThroughImageTransportSurface::SendVSyncUpdateIfAvailable() callback
 ```
 #1 0x58fc38f3a123 ui::DrmWindowProxy::GetVSyncParameters()
 #2 0x58fc3b94afdd gpu::PassThroughImageTransportSurface::SendVSyncUpdateIfAvailable()
@@ -353,6 +355,41 @@
 #12 0x58fc3e1dd8fe gpu::GpuChannel::HandleMessage()
 #13 0x58fc3e107c90 gpu::Scheduler::RunNextTask()
 #14 0x58fc3ac1db39 base::debug::TaskAnnotator::RunTask()
+...
+```
+
+* GPU process: callback called like
+```
+void GpuCommandBufferStub::UpdateVSyncParameters(base::TimeTicks timebase,
+                                                 base::TimeDelta interval) {
+  Send(new GpuCommandBufferMsg_UpdateVSyncParameters(route_id_, timebase,
+                                                     interval));
+}
+
+[16817:16817:0112/040212.105806:ERROR:gpu_command_buffer_stub.cc(384)] timebase:32344298644 bogo-microseconds interval:0.016666 s
+[16817:16817:0112/040212.110003:ERROR:gpu_command_buffer_stub.cc(384)] timebase:32344299646 bogo-microseconds interval:0.011111 s
+
+```
+
+* Browser: frame source got vsync
+  * [how to calculate next time](https://cs.chromium.org/chromium/src/components/viz/common/frame_sinks/delay_based_time_source.cc?type=cs&q=DelayBasedTimeSource::PostNextTickTask)
+```
+#1 0x55fc9b069180 viz::DelayBasedBeginFrameSource::OnUpdateVSyncParameters()
+#2 0x55fc9b6f604a ui::Compositor::SetDisplayVSyncParameters()
+#3 0x55fc98673274 gpu::CommandBufferProxyImpl::OnUpdateVSyncParameters()
+#4 0x55fc98673135 _ZN3IPC8MessageTI46GpuCommandBufferMsg_UpdateVSyncParameters_MetaNSt3__15tupleIJN4base9TimeTicksENS4_9TimeDeltaEEEEvE8DispatchIN3gpu22CommandBufferProxyImplESB_vMSB_FvS5_S6_EEEbPKNS_7MessageEPT_PT0_PT1_T2_
+#5 0x55fc98672624 gpu::CommandBufferProxyImpl::OnMessageReceived()
+#6 0x55fc98678c9c _ZN4base8internal7InvokerINS0_9BindStateINS0_18IgnoreResultHelperIMN3IPC8ListenerEFbRKNS4_7MessageEEEEJNS_7WeakPtrIS5_EES6_EEEFvvEE3RunEPNS0_13BindStateBaseE
+#7 0x55fc9a34b3b9 base::debug::TaskAnnotator::RunTask()
+...
+#19 0x55fc984ee655 ChromeMain
+```
+
+* Browser: vsync observer is notified. e.g. DelegatedFrameHost, Exo
+```
+#1 0x5a97fdc73f20 content::DelegatedFrameHost::OnUpdateVSyncParameters()
+#2 0x5a980037a3e3 ui::CompositorVSyncManager::NotifyObservers()
+#3 0x5a98003791fd ui::Compositor::SetDisplayVSyncParameters()
 ...
 ```
 
