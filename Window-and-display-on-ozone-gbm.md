@@ -385,3 +385,18 @@
 #34 0x5b2866ffe439 _start
 ```
 
+* BufferQueue next frame
+```
+#1 0x57f857bbdc59 viz::BufferQueue::BindFramebuffer()
+#2 0x57f857ba3c8b viz::GLRenderer::BindFramebufferToOutputSurface()
+#3 0x57f857bde395 viz::DirectRenderer::UseRenderPass()
+#4 0x57f857bdda53 viz::DirectRenderer::DrawRenderPass()
+#5 0x57f857bdd65b viz::DirectRenderer::DrawRenderPassAndExecuteCopyRequests()
+#6 0x57f857bdd24f viz::DirectRenderer::DrawFrame()
+#7 0x57f857b93355 viz::Display::DrawAndSwap()
+#8 0x57f857b95264 viz::DisplayScheduler::DrawAndSwap()
+#9 0x57f857b9437a viz::DisplayScheduler::OnBeginFrameDeadline()
+#10 0x57f8567c4589 base::debug::TaskAnnotator::RunTask()
+...
+#24 0x57f854967499 _start
+```
