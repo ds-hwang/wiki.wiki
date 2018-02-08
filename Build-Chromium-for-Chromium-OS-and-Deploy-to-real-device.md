@@ -724,6 +724,13 @@ TERM=xterm watch -n 1 ./power.sh 1.txt
 TERM=xterm watch -n1 -d 'power_supply_info 2>&1 | grep "energy rate" | tee -a 1.txt'
 ```
 
+## GPU debug
+* `intel_gpu_top`
+* mesa debug message: `export INTEL_DEBUG=perf`
+* drm debug message: forget :(
+* drm error log: `cat /sys/class/drm/card0/error`
+* display info: `TERM=xterm watch -n1 -d cat /sys/kernel/debug/dri/0/i915_display_info`
+
 # Version
 * [ChromiumOS version overview](https://www.chromium.org/developers/version-numbers)
 * [ChromiumOS revision reference](https://chromium.googlesource.com/chromiumos/manifest-versions/+/master/paladin/buildspecs)
