@@ -437,3 +437,93 @@ void GpuCommandBufferStub::UpdateVSyncParameters(base::TimeTicks timebase,
 ...
 #24 0x57f854967499 _start
 ```
+
+## BeginFrameDeadline
+* ScheduleBeginFrameDeadline() for various reasons.
+```
+[12032:12032:0209/102305.569078:ERROR:display_scheduler.cc(421)] ScheduleBeginFrameDeadline mode:kImmediate
+#1 0x57307491bc89 viz::DisplayScheduler::ScheduleBeginFrameDeadline()
+#2 0x57307491a4fd viz::DisplayScheduler::ProcessSurfaceDamage()
+#3 0x57307491b2c4 viz::DisplayScheduler::OnSurfaceDamaged()
+#4 0x57307495c5c4 viz::SurfaceManager::SurfaceModified()
+#5 0x57307495c665 viz::SurfaceManager::SurfaceActivated()
+#6 0x573074956744 viz::Surface::ActivateFrame()
+#7 0x57307495605f viz::Surface::QueueFrame()
+#8 0x57307494865f viz::CompositorFrameSinkSupport::SubmitCompositorFrame()
+#9 0x57307494b48f viz::DirectLayerTreeFrameSink::SubmitCompositorFrame()
+#10 0x5730741e8a7c cc::LayerTreeHostImpl::DrawLayers()
+#11 0x5730742644a5 cc::SingleThreadProxy::DoComposite()
+#12 0x573074264fb3 cc::SingleThreadProxy::ScheduledActionDrawIfPossible()
+#13 0x573074272f44 cc::Scheduler::DrawIfPossible()
+#14 0x573074270673 cc::Scheduler::ProcessScheduledActions()
+#15 0x573074270380 cc::Scheduler::OnBeginImplFrameDeadline()
+#16 0x573074272128 cc::Scheduler::BeginImplFrameWithDeadline()
+#17 0x573074271d7a cc::Scheduler::OnBeginFrameDerivedImpl()
+#18 0x57307427c1f3 viz::BeginFrameObserverBase::OnBeginFrame()
+#19 0x57307427e428 viz::ExternalBeginFrameSource::OnBeginFrame()
+#20 0x57307427d98c viz::DelayBasedBeginFrameSource::OnTimerTick()
+#21 0x57307357b7d9 base::debug::TaskAnnotator::RunTask()
+...
+#33 0x57307174b995 ChromeMain
+
+[12032:12032:0209/102309.411530:ERROR:display_scheduler.cc(421)] ScheduleBeginFrameDeadline mode:kLate 
+#1 0x57307491bc89 viz::DisplayScheduler::ScheduleBeginFrameDeadline()
+#2 0x57307491a4fd viz::DisplayScheduler::ProcessSurfaceDamage()
+#3 0x57307491b2c4 viz::DisplayScheduler::OnSurfaceDamaged()
+#4 0x57307495c5c4 viz::SurfaceManager::SurfaceModified()
+#5 0x5730749480b9 viz::CompositorFrameSinkSupport::DidNotProduceFrame()
+#6 0x573074272ad5 cc::Scheduler::FinishImplFrame()
+#7 0x573074270388 cc::Scheduler::OnBeginImplFrameDeadline()
+#8 0x57307357b7d9 base::debug::TaskAnnotator::RunTask()
+...
+#20 0x57307174b995 ChromeMain
+
+[12032:12032:0209/102309.623276:ERROR:display_scheduler.cc(421)] ScheduleBeginFrameDeadline mode:kLate 
+#1 0x57307491bc89 viz::DisplayScheduler::ScheduleBeginFrameDeadline()
+#2 0x57307491af1e viz::DisplayScheduler::OnBeginFrameDerivedImpl()
+#3 0x57307427c1f3 viz::BeginFrameObserverBase::OnBeginFrame()
+#4 0x57307427d98c viz::DelayBasedBeginFrameSource::OnTimerTick()
+#5 0x57307357b7d9 base::debug::TaskAnnotator::RunTask()
+...
+#17 0x57307174b995 ChromeMain
+```
+
+* OnBeginFrameDeadline notify drawn to clients and overlay
+```
+#1 0x5ac508028fef viz::Surface::RunDrawCallback()
+#2 0x5ac507fea7cc viz::Display::DrawAndSwap()
+#3 0x5ac507feca84 viz::DisplayScheduler::DrawAndSwap()
+#4 0x5ac507febb9a viz::DisplayScheduler::OnBeginFrameDeadline()
+#5 0x5ac506c4d7d9 base::debug::TaskAnnotator::RunTask()
+...
+#17 0x5ac504e1d995 ChromeMain
+
+#1 0x5ab9dba247c9 viz::OverlayStrategyFullscreen::Attempt()
+#2 0x5ab9dba2406f viz::OverlayProcessor::ProcessForOverlays()
+#3 0x5ab9dba20181 viz::DirectRenderer::DrawFrame()
+#4 0x5ab9db9d6b74 viz::Display::DrawAndSwap()
+#5 0x5ab9db9d8a84 viz::DisplayScheduler::DrawAndSwap()
+#6 0x5ac507febb9a viz::DisplayScheduler::OnBeginFrameDeadline()
+...
+```
+
+* NOTE: in M61, OnBeginFrameDeadline() isn't called very consistently. We expect it's called right before page flip but it's very random now
+  * in my 90Hz monitor which has 11ms interval,
+```
+// sometimes deadline is called ~1.5ms before commit. that's good
+[11957:11957:0209/141806.394806:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+[11996:12009:0209/141806.396256:ERROR:hardware_display_plane_manager_atomic.cc(92)] Commit this:0x37c3a7bb3420
+[11957:11957:0209/141806.405940:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+[11996:12009:0209/141806.406611:ERROR:hardware_display_plane_manager_atomic.cc(92)] Commit this:0x37c3a7bb3420
+[11957:11957:0209/141806.416965:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+[11996:12009:0209/141806.417803:ERROR:hardware_display_plane_manager_atomic.cc(92)] Commit this:0x37c3a7bb3420
+[11957:11957:0209/141806.428120:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+
+// sometimes deadline is called ~10ms before commit. that's baaad. deadline force the frame to display next frame lol
+[11957:11957:0209/141910.375762:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+[11996:12009:0209/141910.385293:ERROR:hardware_display_plane_manager_atomic.cc(92)] Commit this:0x37c3a7bb3420
+[11957:11957:0209/141910.385933:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+[11996:12009:0209/141910.396480:ERROR:hardware_display_plane_manager_atomic.cc(92)] Commit this:0x37c3a7bb3420
+[11957:11957:0209/141910.397745:ERROR:display_scheduler.cc(473)] OnBeginFrameDeadline
+[11996:12009:0209/141910.407497:ERROR:hardware_display_plane_manager_atomic.cc(92)] Commit this:0x37c3a7bb3420
+```
