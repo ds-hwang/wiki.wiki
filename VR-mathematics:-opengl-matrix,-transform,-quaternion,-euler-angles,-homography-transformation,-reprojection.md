@@ -169,9 +169,11 @@ const char frag_str[] = SHADER(
     });
 ```
 
+* Here's how eq`(1)` is derived
+![Homography eq](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/homography.jpg)
+
 * Here's how to get `a,b,c,d,e,f,g,h,j` from my project.
 ```
-
 void CalculateHomographyMatrix(
     float (&out_homography_matrix)[9],
     const gfx::Transform& reprojection_transform,
@@ -238,21 +240,7 @@ void CalculateHomographyMatrix(
   SkVector4 s3(s11.fData[0] / s11.fData[3], s11.fData[1] / s11.fData[3], 1, 0);
 
   // Need to compute the transform matrix source s -> target t in texture coord.
-  // It's called Homography transformation.
-  // Check http://www.ams.org/publicoutreach/feature-column/fc-2013-03
-  // Here's the result formula we will use.
-  // (tx, ty) = H(sx, sy)
-  //          = (a·sx + b·sy + c, d·sx + e·sy + f) / (g·sx + h·sy + j)
-  // glsl shader needs to know a,b,c,d,e,f,g,h,j
-  // Let say Mst = ((a,d,g),(b,e,h),(c,f,j)) in column major matrix
-  // Mst = (t0 t1 t2)·Diagonal(τ30/σ30, τ31/σ31, τ32/σ32)·(s0 s1 s2)^
-  //
-  // τ3i and σ3i are coefficients in barycentric coordinates.
-  // t3 = τ30·t0 + τ31·t1 + τ32·t2
-  // s3 = σ30·s0 + σ31·s1 + σ32·s2
-  // The coefficients can be obtained by
-  // Transpose(σ30 σ31 σ32) = (s0 s1 s2)^·s3
-  //
+  // ...
   // Let's compute Mst and send it to the shader.
 
   // τ3i won't be changed. τ3 = (-1 1 1)
@@ -281,5 +269,6 @@ void CalculateHomographyMatrix(
   To3x3(out_homography_matrix, m16);
 }
 ```
+
 
 
