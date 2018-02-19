@@ -1,2 +1,285 @@
 # OpenGL matrix
 * [clear explanation of column major matrix for OpenGL](https://www.scratchapixel.com/lessons/mathematics-physics-for-computer-graphics/geometry/row-major-vs-column-major-vector)
+
+## Column major matrix
+* e.g. `translate(x, y, z)` is
+```
+T = ((1,0,0,0), (0,1,0,0), (0,0,1,0), (x,y,z,1))
+```
+
+## Model View Projection matrix
+* [How to construct projection matrix](http://www.songho.ca/opengl/gl_projectionmatrix.html)
+* `P·V·M·v = h, for h=[-1,1]`
+* and then rasterized in the texture coord.
+```
+T·P·V·M·v = T·h = t
+T = ((0.5,0,0,0), (0,0.5,0,0), (0,0,0,0), (0.5,0.5,0,1))
+```
+
+## Reprojection
+* [Asynchronous Timewarp Examined](https://developer.oculus.com/blog/asynchronous-timewarp-examined/)
+* [Reprojection in action in youtube](https://youtu.be/WvtEXMlQQtI?t=777)
+
+**To reproject (i.e. rotation only) the given app texture, what kind of matrix is needed?** Let say the matrix is `Re`
+* `Re` will be applied to vertex (i.e. 4 points square ((-1,-1),(1,-1),(-1,1),(1,1))) in homogeneous coord in vertex shader. In general, vertex to homogeneous `v -> h` transformed by `P` (i.e. projection), `V` (i.e. view), `M` (i.e. model) matrix. `P·V·M·v = h`
+* In VR case, `M = I`, so `P·V·v = h`
+  * For given field Of view fov, `P` is
+```
+Matrix4x4 ProjectionFromFieldOfView(
+    const FieldOfView* fov) {
+  // From WebXR spec. When a user changes depth value, no way to obtain the
+  // value. Fortunately, the depth value affects the matrix insignificantly
+  // unless the user sets the depths to some extreme value.
+  constexpr float kDepthNear = 0.01f;
+  constexpr float kDepthFar = 10000.0f;
+  // Check http://www.songho.ca/opengl/gl_projectionmatrix.html
+  // default upDegrees is 45
+  float up_tan = tan(fov->upDegrees * PI / 180.0);
+  float down_tan = tan(fov->downDegrees * PI / 180.0);
+  float left_tan = tan(fov->leftDegrees * PI / 180.0);
+  float right_tan = tan(fov->rightDegrees * PI / 180.0);
+  float x_scale = 2.0f / (left_tan + right_tan);
+  float y_scale = 2.0f / (up_tan + down_tan);
+
+  /* clang-format off */
+  return Matrix4x4(
+      x_scale, 0.f, -((left_tan - right_tan) * x_scale * 0.5f), 0.f,
+      0.f, y_scale, ((up_tan - down_tan) * y_scale * 0.5f), 0.f,
+      0.f, 0.f,
+      (kDepthNear + kDepthFar) / (kDepthNear - kDepthFar),
+      (2 * kDepthFar * kDepthNear) / (kDepthNear - kDepthFar),
+      0.0f, 0.0f, -1.f, 0.0f);
+  /* clang-format on */
+}
+```
+* `V` can be decomposed by `T` (i.e. translate), `R` (i.e. rotate), `Te` (i.e. translate for eye), so `V = Te·R·T`
+* So we start from `P·Te·R·T·v = h`
+  * For given IPD (i.e. interpupillary distance) `Te = ((1,0,0,0), (0,1,0,0), (0,0,1,0), (+-IPD/2,0,0,1))`
+* As the depth info is lost, it doesn't make sense to apply inverse projection matrix `P^`. To approximate it, put the output texture at `-1` z-plane in homogeneous coord. and transform it from homogeneous coord. to view world coord.
+* The transform has the value, which the projection matrix can transform it to entire viewport on screen again.
+* Let say the transform is `Pv`. `Pv·P·Te·R·T·v = Te·R·T·v = Pv·h`
+```
+Matrix4x4 Pv(const FieldOfView* fov) {
+  // the assumed depth doesn't matter unless it's an extreme value.
+  constexpr float kAssumedDepth = 1.f;
+
+  // For x axis, [-1, 1] -> [d * l / n, d * r / n]
+  float up_tan = tan(fov->upDegrees * PI / 180.0);
+  float down_tan = tan(fov->downDegrees * PI / 180.0);
+  float left_tan = tan(fov->leftDegrees * PI / 180.0);
+  float right_tan = tan(fov->rightDegrees * PI / 180.0);
+  float x_scale = (right_tan + left_tan) / 2.f * kAssumedDepth;
+  float y_scale = (up_tan + down_tan) / 2.f * kAssumedDepth;
+  float x_translate = (right_tan - left_tan) / 2.f * kAssumedDepth;
+  float y_translate = (up_tan - down_tan) / 2.f * kAssumedDepth;
+  float z_translate = -kAssumedDepth;
+
+  // For z axis, 0 -> kAssumedDepth
+  /* clang-format off */
+  return Matrix4x4(
+      x_scale, 0.f, 0.f, x_translate,
+      0.f, y_scale, 0.f, y_translate,
+      0.f, 0.f, 1.f, z_translate,
+      0.f, 0.f, 0.f, 1.f);
+  /* clang-format on */
+}
+```
+
+* Now it's straightforward. `P·Te·dR·Te^·Pv·P·Te·R·T·v = P·Te·dR·R·T·v = P·Te·dR·Te^·Pv·h`
+* So `Re = P·Te·dR·Te^·Pv`
+
+## Lens correction
+* [Speeding up GPU barrel distortion correction in mobile VR](https://www.imgtec.com/blog/speeding-up-gpu-barrel-distortion-correction-in-mobile-vr/)
+* After reprojection done, apply lens correction.
+* Should use vertex shader mesh optimization rather than frag shader, it's because
+  * save GPU resources
+  * can merge reprojection and lens correction in one pass drawing. check below section
+* [Good example of mesh optimization in OSVR](https://github.com/sensics/OSVR-RenderManager/blob/master/osvr/RenderKit/RenderManagerOpenGL.cpp#L1008)
+
+# Homography transformation in VR reprojection
+* [Math background of Homography transformation](http://www.ams.org/publicoutreach/feature-column/fc-2013-03)
+* Now we know reprojection matrix `Re`. However we cannot use it to transform vertex, because we use mesh based lens correction and all vertex must be still in homogeneous coord for correct lens correction.
+* So we should use `Re` in texture somehow. When `Re` is applied to texture `((0,0),(1,0),(0,1),(1,1))`, it will be transformed something like `((0.5,0.3),(0.9,0.1),(0.5,0.7),(0.9,0.9))` trapezoid. The common mistake is to use it for texture coord. It scale up non-linearly the texture on screen because it samples smaller region on `[(0,0), (1,1)]` uv square.
+* How should the small trapezoid sample texture from `[(0,0), (1,1)]` square. It requires kind of inverse `Re`, but inverse `Re` cannot give the correct texel, because we already lost z-value, which is very significant for inverse `Re`.
+* Let say trapezoid region is source s and `[(0,0), (1,1)]` square is target t
+* Need to compute the transform matrix source s -> target t in texture coord. It's called Homography transformation, which is non-linear transform.
+* Here's the result formula we will use.
+```
+(tx, ty) = H(sx, sy)
+         = (a·sx + b·sy + c, d·sx + e·sy + f) / (g·sx + h·sy + j)  // (1)
+```
+* glsl shader needs to know `a,b,c,d,e,f,g,h,j`
+* Let say `Mst = ((a,d,g),(b,e,h),(c,f,j))` in column major matrix
+* `Mst = (t0 t1 t2)·Diagonal(τ30/σ30, τ31/σ31, τ32/σ32)·(s0 s1 s2)^  // (2)`
+* `τ3i` and σ3i are coefficients in barycentric coordinates.
+```
+t3 = τ30·t0 + τ31·t1 + τ32·t2
+s3 = σ30·s0 + σ31·s1 + σ32·s2
+```
+* The coefficients can be obtained by `Transpose(σ30 σ31 σ32) = (s0 s1 s2)^·s3`
+* compute `Mst` and send it to the shader, which will compute `(1)` in vertex shader.
+* `(sx, sy)` in the shader is original texture uv, which can be `[(0,0), (1,1)]` square or texture `uv` fed by mesh.
+* the common vertex shader looks like
+```
+const char vert_str[] = SHADER(
+    precision highp float;
+    layout(location = 0) in vec4 a_pos;
+    layout(location = 1) in vec2 a_tex_coord_r;
+    layout(location = 2) in vec2 a_tex_coord_g;
+    layout(location = 3) in vec2 a_tex_coord_b;
+    uniform mat4 u_tex_matrix;
+    out vec2 v_tex_r;
+    out vec2 v_tex_g;
+    out vec2 v_tex_b;
+
+    vec2 TexTransform(vec2 tex);
+
+    void main(void) {
+      gl_Position = a_pos;
+      v_tex_r = TexTransform(a_tex_coord_r);
+      v_tex_g = TexTransform(a_tex_coord_g);
+      v_tex_b = TexTransform(a_tex_coord_b);
+    }
+    uniform mat3 u_tex_homography_matrix;
+
+    vec2 Reproject(vec2 tex) {
+      vec3 homogeneous_tex = vec3(tex, 1);
+      float denominator = dot(u_tex_homography_matrix[2], homogeneous_tex);
+      return vec2(
+          dot(u_tex_homography_matrix[0], homogeneous_tex) / denominator,
+          dot(u_tex_homography_matrix[1], homogeneous_tex) / denominator);
+    }
+
+    vec2 TexTransform(vec2 tex) {
+      vec2 reprojected_tex = Reproject(tex);
+      return vec2(u_tex_matrix * vec4(reprojected_tex, 0, 1));
+    });
+
+const char frag_str[] = SHADER(
+    precision mediump float;
+    in vec2 v_tex_r;
+    in vec2 v_tex_g;
+    in vec2 v_tex_b;
+    uniform sampler2D u_tex_sampler;
+    layout(location = 0) out vec4 outColor;
+    void main(void) {
+      outColor.r = texture(u_tex_sampler, v_tex_r).r;
+      outColor.g = texture(u_tex_sampler, v_tex_g).g;
+      outColor.b = texture(u_tex_sampler, v_tex_b).b;
+    });
+```
+
+* Here's how to get `a,b,c,d,e,f,g,h,j` from my project.
+```
+
+void CalculateHomographyMatrix(
+    float (&out_homography_matrix)[9],
+    const gfx::Transform& reprojection_transform,
+    bool y_flip) {
+  /* clang-format off */
+  // For x axis, [-1, 1] -> [0, 1]
+  const gfx::Transform homogeneous_to_tex_matrix =
+      gfx::Transform(.5f, 0.f, 0.f, .5f,
+                     0.f, .5f, 0.f, .5f,
+                     0.f, 0.f, 1.f, 0.f,
+                     0.f, 0.f, 0.f, 1.f);
+  // For x axis, [0, 1] -> [-1, 1]
+  const gfx::Transform tex_to_homogeneous_matrix =
+      gfx::Transform(2.f, 0.f, 0.f, -1.f,
+                     0.f, 2.f, 0.f, -1.f,
+                     0.f, 0.f, 1.f, 0.f,
+                     0.f, 0.f, 0.f, 1.f);
+  const gfx::Transform y_flip_matrix =
+      gfx::Transform(1.f, 0.f, 0.f, 0.f,
+                     0.f, -1.f, 0.f, 0.f,
+                     0.f, 0.f, 1.f, 0.f,
+                     0.f, 0.f, 0.f, 1.f);
+  /* clang-format on */
+
+  // reprojection_transform R works in homogeneous coord. Let's convert it to
+  // tex coord. H is tex to homogeneous matrix
+  // h2 = R·h1
+  // H·t2 = R·H·t1
+  // t2 = H^·R·H·t1
+  gfx::Transform tex_reprojection;
+  if (y_flip) {
+    // The reprojected output will be y-flipped while sensor doesn't have any
+    // idea. So kind of flip dR from sensor to offset to future flip in the
+    // shader.
+    tex_reprojection = homogeneous_to_tex_matrix * y_flip_matrix *
+                       reprojection_transform * y_flip_matrix *
+                       tex_to_homogeneous_matrix;
+  } else {
+    tex_reprojection = homogeneous_to_tex_matrix * reprojection_transform *
+                       tex_to_homogeneous_matrix;
+  }
+
+  SkVector4 t00(0, 0, 0, 1);
+  SkVector4 t10(1, 0, 0, 1);
+  SkVector4 t01(0, 1, 0, 1);
+  SkVector4 t11(1, 1, 0, 1);
+
+  SkVector4 s00 = tex_reprojection.matrix() * t00;
+  SkVector4 s10 = tex_reprojection.matrix() * t10;
+  SkVector4 s01 = tex_reprojection.matrix() * t01;
+  SkVector4 s11 = tex_reprojection.matrix() * t11;
+
+  // We computes following code using 2D affine matrix, but chromium doesn't
+  // support column major 3x3 matrix, so we abuse SkMatirx44 and SkVector4.
+  SkVector4 t0(0, 0, 1, 0);
+  SkVector4 t1(1, 0, 1, 0);
+  SkVector4 t2(0, 1, 1, 0);
+  SkVector4 t3(1, 1, 1, 0);
+
+  // 3D -> 2D projection loses z-value.
+  SkVector4 s0(s00.fData[0] / s00.fData[3], s00.fData[1] / s00.fData[3], 1, 0);
+  SkVector4 s1(s10.fData[0] / s10.fData[3], s10.fData[1] / s10.fData[3], 1, 0);
+  SkVector4 s2(s01.fData[0] / s01.fData[3], s01.fData[1] / s01.fData[3], 1, 0);
+  SkVector4 s3(s11.fData[0] / s11.fData[3], s11.fData[1] / s11.fData[3], 1, 0);
+
+  // Need to compute the transform matrix source s -> target t in texture coord.
+  // It's called Homography transformation.
+  // Check http://www.ams.org/publicoutreach/feature-column/fc-2013-03
+  // Here's the result formula we will use.
+  // (tx, ty) = H(sx, sy)
+  //          = (a·sx + b·sy + c, d·sx + e·sy + f) / (g·sx + h·sy + j)
+  // glsl shader needs to know a,b,c,d,e,f,g,h,j
+  // Let say Mst = ((a,d,g),(b,e,h),(c,f,j)) in column major matrix
+  // Mst = (t0 t1 t2)·Diagonal(τ30/σ30, τ31/σ31, τ32/σ32)·(s0 s1 s2)^
+  //
+  // τ3i and σ3i are coefficients in barycentric coordinates.
+  // t3 = τ30·t0 + τ31·t1 + τ32·t2
+  // s3 = σ30·s0 + σ31·s1 + σ32·s2
+  // The coefficients can be obtained by
+  // Transpose(σ30 σ31 σ32) = (s0 s1 s2)^·s3
+  //
+  // Let's compute Mst and send it to the shader.
+
+  // τ3i won't be changed. τ3 = (-1 1 1)
+  SkVector4 tau3(-1, 1, 1, 0);
+  SkMatrix44 t012 = ColumnsToMatrix(t0, t1, t2);
+
+  // Get (s0 s1 s2)^ and (σ30 σ31 σ32)
+  gfx::Matrix3F s012 = gfx::Matrix3F::Identity();
+  s012.set_column(0, ToVector3dF(s0));
+  s012.set_column(1, ToVector3dF(s1));
+  s012.set_column(2, ToVector3dF(s2));
+  SkMatrix44 inv_s012 = ToSkMatrix44(s012.Inverse());
+  SkVector4 sigma3 = inv_s012 * s3;
+
+  // Get Diagonal(τ30/σ30, τ31/σ31, τ32/σ32)
+  SkMatrix44 diagonal_tau_sigma(SkMatrix44::kUninitialized_Constructor);
+  diagonal_tau_sigma.setScale(tau3.fData[0] / sigma3.fData[0],
+                              tau3.fData[1] / sigma3.fData[1],
+                              tau3.fData[2] / sigma3.fData[2]);
+
+  // Time to get Mst
+  SkMatrix44 m_st = t012 * diagonal_tau_sigma * inv_s012;
+  float m16[16];
+  // Want a,b,c order, not a,d,g order
+  m_st.asRowMajorf(m16);
+  To3x3(out_homography_matrix, m16);
+}
+```
+
+
