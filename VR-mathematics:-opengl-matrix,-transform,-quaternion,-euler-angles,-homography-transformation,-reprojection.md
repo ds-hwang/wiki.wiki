@@ -271,5 +271,22 @@ void CalculateHomographyMatrix(
 ```
 
 # Quaternion and rotation
+## Basic
+* `q = a + bi + cj + dk`
+* `i^2 = j^2 = k^2 = ijk = −1`
+* `(a, v_a)·(b, v_b) = (ab - v_a·v_b, a·v_b + b·v_a + v_a x v_b)`
 
+## Rotation
+### 3D Rotations and Quaternion Exponentials
+* [Youtube: 3D Rotations and Quaternion Exponentials: Special Case](https://www.youtube.com/watch?v=UaK2q22mMEg)
+* How rotation in vector space can be expressed by quaternion in special case.
+![Quaternion Exponentials](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/quaternion_rotation.png)
+
+### Rodrigues Rotation Formula
+* [Youtube: 3D Rotations in General: Rodrigues Rotation Formula and Quaternion Exponentials](https://www.youtube.com/watch?v=q-ESzg03mQc)
+* Check Rodrigues Rotation Formula, which is general case of vector rotation
+![Rodrigues Formula](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/rodrigues_eq.png)
+
+* Now let's see how general vector rotation is expressed by quaternion. It's kinda magic, isn't it?
+![Rodrigues Formula](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/rodrigues_to_quaternion.png)
 
