@@ -292,8 +292,6 @@ void CalculateHomographyMatrix(
 * Now let's see how general vector rotation is expressed by quaternion. It's kinda magic, isn't it?
 ![Rodrigues Formula](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/rodrigues_to_quaternion.png)
 
-
-
 ### SLERP
 * [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
 * [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
@@ -306,7 +304,7 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 * geometrically
 ```
 dq = q2·q1* = exp(dθ/2 * n_v)
-dq = (a, v_v), t=percent
+dq = (a, n_v), t=percent
 axis = n_v
 dθ = acos(a) * 2
 ```
@@ -316,7 +314,12 @@ dθ(t) = dθ * t = acos(a) * 2 * t
 dq(t) = exp(dθ(t)/2 * n_v) = (sin(dθ(t)/2), cos(dθ(t)/2) * n_v)
 Slerp(q1,q2;t) = dq(t)·q1
 ```
-*
+* TODO: IDK, it's somehow expressed in geometric slerp
+```
+cos Ω = doc(q1, q2)
+Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
+```
+* Note: `sin(Ω-θ) = sinΩ*cosθ - cosΩ*sinθ`
 
 ### rotation of the coordinate frame
 * When your IMU (i.e. Inertial measurement unit) sensor gives orientation by quaternion, you should consider it.
@@ -329,4 +332,13 @@ Slerp(q1,q2;t) = dq(t)·q1
   * Given point orientation `q`
   * Frame orientation is inverse `p = q*`
   * `L(v) = q·v·q* = p*·v·p`
+
+### Expected `q(t)` with given orientation quaternion `q0` and angular velocity `w`
+* Let say IMU sensor gives orientation quaternion `q0` and angular velocity `w`
+* Wanna know `q(t)` after `t`
+* IMU sensor give value from frame rotation perspective, so `dq = q0*·q1 -> q1 = q0·dq`
+* `dθ(t) = w*t`
+* `dq(t) = exp(dθ(t)/2) = exp(w*t/2)`
+* `q(t) = q0·dq(t) = q0·exp(w*t/2)`
+
 
