@@ -271,6 +271,8 @@ void CalculateHomographyMatrix(
 ```
 
 # Quaternion and rotation
+* [Quaternions in detail](https://www.emis.de/proceedings/Varna/vol1/GEOM09.pdf)
+
 ## Basic
 * `q = a + bi + cj + dk`
 * `i^2 = j^2 = k^2 = ijk = −1`
@@ -289,4 +291,42 @@ void CalculateHomographyMatrix(
 
 * Now let's see how general vector rotation is expressed by quaternion. It's kinda magic, isn't it?
 ![Rodrigues Formula](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/rodrigues_to_quaternion.png)
+
+
+
+### SLERP
+* [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
+* [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
+* `dq` from `q1` to `q2` is `q2·q1*`, because
+```
+v' = q·v·q*
+v1 = q1·v0·q1*
+v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
+```
+* geometrically
+```
+dq = q2·q1* = exp(dθ/2 * n_v)
+dq = (a, v_v), t=percent
+axis = n_v
+dθ = acos(a) * 2
+```
+* Where t is a percentage: `dq(t)`
+```
+dθ(t) = dθ * t = acos(a) * 2 * t
+dq(t) = exp(dθ(t)/2 * n_v) = (sin(dθ(t)/2), cos(dθ(t)/2) * n_v)
+Slerp(q1,q2;t) = dq(t)·q1
+```
+*
+
+### rotation of the coordinate frame
+* When your IMU (i.e. Inertial measurement unit) sensor gives orientation by quaternion, you should consider it.
+* In the case, the quaternion represents rotation of the coordinate frame.
+* frame rotation commutes quaternion operation, because it's kind of opposite rotation.
+* `L(f) = q*·f·q`
+* Check chapter 8 in [Quaternions in detail](https://www.emis.de/proceedings/Varna/vol1/GEOM09.pdf)
+* `dq = q1*·q2`, which has also opposite commutation.
+* Let me explain briefly why commutation is opposite.
+  * Given point orientation `q`
+  * Frame orientation is inverse `p = q*`
+  * `L(v) = q·v·q* = p*·v·p`
 
