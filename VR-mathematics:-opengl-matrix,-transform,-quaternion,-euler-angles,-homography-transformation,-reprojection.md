@@ -322,7 +322,7 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 ```
 
 * `dq = q2·q1*`
-* `q2 = dq·q1*`
+* `q2 = dq·q1`
 
 ### SLERP
 * [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
