@@ -341,4 +341,8 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * `dq(t) = exp(dθ(t)/2) = exp(w*t/2)`
 * `q(t) = q0·dq(t) = q0·exp(w*t/2)`
 
+### Quaternion differentiation `dq(t)/dt`
+* [Quaternion differentiation](https://fgiesen.wordpress.com/2012/08/24/quaternion-differentiation/)
+* Above `q(t)` is derived for frame rotation. In general, with constant angular velocity `w`, `q(t) = dq(t)·q0 = exp(w*t/2)·q0`.
+* `dq(t)/dt = d/dt(exp(w*t/2)·q0) = d(exp(w*t/2))/dt·q0 = w/2 * exp(w*t/2)·q0 = 1/2 w q(t)`
 
