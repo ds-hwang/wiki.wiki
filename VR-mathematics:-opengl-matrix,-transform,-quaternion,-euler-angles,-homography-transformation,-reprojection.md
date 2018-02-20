@@ -292,6 +292,25 @@ void CalculateHomographyMatrix(
 * Now let's see how general vector rotation is expressed by quaternion. It's kinda magic, isn't it?
 ![Rodrigues Formula](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/rodrigues_to_quaternion.png)
 
+### Convert to Affine transform
+* [Quaternion-derived_rotation_matrix](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation#Quaternion-derived_rotation_matrix)
+* [Prove](https://engineering.purdue.edu/CE/Academics/Groups/Geomatics/DPRG/Slides/Chapter7_Quaternion)
+* Let say `q = (con(0/2), sin(0/2) * n_v) = (w, x, y, z)`
+```
+Matrix4x4(const Quaternion& q)
+    : matrix_(SkMatrix44::kUninitialized_Constructor) {
+  double x = q.x();
+  double y = q.y();
+  double z = q.z();
+  double w = q.w();
+
+  // Implicitly calls matrix.setIdentity()
+  matrix_.set3x3(1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y + z * w),       2.0 * (x * z - y * w),
+                 2.0 * (x * y - z * w),       1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z + x * w),
+                 2.0 * (x * z + y * w),       2.0 * (y * z - x * w),       1.0 - 2.0 * (x * x + y * y));
+}
+```
+
 ### SLERP
 * [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
 * [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
