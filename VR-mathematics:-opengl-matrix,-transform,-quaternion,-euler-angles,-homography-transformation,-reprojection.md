@@ -313,16 +313,21 @@ Matrix4x4(const Quaternion& q)
                  2.0 * (x * z + y * w),       2.0 * (y * z - x * w),       1.0 - 2.0 * (x * x + y * y));
 }
 ```
-
-### SLERP
-* [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
-* [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
+# `dq = q2·q1*`
 * `dq` from `q1` to `q2` is `q2·q1*`, because
 ```
 v' = q·v·q*
 v1 = q1·v0·q1*
 v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 ```
+
+* `dq = q2·q1*`
+* `q2 = dq·q1*`
+
+### SLERP
+* [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
+* [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
+
 * geometrically
 ```
 dq = q2·q1* = exp(dθ/2 * n_v)
