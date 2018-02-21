@@ -331,7 +331,7 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 ```
 angle = sqrt(dx*dx + dy*dy)
 n_v = (dy, dx, 0) / angle
-amplifier = 0.5 // for some reasons, 0.5 is good. test it.
+amplifier = 0.5 // for some reasons, 0.5 is good in my app. Take your value.
 angle = angle * amplifier
 dq = (cos(angle/2), sin(angle/2)*n_v)
 ```
