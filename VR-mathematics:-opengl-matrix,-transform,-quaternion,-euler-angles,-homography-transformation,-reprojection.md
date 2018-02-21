@@ -366,10 +366,12 @@ dq = (cos(angle/2), sin(angle/2)*n_v)
                     var deltaX = (newY - lastMouseY) * amplifier;
 
                     // horizontal rotation doesn't bother with vertical.
-                    if (Math.abs(deltaY) > 2 * Math.abs(deltaX))
+                    var snap = 4;
+                    if (Math.abs(deltaY) > (snap * Math.abs(deltaX))) {
                         deltaX = 0;
-                    if (Math.abs(deltaX) > 2 * Math.abs(deltaY))
+                    } else if (Math.abs(deltaX) > (snap * Math.abs(deltaY))) {
                         deltaY = 0;
+                    }
 
                     var dq = quat.create();
                     quat.fromEuler(dq, deltaX, deltaY, 0);
