@@ -324,6 +324,59 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 * `dq = q2·q1*`
 * `q2 = dq·q1`
 
+### Rotation by mouse or touch using quaternion
+* difference between previous mouse position and current position is converted to `dq`
+* `dx` is kind of angle for `y` axis, and `dy` is for `x` axis.
+* `dq` is as follows
+```
+angle = sqrt(dx*dx + dy*dy)
+n_v = (dy, dx, 0) / angle
+amplifier = 0.5 // for some reasons, 0.5 is good. test it.
+angle = angle * amplifier
+dq = (cos(angle/2), sin(angle/2)*n_v)
+```
+* so new `q2` can be obtained by `q2 = dq·q1`
+* sample code for javascript
+```
+<script src="js/gl-matrix.js"></script>
+            // -- Mouse Behaviour
+            var modelMatrix = mat4.create();
+            var modelQuat = quat.create();
+            var mouseDown = false;
+            var lastMouseX = 0;
+            var lastMouseY = 0;
+
+            canvas.onmousedown = function (event) {
+                mouseDown = true;
+                lastMouseX = event.clientX;
+                lastMouseY = event.clientY;
+            };
+
+            canvas.onmouseup = function (event) {
+                mouseDown = false;
+            };
+
+            canvas.onmousemove = function (event) {
+                if (mouseDown) {
+                    var newX = event.clientX;
+                    var newY = event.clientY;
+
+                    var amplifier = 0.5;
+                    var deltaY = (newX - lastMouseX) * amplifier;
+                    var deltaX = (newY - lastMouseY) * amplifier;
+
+                    var dq = quat.create();
+                    quat.fromEuler(dq, deltaX, deltaY, 0);
+                    // q2 = dq·q1
+                    quat.multiply(modelQuat, dq, modelQuat);
+                    mat4.fromQuat(modelMatrix, modelQuat);
+
+                    lastMouseX = newX;
+                    lastMouseY = newY;
+                }
+            };
+```
+
 ### SLERP
 * [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
 * [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
