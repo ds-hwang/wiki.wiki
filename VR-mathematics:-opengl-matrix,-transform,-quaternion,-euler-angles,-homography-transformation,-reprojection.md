@@ -365,14 +365,6 @@ dq = (cos(angle/2), sin(angle/2)*n_v)
                     var deltaY = (newX - lastMouseX) * amplifier;
                     var deltaX = (newY - lastMouseY) * amplifier;
 
-                    // horizontal rotation doesn't bother with vertical.
-                    var snap = 4;
-                    if (Math.abs(deltaY) > (snap * Math.abs(deltaX))) {
-                        deltaX = 0;
-                    } else if (Math.abs(deltaX) > (snap * Math.abs(deltaY))) {
-                        deltaY = 0;
-                    }
-
                     var dq = quat.create();
                     quat.fromEuler(dq, deltaX, deltaY, 0);
                     // q2 = dq·q1
@@ -383,6 +375,37 @@ dq = (cos(angle/2), sin(angle/2)*n_v)
                     lastMouseY = newY;
                 }
             };
+```
+* BTW, I found Youtube 360 video may not use quaternion not to rotate z-axis. The code should be like
+```
+this.rotationVec_ = vec3.create();
+...
+
+  onMouseMove(event) {
+    if (this.mouseDown) {
+      const newX = event.clientX;
+      const newY = event.clientY;
+
+      const amplifier = 0.1 * Math.PI / 180;
+      let deltaX = -(newY - this.lastMouseY) * amplifier;
+      let deltaY = -(newX - this.lastMouseX) * amplifier;
+
+      let newXRot = this.rotationVec_[0] + deltaX;
+      newXRot = Math.max(Math.min(newXRot, Math.PI / 2), -Math.PI / 2);
+      const newYRot = this.rotationVec_[1] + deltaY;
+      vec3.set(this.rotationVec_, newXRot, newYRot, 0);
+
+      const xRotMat = mat4.create();
+      mat4.fromXRotation(xRotMat, newXRot);
+      const yRotMat = mat4.create();
+      mat4.fromYRotation(yRotMat, newYRot);
+      const RotMat = mat4.create();
+      mat4.multiply(this.mvMatrix_, xRotMat, yRotMat);
+
+      this.lastMouseX = newX;
+      this.lastMouseY = newY;
+    }
+  }
 ```
 
 ### SLERP
