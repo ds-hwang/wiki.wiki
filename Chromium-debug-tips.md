@@ -9,6 +9,7 @@
 
 # kernel drm
 * `echo 0x3f > /sys/module/drm/parameters/debug`
+* refer to [value options](https://elixir.bootlin.com/linux/v4.4/source/include/drm/drmP.h#L124)
 
 
 # ChromeOS
