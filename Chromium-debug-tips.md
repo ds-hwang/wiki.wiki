@@ -1,6 +1,6 @@
 # Linux generic
 # libVA log
-* `export LIBVA_TRACE=./libva.log`
+* `export LIBVA_TRACE=/home/chronos/user/Downloads/libva.log`
 
 # mesa log
 * `export MESA_DEBUG=1`
