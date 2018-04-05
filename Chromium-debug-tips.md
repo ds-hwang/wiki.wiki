@@ -23,3 +23,18 @@
 
 ## enable VLOG
 * add `--vmodule=vaapi*=4,rtc*=4,gpu_video*=4` to `/etc/chrome_dev.conf` and restart ui
+
+# thirdparty
+## WebRTC
+* capture ivf file
+```
++++ b/video/video_receive_stream.cc
+@@ -176,6 +176,7 @@ void VideoReceiveStream::Start() {
+   if (decode_thread_.IsRunning())
+     return;
+ 
++  EnableEncodedFrameRecording("foo.txt", 1000000000);
+   bool protected_by_fec = config_.rtp.protected_by_flexfec ||
+                           rtp_video_stream_receiver_.IsUlpfecEnabled();
+
+```
