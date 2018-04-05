@@ -30,26 +30,30 @@
 ```
 webrtc(master)> git diff
 diff --git a/video/video_receive_stream.cc b/video/video_receive_stream.cc
-index bf4038e..76d47b8 100644
+index bf4038e..c49a20d 100644
 --- a/video/video_receive_stream.cc
 +++ b/video/video_receive_stream.cc
 @@ -176,6 +176,7 @@ void VideoReceiveStream::Start() {
    if (decode_thread_.IsRunning())
      return;
  
-+  EnableEncodedFrameRecording("/home/chronos/user/Downloads/received_stream.ivf", 1000000000);
++  EnableEncodedFrameRecording(rtc::CreatePlatformFile("/home/chronos/user/Downloads/received_stream.ivf"), 1000000000);
    bool protected_by_fec = config_.rtp.protected_by_flexfec ||
                            rtp_video_stream_receiver_.IsUlpfecEnabled();
  
 diff --git a/video/video_send_stream.cc b/video/video_send_stream.cc
-index 9ef1942..ff00d5f 100644
+index 9ef1942..12b2f90 100644
 --- a/video/video_send_stream.cc
 +++ b/video/video_send_stream.cc
-@@ -936,6 +936,7 @@ void VideoSendStreamImpl::Start() {
+@@ -936,6 +936,11 @@ void VideoSendStreamImpl::Start() {
    RTC_LOG(LS_INFO) << "VideoSendStream::Start";
    if (payload_router_.IsActive())
      return;
-+  EnableEncodedFrameRecording("/home/chronos/user/Downloads/sended_stream.ivf", 1000000000);
++  EnableEncodedFrameRecording(std::vector<rtc::PlatformFile>(
++    {rtc::CreatePlatformFile("/home/chronos/user/Downloads/sended_stream1.ivf"),
++    rtc::CreatePlatformFile("/home/chronos/user/Downloads/sended_stream2.ivf"),
++    rtc::CreatePlatformFile("/home/chronos/user/Downloads/sended_stream3.ivf")
++    }), 1000000000);
    TRACE_EVENT_INSTANT0("webrtc", "VideoSendStream::Start");
    payload_router_.SetActive(true);
    StartupVideoSendStream();
