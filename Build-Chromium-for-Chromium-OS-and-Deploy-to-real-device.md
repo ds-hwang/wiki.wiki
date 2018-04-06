@@ -652,6 +652,18 @@ LD_LIBRARY_PATH=/opt/google/chrome/out/ ./chrome --ozone-platform=gbm --user-dat
 ```
 
 ## Tips etc.
+### Debug symbol
+* [chromeos-chrome-9999.ebuild](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/master/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild)
+* [TOC-Getting-stack-trace-with-symbols](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips#TOC-Getting-stack-trace-with-symbols)
+```
+export KEEP_CHROME_DEBUG_SYMBOLS=1
+(chroot) ./build_image --adjust_part='ROOT-A:+1G' --noenable_rootfs_verification test
+```
+
+### Dcheck
+* `export USE="chrome_media dcheck_always_on"`
+* [CL](https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/987397)
+
 ### Bypass ui session
 * don't launch ui session at booting
 ```
