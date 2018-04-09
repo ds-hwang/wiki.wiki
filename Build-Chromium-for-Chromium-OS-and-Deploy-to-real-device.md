@@ -663,6 +663,8 @@ export KEEP_CHROME_DEBUG_SYMBOLS=1
 ### Dcheck
 * `export USE="chrome_media dcheck_always_on"`
 * [CL](https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/987397)
+* need more space for bloated chrome file
+* `./build_image --adjust_part='ROOT-A:+1G' --noenable_rootfs_verification test`
 
 ### Bypass ui session
 * don't launch ui session at booting
