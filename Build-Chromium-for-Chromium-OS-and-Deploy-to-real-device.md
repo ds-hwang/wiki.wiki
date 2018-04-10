@@ -490,10 +490,11 @@ localhost $ scp out_peppy_freon/Release/chrome root@192.168.43.175:/opt/google/c
 ```
 # /var/log/chrome/chrome # what you want
 # /var/log/messages
-# /var/log/ui/ui.LATEST.
-# /home/chronos/user/log/chrome # some browser process log. why?
-root # tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome
+# /var/log/ui/ui.LATEST
+# /home/chronos/user/log/chrome 
+root # tail -f /home/chronos/user/log/chrome /var/log/chrome/chrome /var/log/ui/ui.LATEST
 ```
+* [chrome_os_logging](https://chromium.googlesource.com/chromium/src/+show/lkcr/docs/chrome_os_logging.md)
 * How to log 
 ```
 LOG(WARNING) << error_message;
