@@ -327,7 +327,8 @@ chroot $ ninja -C c/Release chrome
 * you have an image now. time to follow [Build Simple Chromium](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) if you build amd64-generic or amd64-generic
  * you can build it outside chroot after gyp_chromium once, which means you probably can use icecc. (I failed to use icecc :( )
  * don't forget `--nogoma`
- * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, amd64-generic doesn't work :(
+ * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, eve doesn't work :(
+ * However, deploy amd64-generic chrome to eve devices sometimes (with high probability) works lol
 ```
 > cros chrome-sdk --board=amd64-generic --nogoma --clang --component
 ```
