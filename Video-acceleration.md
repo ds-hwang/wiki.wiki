@@ -9,14 +9,6 @@
 ```
 For VaapiVDA, the relationship is:
 
-{H264,VP8,VP9}Picture
-         ^    |
-         |     -[owns] -> H264/VP8/VP9 specific metadata
-      [is a]
-         |
-Vaapi{H624,VP8,VP9}Picture
-
-
    CodecPicture
          ^    |
 	 |     -[owns] -> common Picture metadata
