@@ -4,6 +4,34 @@
 ![StreamTexture creation](https://raw.github.com/ds-hwang/wiki/master/Video-acceleration/HTMLVideoArchAndroid_New.png)
 * [StreamTexture does not display in ubercomp](https://code.google.com/p/chromium/issues/detail?id=282700)
 
+## GPU decoder class diagram
+* [key CL](https://chromium-review.googlesource.com/c/chromium/src/+/947545)
+```
+For VaapiVDA, the relationship is:
+
+{H264,VP8,VP9}Picture
+         ^    |
+         |     -[owns] -> H264/VP8/VP9 specific metadata
+      [is a]
+         |
+Vaapi{H624,VP8,VP9}Picture
+
+
+   CodecPicture
+         ^    |
+	 |     -[owns] -> common Picture metadata
+      [is a]
+	 |
+{H264,VP8,VP9}Picture
+         ^    |
+	 |     -[owns] -> H264/VP8/VP9-specific metadata
+      [is a]
+	 |
+Vaapi{H624,VP8,VP9}Picture
+              |
+	       -[owns] -> platform-specific metadata(VASurface)
+```
+
 ## Android class relationship
 * Browser process
  * MediaPlayerBridge -(own)> BrowserMediaPlayerManager(IPC) -(own)> MediaResourceGetterImpl -(jni)> MediaResourceGetter.java
