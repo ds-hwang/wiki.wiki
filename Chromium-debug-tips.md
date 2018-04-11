@@ -10,8 +10,12 @@
 # kernel drm
 * `echo 0x3f > /sys/module/drm/parameters/debug`
 * refer to [value options](https://elixir.bootlin.com/linux/v4.4/source/include/drm/drmP.h#L124)
-* When something happen `$ intel_error_decode /sys/kernel/debug/dri/0/i915_error_state`
 
+## Get error state
+* WIP this section
+* When something happen
+* `$ intel_error_decode /sys/kernel/debug/dri/0/i915_error_state`
+* `aubinator_error_decode`
 
 # ChromeOS
 ## hook up gdb to the gpu-process
