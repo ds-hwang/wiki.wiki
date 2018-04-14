@@ -6,3 +6,6 @@
 * [cron bot](http://pixel.fi.intel.com/~jsaarine/GPA/)
 
 # Intel graphics
+* [Intel Graphics](https://wiki.archlinux.org/index.php/intel_graphics)
+* [Hardware video acceleration](https://wiki.archlinux.org/index.php/Hardware_video_acceleration)
+* [IoTG SED APL Yocto Prioritized Rendering](https://wiki.ith.intel.com/display/jeffmcge/IoTG+SED+APL+Yocto+Prioritized+Rendering)
