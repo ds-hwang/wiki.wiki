@@ -9,3 +9,5 @@
 * [Intel Graphics](https://wiki.archlinux.org/index.php/intel_graphics)
 * [Hardware video acceleration](https://wiki.archlinux.org/index.php/Hardware_video_acceleration)
 * [IoTG SED APL Yocto Prioritized Rendering](https://wiki.ith.intel.com/display/jeffmcge/IoTG+SED+APL+Yocto+Prioritized+Rendering)
+* [WIKI: Intel HD, UHD and Iris Graphics](https://en.wikipedia.org/wiki/Intel_HD,_UHD_and_Iris_Graphics)
+* [Official Programmer's Reference Manuals](https://01.org/linuxgraphics/documentation/hardware-specification-prms)
