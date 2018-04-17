@@ -396,6 +396,308 @@ or GPU path
 #20 0x55bfdb2bdf61 ChromeMain
 ```
 
+# VAAPI decoder
+* gpu media thread decodes video in the stack
+```
+[12287:12448:0410/205627.521192:ERROR:va_surface.cc(22)] ~VASurface stack:#0 0x584fba6aadbc base::debug::StackTrace::StackTrace()
+#1 0x584fb80127ff media::VASurface::~VASurface()
+#2 0x584fb8012a91 media::VaapiVP8Picture::~VaapiVP8Picture()
+#3 0x584fb8010def media::VP8Decoder::RefreshReferenceFrames()
+#4 0x584fb80109e9 media::VP8Decoder::DecodeAndOutputCurrentFrame() -> VaapiVP8Accelerator::SubmitDecode() ->VaapiVideoDecodeAccelerator::DecodeVASurface() -> VaapiWrapper::ExecuteAndDestroyPendingBuffers()
+#5 0x584fb80104d0 media::VP8Decoder::Decode() -> VaapiVP8Accelerator::CreateVP8Picture() ->VaapiVideoDecodeAccelerator::CreateVASurface()
+#6 0x584fb801fa87 media::VaapiVideoDecodeAccelerator::DecodeTask()
+#7 0x584fba6ab70e base::debug::TaskAnnotator::RunTask()
+#8 0x584fba777f96 base::internal::IncomingTaskQueue::RunTask()
+...
+#19 0x7b61b8ba9fad clone
+```
+
+* In addition, some highlights
+```
+#1 0x58955289dbfc media::VaapiPictureNativePixmap::DownloadFromSurface()
+#2 0x589552889c7b media::VaapiVideoDecodeAccelerator::OutputPicture()
+#3 0x58955288a2ac media::VaapiVideoDecodeAccelerator::TryOutputSurface()
+#4 0x58955288de5d media::VaapiVideoDecodeAccelerator::VASurfaceReady()
+#5 0x58955449416d base::debug::TaskAnnotator::RunTask()
+
+#1 0x5a3208d2335f media::VaapiH264Picture::VaapiH264Picture()
+#2 0x5a3208d23733 media::VaapiH264Accelerator::CreateH264Picture() -> VaapiVideoDecodeAccelerator::CreateVASurface()
+#3 0x5a3208d1df09 media::H264Decoder::Decode()
+#4 0x5a3208d2bf6d media::VaapiVideoDecodeAccelerator::DecodeTask()
+#5 0x5a320a9351cd base::debug::TaskAnnotator::RunTask()
+
+#2 0x5ca0b066a4f7 media::VaapiWrapper::Execute()
+#3 0x5ca0b066a33c media::VaapiWrapper::ExecuteAndDestroyPendingBuffers()
+#4 0x5ca0b065d3c3 media::VaapiVideoDecodeAccelerator::DecodeVASurface()
+#5 0x5ca0b0652255 media::VaapiH264Accelerator::SubmitDecode()
+#6 0x5ca0b064a83e media::H264Decoder::FinishPrevFrameIfPresent()
+#7 0x5ca0b064bbe2 media::H264Decoder::Decode()
+#8 0x5ca0b0659d8b media::VaapiVideoDecodeAccelerator::DecodeTask()
+#9 0x5ca0b2222dcd base::debug::TaskAnnotator::RunTask()
+...
+#17 0x7d118dcaafad clone
+
+#1 0x5608d681d074 media::VaapiVideoDecodeAccelerator::ReusePictureBuffer()
+#2 0x5608da801eb9 media::GpuVideoDecodeAccelerator::OnReusePictureBuffer()
+#3 0x5608da801d30 _ZN3IPC8MessageTI50AcceleratedVideoDecoderMsg_ReusePictureBuffer_MetaNSt3__15tupleIJiEEEvE8DispatchIN5media25GpuVideoDecodeAcceleratorES8_vMS8_FviEEEbPKNS_7MessageEPT_PT0_PT1_T2_
+#4 0x5608da800b09 media::GpuVideoDecodeAccelerator::OnMessageReceived()
+#5 0x5608dd2b103f IPC::MessageRouter::RouteMessage()
+#6 0x5608dd36891e gpu::GpuChannel::HandleMessageHelper()
+#7 0x5608dd366437 gpu::GpuChannel::HandleMessage()
+#8 0x5608d614ce5d _ZN4base8internal7InvokerINS0_9BindStateIMN11google_apis13RequestSenderEFvRKNS_7WeakPtrINS3_29AuthenticatedRequestInterfaceEEEEJNS5_IS4_EES7_EEEFvvEE3RunEPNS0_13BindStateBaseE
+#9 0x5608dd33146d gpu::Scheduler::RunNextTask()
+#10 0x5608d61446f4 _ZN4base8internal7InvokerINS0_9BindStateIMN11google_apis19UrlFetchRequestBaseEFvvEJNS_7WeakPtrINS3_5drive30SingleBatchableDelegateRequestEEEEEEFvvEE3RunEPNS0_13BindStateBaseE
+#11 0x5608d8e7498d base::debug::TaskAnnotator::RunTask()
+
+#1 0x5608d6817394 media::VaapiVideoDecodeAccelerator::RecycleVASurfaceID()
+#2 0x5608d650adac _ZN4base8internal7InvokerINS0_9BindStateIMN5media12PipelineImpl15RendererWrapperEFvNS3_14PipelineStatusEEJNS_7WeakPtrIS5_EEEEEFvS6_EE3RunEPNS0_13BindStateBaseES6_
+#3 0x5608d6613ab4 _ZN4base8internal13FunctorTraitsINS_17RepeatingCallbackIFvN5media14PipelineStatusEEEEvE6InvokeIS6_JS4_EEEvOT_DpOT0_
+#4 0x5608d8e7498d base::debug::TaskAnnotator::RunTask()
+
+[10787:10787:0410/204811.350149:ERROR:va_surface.cc(22)] ~VASurface stack:#0 0x5831e6fd8dbc base::debug::StackTrace::StackTrace()
+#1 0x5831e49407ff media::VASurface::~VASurface()
+#2 0x5831e495346c base::internal::BindState<void (media::VaapiVideoDecodeAccelerator::*)(scoped_refptr<media::VASurface> const&, int, gfx::Rect, media::VaapiPicture*), base::WeakPtr<media::VaapiVideoDecodeAccelerator>, scoped_refptr<media::VASurface>, int, gfx::Rect>::Destroy(base::internal::BindStateBase const*)
+#3 0x5831e6fd971a base::debug::TaskAnnotator::RunTask()
+#4 0x5831e70a5f96 base::internal::IncomingTaskQueue::RunTask()
+#18 0x5831e3f4bb59 _start
+
+[10787:10787:0410/204811.692846:ERROR:va_surface.cc(22)] ~VASurface stack:#0 0x5831e6fd8dbc base::debug::StackTrace::StackTrace()
+#1 0x5831e49407ff media::VASurface::~VASurface()
+#2 0x5831e49688e4 media::VaapiPictureNativePixmap::~VaapiPictureNativePixmap()
+#3 0x5831e4968e38 media::VaapiPictureNativePixmapOzone::~VaapiPictureNativePixmapOzone()
+#4 0x5831e4968e6e media::VaapiPictureNativePixmapOzone::~VaapiPictureNativePixmapOzone()
+#5 0x5831e43afd60 std::__1::__tree<>::destroy()
+#6 0x5831e43afd3d std::__1::__tree<>::destroy()
+#7 0x5831e43afd3d std::__1::__tree<>::destroy()
+#8 0x5831e494b401 media::VaapiVideoDecodeAccelerator::~VaapiVideoDecodeAccelerator()
+#9 0x5831e494b4fe media::VaapiVideoDecodeAccelerator::~VaapiVideoDecodeAccelerator()
+#10 0x5831e495165c media::VaapiVideoDecodeAccelerator::Destroy()
+#11 0x5831e89266c0 media::GpuVideoDecodeAccelerator::OnWillDestroyStub()
+#12 0x5831e8925891 media::GpuVideoDecodeAccelerator::OnDestroy()
+#13 0x5831e8925716 _ZN3IPC8MessageTI39AcceleratedVideoDecoderMsg_Destroy_MetaNSt3__15tupleIJEEEvE8DispatchIN5media25GpuVideoDecodeAcceleratorES8_vMS8_FvvEEEbPKNS_7MessageEPT_PT0_PT1_T2_
+#14 0x5831e8923c75 media::GpuVideoDecodeAccelerator::OnMessageReceived()
+#15 0x5831eb4c5acf IPC::MessageRouter::RouteMessage()
+#16 0x5831eb57de0e gpu::GpuChannel::HandleMessageHelper()
+#17 0x5831eb57b92a gpu::GpuChannel::HandleMessage()
+#18 0x5831e4271aed _ZN4base8internal7InvokerINS0_9BindStateIMN11google_apis13RequestSenderEFvRKNS_7WeakPtrINS3_29AuthenticatedRequestInterfaceEEEEJNS5_IS4_EES7_EEEFvvEE3RunEPNS0_13BindStateBaseE
+#19 0x5831eb5467e0 gpu::Scheduler::RunNextTask()
+#20 0x5831e4269384 _ZN4base8internal7InvokerINS0_9BindStateIMN11google_apis19UrlFetchRequestBaseEFvvEJNS_7WeakPtrINS3_5drive30SingleBatchableDelegateRequestEEEEEEFvvEE3RunEPNS0_13BindStateBaseE
+#21 0x5831e6fd970e base::debug::TaskAnnotator::RunTask()
+#22 0x5831e70a5f96 base::internal::IncomingTaskQueue::RunTask()
+#36 0x5831e3f4bb59 _start
+```
+
+## VLOG and DVLOG to show what's going on
+* init
+```
+[1:25:0413/003157.580461:VERBOSE2:rtc_video_decoder.cc(147)] InitDecode
+[1:25:0413/003157.580596:VERBOSE2:rtc_video_decoder.cc(277)] RegisterDecodeCompleteCallback
+[1:25:0413/003157.580658:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[1:25:0413/003157.580707:VERBOSE2:rtc_video_decoder.cc(205)] HDS Got new resolution=1280x720
+[1:25:0413/003157.580772:VERBOSE2:rtc_video_decoder.cc(615)] SaveToPendingBuffers_Locked. pending_buffers size=0. decode_buffers_ size=0. available_shm size=0
+[1:16:0413/003157.580787:VERBOSE2:rtc_video_decoder.cc(846)] CreateSHM. count=16, size=15896
+[7660:7660:0413/003157.587375:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 0 size: 7948
+[7660:7660:0413/003157.587473:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 0 size: 7948
+[7660:8963:0413/003157.587610:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 0 size: 7948B
+[7660:8963:0413/003157.587657:VERBOSE4:vp8_decoder.cc(34)] New input stream id: 0 at: 0x7a4eda0e6000 size: 7948
+[7660:8963:0413/003157.587720:VERBOSE4:vp8_parser.cc(868)] Control part size: 4159
+[7660:8963:0413/003157.587734:VERBOSE4:vp8_parser.cc(870)] DCT part 0 size: 3779
+[7660:8963:0413/003157.587756:VERBOSE4:vp8_parser.cc(77)] Frame parsed, start: 0x7a4eda0e6000, size: 7948, offsets: to first_part=10, to macroblock data (in bits)=525
+[7660:8963:0413/003157.587784:VERBOSE4:vp8_decoder.cc(72)] id:0 keyframe:1 size:1280x720 show:1
+[7660:8963:0413/003157.587804:VERBOSE2:vp8_decoder.cc(80)] HDS New resolution: 1280x720
+[7660:8963:0413/003157.587822:VERBOSE2:vaapi_video_decode_accelerator.cc(351)] DecodeTask(): Decoder requesting a new set of surfaces
+[7660:7660:0413/003157.587870:VERBOSE2:vaapi_wrapper.cc(772)] Destroying 0 surfaces
+[7660:7660:0413/003157.587896:VERBOSE2:vaapi_video_decode_accelerator.cc(429)] TryFinishSurfaceSetChange(): Requesting 10 pictures of size: 1280x720
+[1:16:0413/003157.588277:VERBOSE3:rtc_video_decoder.cc(308)] ProvidePictureBuffers. texture_target=36197
+[7660:7660:0413/003157.589072:VERBOSE2:vaapi_wrapper.cc(730)] Creating 10 surfaces
+[7660:7660:0413/003157.589301:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.589323:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.589458:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.589480:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.589567:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.589586:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.589669:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.589689:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.589772:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.589796:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.589895:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.589917:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.590011:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.590030:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.590117:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.590136:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.590222:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.590242:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:7660:0413/003157.590320:VERBOSE4:vaapi_wrapper.cc(801)] plane 0: pitch: 1280 offset: 0
+[7660:7660:0413/003157.590340:VERBOSE4:vaapi_wrapper.cc(801)] plane 1: pitch: 1280 offset: 921600
+[7660:8963:0413/003157.590410:VERBOSE4:vp8_decoder.cc(72)] id:0 keyframe:1 size:1280x720 show:1
+[7660:8963:0413/003157.590447:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108864
+[7660:8963:0413/003157.590516:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 3
+[7660:8963:0413/003157.590541:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[7660:8963:0413/003157.600434:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108864
+[7660:8963:0413/003157.600537:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 0
+[7660:7660:0413/003157.600623:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108864 into pixmap bound to picture buffer id 0
+[7660:7660:0413/003157.601673:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 0 for input 0 is ready. visible rect: 0,0 1280x720
+[1:16:0413/003157.601986:VERBOSE3:rtc_video_decoder.cc(378)] PictureReady
+[1:16:0413/003157.602197:VERBOSE3:rtc_video_decoder.cc(485)] NotifyEndOfBitstreamBuffer. id=0
+[1:25:0413/003157.705060:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[7660:7660:0413/003157.705512:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 1 size: 8209
+[7660:7660:0413/003157.705599:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 1 size: 8209
+[7660:8963:0413/003157.705726:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 1 size: 8209B
+[7660:8963:0413/003157.705759:VERBOSE4:vp8_decoder.cc(34)] New input stream id: 1 at: 0x7a4ed9b4b000 size: 8209
+[7660:8963:0413/003157.705802:VERBOSE4:vp8_parser.cc(868)] Control part size: 4229
+[7660:8963:0413/003157.705821:VERBOSE4:vp8_parser.cc(870)] DCT part 0 size: 3970
+[7660:8963:0413/003157.705841:VERBOSE4:vp8_parser.cc(77)] Frame parsed, start: 0x7a4ed9b4b000, size: 8209, offsets: to first_part=10, to macroblock data (in bits)=514
+[7660:8963:0413/003157.705859:VERBOSE4:vp8_decoder.cc(72)] id:1 keyframe:1 size:1280x720 show:1
+[7660:8963:0413/003157.705881:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108865
+[7660:8963:0413/003157.705953:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 3
+[7660:8963:0413/003157.705975:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[7660:8963:0413/003157.706768:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108865
+[7660:8963:0413/003157.706822:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 1
+[7660:7660:0413/003157.706847:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108865 into pixmap bound to picture buffer id 1
+[7660:7660:0413/003157.707530:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 1 for input 1 is ready. visible rect: 0,0 1280x720
+[7660:7660:0413/003157.707612:VERBOSE4:vaapi_video_decode_accelerator.cc(472)] RecycleVASurfaceID(): VASurfaceID: 67108864
+[1:16:0413/003157.707821:VERBOSE3:rtc_video_decoder.cc(378)] PictureReady
+[1:16:0413/003157.708001:VERBOSE3:rtc_video_decoder.cc(485)] NotifyEndOfBitstreamBuffer. id=1
+[1:16:0413/003157.722076:VERBOSE3:rtc_video_decoder.cc(714)] ReusePictureBuffer. id=0
+[7660:7660:0413/003157.722607:VERBOSE4:vaapi_video_decode_accelerator.cc(585)] ReusePictureBuffer(): picture id=0
+[1:25:0413/003157.742070:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+```
+
+* vp8 decoding
+```
+[1:25:0413/003157.742070:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[7660:7660:0413/003157.742785:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 2 size: 2111
+[7660:7660:0413/003157.742833:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 2 size: 2111
+[7660:8963:0413/003157.742902:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 2 size: 2111B
+[7660:8963:0413/003157.742945:VERBOSE4:vp8_decoder.cc(34)] New input stream id: 2 at: 0x7a4ed9b4c000 size: 2111
+[7660:8963:0413/003157.743024:VERBOSE4:vp8_parser.cc(868)] Control part size: 1305
+[7660:8963:0413/003157.743049:VERBOSE4:vp8_parser.cc(870)] DCT part 0 size: 803
+[7660:8963:0413/003157.743091:VERBOSE4:vp8_parser.cc(77)] Frame parsed, start: 0x7a4ed9b4c000, size: 2111, offsets: to first_part=3, to macroblock data (in bits)=450
+[7660:8963:0413/003157.743111:VERBOSE4:vp8_decoder.cc(72)] id:2 keyframe:0 size:0x0 show:1
+[7660:8963:0413/003157.743134:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108866
+[7660:8963:0413/003157.743201:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 3
+[7660:8963:0413/003157.743230:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[7660:8963:0413/003157.743803:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108866
+[7660:8963:0413/003157.743850:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 2
+[7660:7660:0413/003157.743930:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108866 into pixmap bound to picture buffer id 2
+[7660:7660:0413/003157.745025:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 2 for input 2 is ready. visible rect: 0,0 1280x720
+[1:16:0413/003157.745327:VERBOSE3:rtc_video_decoder.cc(378)] PictureReady
+[1:16:0413/003157.745514:VERBOSE3:rtc_video_decoder.cc(485)] NotifyEndOfBitstreamBuffer. id=2
+[1:16:0413/003157.773588:VERBOSE3:rtc_video_decoder.cc(714)] ReusePictureBuffer. id=1
+[7660:7660:0413/003157.774206:VERBOSE4:vaapi_video_decode_accelerator.cc(585)] ReusePictureBuffer(): picture id=1
+[1:25:0413/003157.785867:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[7660:7660:0413/003157.786770:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 3 size: 1942
+[7660:7660:0413/003157.786859:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 3 size: 1942
+[7660:8963:0413/003157.787631:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 3 size: 1942B
+[7660:8963:0413/003157.787673:VERBOSE4:vp8_decoder.cc(34)] New input stream id: 3 at: 0x7a4ed9b4b000 size: 1942
+[7660:8963:0413/003157.787728:VERBOSE4:vp8_parser.cc(868)] Control part size: 1114
+[7660:8963:0413/003157.787749:VERBOSE4:vp8_parser.cc(870)] DCT part 0 size: 825
+[7660:8963:0413/003157.787780:VERBOSE4:vp8_parser.cc(77)] Frame parsed, start: 0x7a4ed9b4b000, size: 1942, offsets: to first_part=3, to macroblock data (in bits)=281
+[7660:8963:0413/003157.787799:VERBOSE4:vp8_decoder.cc(72)] id:3 keyframe:0 size:0x0 show:1
+[7660:8963:0413/003157.787827:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108867
+[7660:8963:0413/003157.787899:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 3
+[7660:8963:0413/003157.787928:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[7660:8963:0413/003157.788498:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108867
+[7660:8963:0413/003157.788547:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 3
+[7660:7660:0413/003157.788630:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108867 into pixmap bound to picture buffer id 3
+[7660:7660:0413/003157.789212:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 3 for input 3 is ready. visible rect: 0,0 1280x720
+[7660:7660:0413/003157.789313:VERBOSE4:vaapi_video_decode_accelerator.cc(472)] RecycleVASurfaceID(): VASurfaceID: 67108866
+[1:16:0413/003157.789549:VERBOSE3:rtc_video_decoder.cc(378)] PictureReady
+[1:16:0413/003157.789761:VERBOSE3:rtc_video_decoder.cc(485)] NotifyEndOfBitstreamBuffer. id=3
+[1:16:0413/003157.817814:VERBOSE3:rtc_video_decoder.cc(714)] ReusePictureBuffer. id=2
+[7660:7660:0413/003157.818294:VERBOSE4:vaapi_video_decode_accelerator.cc(585)] ReusePictureBuffer(): picture id=2
+[1:25:0413/003157.837276:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[7660:7660:0413/003157.839730:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 4 size: 3082
+[7660:7660:0413/003157.839774:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 4 size: 3082
+[7660:8963:0413/003157.839828:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 4 size: 3082B
+[7660:8963:0413/003157.839863:VERBOSE4:vp8_decoder.cc(34)] New input stream id: 4 at: 0x7a4ed9b3e000 size: 3082
+[7660:8963:0413/003157.839919:VERBOSE4:vp8_parser.cc(868)] Control part size: 1270
+[7660:8963:0413/003157.839940:VERBOSE4:vp8_parser.cc(870)] DCT part 0 size: 1809
+[7660:8963:0413/003157.839967:VERBOSE4:vp8_parser.cc(77)] Frame parsed, start: 0x7a4ed9b3e000, size: 3082, offsets: to first_part=3, to macroblock data (in bits)=478
+[7660:8963:0413/003157.839987:VERBOSE4:vp8_decoder.cc(72)] id:4 keyframe:0 size:0x0 show:1
+[7660:8963:0413/003157.840010:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108868
+[7660:8963:0413/003157.840047:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 3
+[7660:8963:0413/003157.840063:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[7660:8963:0413/003157.840730:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108868
+[7660:8963:0413/003157.840852:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 4
+[7660:7660:0413/003157.841415:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108868 into pixmap bound to picture buffer id 4
+[7660:7660:0413/003157.842072:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 4 for input 4 is ready. visible rect: 0,0 1280x720
+[1:16:0413/003157.842403:VERBOSE3:rtc_video_decoder.cc(378)] PictureReady
+[7660:7660:0413/003157.842448:VERBOSE4:vaapi_video_decode_accelerator.cc(472)] RecycleVASurfaceID(): VASurfaceID: 67108867
+[1:16:0413/003157.843374:VERBOSE3:rtc_video_decoder.cc(485)] NotifyEndOfBitstreamBuffer. id=4
+[1:16:0413/003157.851397:VERBOSE3:rtc_video_decoder.cc(714)] ReusePictureBuffer. id=3
+[7660:7660:0413/003157.852293:VERBOSE4:vaapi_video_decode_accelerator.cc(585)] ReusePictureBuffer(): picture id=3
+[1:25:0413/003157.922758:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+```
+
+* vp9 decoding
+```
+[1:54:0412/183539.823341:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[15166:15166:0412/183539.823728:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 221 size: 11712
+[15166:15166:0412/183539.823777:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 221 size: 11712
+[15166:16643:0412/183539.823866:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 221 size: 11712B
+[15166:16643:0412/183539.823905:VERBOSE4:vp9_decoder.cc(33)] New input stream id: 221 at: 0x7a98a12a3000 size: 11712
+[15166:16643:0412/183539.823933:VERBOSE2:vp9_parser.cc(442)] ParseNextFrame
+[15166:16643:0412/183539.823957:VERBOSE2:vp9_uncompressed_header_parser.cc(916)] Vp9UncompressedHeaderParser::Parse
+[15166:16643:0412/183539.823985:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108866
+[15166:16643:0412/183539.824009:VERBOSE2:vp9_decoder.cc(153)] Render resolution: 0,0 1280x720
+[15166:16643:0412/183539.824053:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 1
+[15166:16643:0412/183539.824072:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[15166:16643:0412/183539.824682:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108866
+[15166:16643:0412/183539.824754:VERBOSE2:vp9_parser.cc(442)] ParseNextFrame
+[15166:16643:0412/183539.824780:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 221
+[15166:15166:0412/183539.824867:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108866 into pixmap bound to picture buffer id 12
+[15166:15166:0412/183539.825142:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 12 for input 221 is ready. visible rect: 0,0 1280x720
+[15166:15166:0412/183539.825414:VERBOSE4:vaapi_video_decode_accelerator.cc(472)] RecycleVASurfaceID(): VASurfaceID: 67108873
+[15166:16643:0412/183539.825622:VERBOSE2:vp9_parser.cc(442)] ParseNextFrame
+[1:16:0412/183539.826154:VERBOSE3:rtc_video_decoder.cc(377)] PictureReady
+[1:16:0412/183539.826325:VERBOSE3:rtc_video_decoder.cc(484)] NotifyEndOfBitstreamBuffer. id=221
+[1:16:0412/183539.837155:VERBOSE3:rtc_video_decoder.cc(713)] ReusePictureBuffer. id=11
+[15166:15166:0412/183539.838261:VERBOSE4:vaapi_video_decode_accelerator.cc(585)] ReusePictureBuffer(): picture id=11
+[1:54:0412/183539.884554:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[15166:15166:0412/183539.884979:VERBOSE4:vaapi_video_decode_accelerator.cc(445)] Decode(): Queueing new input buffer id: 222 size: 8273
+[15166:15166:0412/183539.885035:VERBOSE4:vaapi_video_decode_accelerator.cc(260)] QueueInputBuffer(): Queueing new input buffer id: 222 size: 8273
+[15166:16643:0412/183539.885146:VERBOSE4:vaapi_video_decode_accelerator.cc(337)] DecodeTask(): New |curr_input_buffer|, id 222 size: 8273B
+[15166:16643:0412/183539.885183:VERBOSE4:vp9_decoder.cc(33)] New input stream id: 222 at: 0x7a98a12a3000 size: 8273
+[15166:16643:0412/183539.885207:VERBOSE2:vp9_parser.cc(442)] ParseNextFrame
+[15166:16643:0412/183539.885231:VERBOSE2:vp9_uncompressed_header_parser.cc(916)] Vp9UncompressedHeaderParser::Parse
+[15166:16643:0412/183539.885260:VERBOSE4:vaapi_video_decode_accelerator.cc(835)] CreateVASurface(): VASurfaceID: 67108867
+[15166:16643:0412/183539.885288:VERBOSE2:vp9_decoder.cc(153)] Render resolution: 0,0 1280x720
+[15166:16643:0412/183539.885356:VERBOSE4:vaapi_wrapper.cc(1348)] Pending VA bufs to commit: 1
+[15166:16643:0412/183539.885387:VERBOSE4:vaapi_wrapper.cc(1349)] Pending slice bufs to commit: 2
+[15166:16643:0412/183539.886140:VERBOSE4:vaapi_wrapper.cc(1375)] Target VA surface 67108867
+[15166:16643:0412/183539.886221:VERBOSE2:vp9_parser.cc(442)] ParseNextFrame
+[15166:16643:0412/183539.886250:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 222
+[15166:15166:0412/183539.886252:VERBOSE4:vaapi_video_decode_accelerator.cc(218)] OutputPicture(): Outputting VASurface 67108867 into pixmap bound to picture buffer id 10
+[15166:15166:0412/183539.886470:VERBOSE4:vaapi_video_decode_accelerator.cc(230)] OutputPicture(): Notifying output picture id 10 for input 222 is ready. visible rect: 0,0 1280x720
+[15166:15166:0412/183539.886547:VERBOSE4:vaapi_video_decode_accelerator.cc(472)] RecycleVASurfaceID(): VASurfaceID: 67108866
+[1:16:0412/183539.886691:VERBOSE3:rtc_video_decoder.cc(377)] PictureReady
+[1:16:0412/183539.886963:VERBOSE3:rtc_video_decoder.cc(484)] NotifyEndOfBitstreamBuffer. id=222
+[15166:16643:0412/183539.887847:VERBOSE2:vp9_parser.cc(442)] ParseNextFrame
+[1:16:0412/183539.896239:VERBOSE3:rtc_video_decoder.cc(713)] ReusePictureBuffer. id=12
+[15166:15166:0412/183539.897589:VERBOSE4:vaapi_video_decode_accelerator.cc(585)] ReusePictureBuffer(): picture id=12
+[1:54:0412/183539.945502:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+```
+
+* destroy due to decode error
+```
+[1413:3718:0411/202849.684212:VERBOSE1:vaapi_video_decode_accelerator.cc(385)] DecodeTask(): Error decoding stream
+[1413:1413:0411/202849.684281:VERBOSE1:vaapi_video_decode_accelerator.cc(123)] NotifyError(): Notifying of error 4
+[1413:1413:0411/202849.684358:VERBOSE2:vaapi_video_decode_accelerator.cc(758)] Cleanup(): Destroying VAVDA
+[1:16:0411/202849.685053:ERROR:rtc_video_decoder.cc(529)] VDA Error:4
+[1:16:0411/202849.685405:VERBOSE2:rtc_video_decoder.cc(786)] DestroyVDA
+[1413:1413:0411/202849.686723:VERBOSE2:vaapi_wrapper.cc(772)] Destroying 10 surfaces
+[1413:1413:0411/202849.686846:VERBOSE4:vaapi_video_decode_accelerator.cc(92)] ~InputBuffer(): id = 2
+[1:32:0411/202849.775675:VERBOSE3:rtc_video_decoder.cc(165)] Decode
+[1:32:0411/202849.776177:ERROR:rtc_video_decoder.cc(175)] Decoding error occurred.
+[1:32:0411/202849.776304:VERBOSE2:rtc_video_decoder.cc(284)] Release
+[1:32:0411/202849.776564:VERBOSE2:rtc_video_decoder.cc(665)] Reset_Locked
+[1:16:0411/202849.776778:VERBOSE2:rtc_video_decoder.cc(677)] ResetInternal
+[1:32:0411/202849.776732:WARNING:generic_decoder.cc(239)] Failed to decode frame with timestamp 772864909, error code: -1
+```
+
+
 # Enable Intel hw video acceleration
 * `> sudo apt-get install libva*`
 * `export GYP_DEFINES='proprietary_codecs=1 ffmpeg_branding=Chrome'`
