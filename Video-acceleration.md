@@ -700,9 +700,10 @@ or GPU path
 # Camera
 * Need to be optimized
 ```
-VideoCaptureImpl::OnBufferReady() delivers shm memory
-GpuMemoryBufferVideoFramePool::PoolImpl::BindAndCreateMailboxesHardwareFrameResources() uploads it to texture
-VideoResourceUpdater::CreateExternalResourcesFromVideoFrame() render the texture
+in renderer process
+capture thread: VideoCaptureImpl::OnBufferReady() delivers shm memory
+pool thread: GpuMemoryBufferVideoFramePool::PoolImpl::BindAndCreateMailboxesHardwareFrameResources() uploads it to texture
+cc thread: VideoResourceUpdater::CreateExternalResourcesFromVideoFrame() render the texture
 ```
 
 # Enable Intel hw video acceleration
