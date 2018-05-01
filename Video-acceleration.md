@@ -697,6 +697,13 @@ or GPU path
 [1:32:0411/202849.776732:WARNING:generic_decoder.cc(239)] Failed to decode frame with timestamp 772864909, error code: -1
 ```
 
+# Camera
+* Need to be optimized
+```
+VideoCaptureImpl::OnBufferReady() delivers shm memory
+GpuMemoryBufferVideoFramePool::PoolImpl::BindAndCreateMailboxesHardwareFrameResources() uploads it to texture
+VideoResourceUpdater::CreateExternalResourcesFromVideoFrame() render the texture
+```
 
 # Enable Intel hw video acceleration
 * `> sudo apt-get install libva*`
