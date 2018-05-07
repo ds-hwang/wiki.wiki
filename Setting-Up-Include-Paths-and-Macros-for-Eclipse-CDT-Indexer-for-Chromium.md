@@ -1,3 +1,9 @@
+# Depricated
+* I moved to qtcreator lol
+* [chromium qtcreator](https://chromium.googlesource.com/chromium/src/+/master/docs/qtcreator.md)
+* [Alexis's style](https://github.com/darktears/wiki/wiki/QtCreator-for-Chromium)
+
+# Eclipse
 * Discovery Options in CDT is deprecated. So [old way](http://luxtella.blogspot.com/2013/06/extract-path-and-symbols-from-chromium.html) doesn't work anymore.
 * Need to use Eclipse build but it's burdensome, so take advantage of dry-run.
 
