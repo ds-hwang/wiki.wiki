@@ -25,6 +25,22 @@ MP4Box -cat file1.mp4 -cat file2.mp4 -new mergedFile.mp4
 v4l2-ctl --list-formats-ext -d 1
 ```
 
+## Video frame buffer generate for test
+```
+Generate a stream of 100 frames with every 10th frame as a key-frame(I-frame)
+gst-launch-1.0  -v videotestsrc pattern=ball num-buffers=100 ! vaapivp8enc keyframe-period=10 ! matroskamux ! filesink location=sample_320x240_vp8_10thI.webm
+
+Generate a vp8 frames (with every frame as ivf) : https://wiki.multimedia.cx/index.php/IVF
+gst-launch-1.0 -v filesrc location=sample_320x240_vp8_10thI.webm ! matroskademux ! avmux_ivf ! multifilesink location=vp8_%d.vp88 
+
+Decode and play the generated vp8 frames using hardware decoder and software renderer
+gst-launch-1.0 multifilesrc location=vp8_%d.vp8 ! ivfparse !  vaapivp8dec ! xvimagesink
+
+
+If you don't want to stuff ivf header into each frame , could be useful for debugging , but never be playable
+gst-launch-1.0 -v filesrc location=sample_320x240_vp8_10thI.webm ! matroskademux !  multifilesink location=vp8_%d.vp8
+```
+
 # For coding
 ## C/C++ code prettier
 ```
