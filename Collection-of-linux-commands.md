@@ -14,6 +14,7 @@
 ```
 ffmpeg -framerate 20 -pattern_type glob -i "G001*.JPG" -c:v libx264 -pix_fmt yuv420p -movflags +faststart output.mp4
 ```
+* more about [ffmpeg options](http://www.smorgasbork.com/2009/09/14/ffmpeg-the-mother-of-all-command-lines/)
 
 ## mp4 merge
 ```
