@@ -29,6 +29,11 @@
 ## enable VLOG
 * add `--vmodule=vaapi*=4,rtc*=4,gpu_video*=4` to `/etc/chrome_dev.conf` and restart ui
 
+## power measurement
+```
+watch -n1 -d 'power_supply_info | grep "energy rate" 2>&1 | tee -a power.txt'
+```
+
 # thirdparty
 ## WebRTC
 * capture ivf file
