@@ -42,6 +42,12 @@ If you don't want to stuff ivf header into each frame , could be useful for debu
 gst-launch-1.0 -v filesrc location=sample_320x240_vp8_10thI.webm ! matroskademux !  multifilesink location=vp8_%d.vp8
 ```
 
+# Network
+## open a port in the firewall
+```
+iptables -A INPUT -p tcp --dport <port> -j ACCEPT
+```
+
 # For coding
 ## C/C++ code prettier
 ```
