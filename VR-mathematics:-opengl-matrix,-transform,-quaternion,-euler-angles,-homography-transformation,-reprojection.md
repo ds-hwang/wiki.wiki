@@ -457,3 +457,5 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * Above `q(t)` is derived for frame rotation. In general, with constant angular velocity `w`, `q(t) = dq(t)·q0 = exp(w*t/2)·q0`.
 * `dq(t)/dt = d/dt(exp(w*t/2)·q0) = d(exp(w*t/2))/dt·q0 = w/2 * exp(w*t/2)·q0 = 1/2 w q(t)`
 
+# Kalman filter
+* [How a Kalman filter works, in pictures](https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/)
