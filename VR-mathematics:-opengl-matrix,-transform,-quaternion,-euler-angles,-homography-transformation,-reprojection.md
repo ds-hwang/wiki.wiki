@@ -458,4 +458,7 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * `dq(t)/dt = d/dt(exp(w*t/2)·q0) = d(exp(w*t/2))/dt·q0 = w/2 * exp(w*t/2)·q0 = 1/2 w q(t)`
 
 # Kalman filter
-* [How a Kalman filter works, in pictures](https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/)
+* [How a Kalman filter works, in pictures](https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/) - very easy to understand with pictures
+* [Kalman_filter wiki](https://en.wikipedia.org/wiki/Kalman_filter) - easy to see all formular
+* [IMU data fusing](http://www.olliw.eu/2013/imu-data-fusing/) - directly VR case
+* [chromium impl for pointer input](https://cs.chromium.org/chromium/src/ui/events/blink/prediction/kalman_filter.cc) - it's kind of most simple case but easy to understand how to impl it.
