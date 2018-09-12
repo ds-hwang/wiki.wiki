@@ -465,6 +465,7 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * [Kalman_filter wiki](https://en.wikipedia.org/wiki/Kalman_filter) - easy to see all formular
 * [chromium impl for pointer input](https://cs.chromium.org/chromium/src/ui/events/blink/prediction/kalman_filter.cc) - it's kind of most simple case but easy to understand how to impl it.
 * [IMU kalman filter simple](http://blog.tkjelectronics.dk/2012/09/a-practical-approach-to-kalman-filter-and-how-to-implement-it/)
+* [kalman filter youtube - extended](https://www.youtube.com/watch?v=mwn8xhgNpFY&list=PLn8PRpmsu08pzi6EMiYnR-076Mh-q3tWr)
 
 ## Complementary filter
 * [Complementary filter theory](https://sites.google.com/site/myimuestimationexperience/filters/complementary-filter)
