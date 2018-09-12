@@ -457,8 +457,19 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * Above `q(t)` is derived for frame rotation. In general, with constant angular velocity `w`, `q(t) = dq(t)·q0 = exp(w*t/2)·q0`.
 * `dq(t)/dt = d/dt(exp(w*t/2)·q0) = d(exp(w*t/2))/dt·q0 = w/2 * exp(w*t/2)·q0 = 1/2 w q(t)`
 
-# Kalman filter
+# Sensor fusion
+* [IMU data fusing](http://www.olliw.eu/2013/imu-data-fusing/) - everthing together
+
+## Kalman filter
 * [How a Kalman filter works, in pictures](https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/) - very easy to understand with pictures
 * [Kalman_filter wiki](https://en.wikipedia.org/wiki/Kalman_filter) - easy to see all formular
-* [IMU data fusing](http://www.olliw.eu/2013/imu-data-fusing/) - directly VR case
 * [chromium impl for pointer input](https://cs.chromium.org/chromium/src/ui/events/blink/prediction/kalman_filter.cc) - it's kind of most simple case but easy to understand how to impl it.
+* [IMU kalman filter simple](http://blog.tkjelectronics.dk/2012/09/a-practical-approach-to-kalman-filter-and-how-to-implement-it/)
+
+## Complementary filter
+* [Complementary filter theory](https://sites.google.com/site/myimuestimationexperience/filters/complementary-filter)
+* [IMU Complementary filter - simple](http://www.pieter-jan.com/node/11)
+
+## Advanced
+* [Mahony - Nonlinear Complementary Filters](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4608934&tag=1)
+* [Madgwick - which I used](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf)
