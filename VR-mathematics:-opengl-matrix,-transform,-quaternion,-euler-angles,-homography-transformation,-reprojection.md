@@ -476,7 +476,7 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * [Madgwick - which I used](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf)
   * my Madgwick code for chromium
 ```
-class OmegaVRDevice::MadgwickAHRS {
+class MadgwickAHRS {
  public:
   MadgwickAHRS() = default;
   ~MadgwickAHRS() = default;
@@ -496,7 +496,7 @@ class OmegaVRDevice::MadgwickAHRS {
   gfx::Quaternion q_;
 };
 
-void OmegaVRDevice::MadgwickAHRS::update(const gfx::Vector3dF& angular_velocity,
+void MadgwickAHRS::update(const gfx::Vector3dF& angular_velocity,
                                          const gfx::Vector3dF& acceleration,
                                          float dt) {
   gfx::Vector3dF unit_a;
