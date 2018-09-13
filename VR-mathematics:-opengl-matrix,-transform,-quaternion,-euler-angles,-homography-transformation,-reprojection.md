@@ -474,7 +474,75 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 ## Advanced
 * [Mahony - Nonlinear Complementary Filters](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4608934&tag=1)
 * [Madgwick - which I used](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf)
-  * Questions:
+  * my Madgwick code for chromium
+```
+class OmegaVRDevice::MadgwickAHRS {
+ public:
+  MadgwickAHRS() = default;
+  ~MadgwickAHRS() = default;
+
+  gfx::Quaternion getOrientation() const { return q_; }
+  void update(const gfx::Vector3dF& angular_velocity,
+              const gfx::Vector3dF& acceleration,
+              float dt);
+
+ private:
+  // the divergence rate of a quaternion derivative corresponding to the
+  // gyroscope measurement error
+  float beta_ = 0.01f;
+
+  // ζ: the gain of gyroscope measurements error (i.e. gyro drift)
+  float zeta_ = 0.003f;
+  gfx::Quaternion q_;
+};
+
+void OmegaVRDevice::MadgwickAHRS::update(const gfx::Vector3dF& angular_velocity,
+                                         const gfx::Vector3dF& acceleration,
+                                         float dt) {
+  gfx::Vector3dF unit_a;
+  if (!acceleration.GetNormalized(&unit_a))
+    return;
+
+  /* clang-format off */
+  const gfx::Transform jacobian_tranpose = gfx::Transform(
+      -2 * q_.y(), 2 * q_.x(), 0, 0,
+       2 * q_.z(), 2 * q_.w(), -4 * q_.x(), 0,
+      -2 * q_.w(), 2 * q_.z(), -4 * q_.y(), 0,
+       2 * q_.x(), 2 * q_.y(), 0, 0);
+  SkVector4 f(2 * (q_.x() * q_.z() - q_.w() * q_.y()) - unit_a.x(),
+              2 * (q_.w() * q_.x() + q_.y() * q_.z()) - unit_a.y(),
+              2 * (1 / 2 - q_.x() * q_.x() - q_.y() * q_.y()) - unit_a.z(),
+              0);
+  /* clang-format on */
+
+  // the direction of the error, dq_e/dt
+  SkVector4 s = jacobian_tranpose.matrix() * f;
+  // NOTE: 0 index is w
+  gfx::Quaternion dq_e(s.fData[1], s.fData[2], s.fData[3], s.fData[0]);
+  dq_e.Normalized();
+  gfx::Quaternion w(angular_velocity.x(), angular_velocity.y(),
+                    angular_velocity.z(), 0);
+
+  // handle gyro drift
+  if (zeta_) {
+    gfx::Quaternion w_e = 2.f * q_.inverse() * dq_e;
+    w = w - zeta_ * w_e * dt;
+  }
+
+  // the rate of change of orientation measured by the gyroscopes, dq_w/dt
+  gfx::Quaternion dq_w = 0.5f * q_ * w;
+
+  // the estimated rate of change of orientation, dq_est/dt
+  gfx::Quaternion dq_est = dq_w - beta_ * dq_e;
+
+  q_ = q_ + dq_est * dt;
+  q_.Normalized();
+}
+```
+* Observation
+  * it doesn't fix gyro drift no matter |zeta_| or not.
+  * it causes strange drift.
+* Questions:
   * (13) - why not `dq = q1*·q2`?
   * (36) - can complementary filter be applied to quaternion? quaternion operation is not linear `dq = q1*·q2` 
   * (39) - what the... is it legit approximation?
