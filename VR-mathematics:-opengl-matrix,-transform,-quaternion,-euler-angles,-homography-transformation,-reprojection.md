@@ -474,3 +474,8 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 ## Advanced
 * [Mahony - Nonlinear Complementary Filters](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4608934&tag=1)
 * [Madgwick - which I used](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf)
+  * Questions:
+  * (13) - why not `dq = q1*·q2`?
+  * (36) - can complementary filter be applied to quaternion? quaternion operation is not linear `dq = q1*·q2` 
+  * (39) - what the... is it legit approximation?
+  * (44) - hmm, is it physically error of quaternion derivative?
