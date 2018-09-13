@@ -479,3 +479,4 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
   * (36) - can complementary filter be applied to quaternion? quaternion operation is not linear `dq = q1*·q2` 
   * (39) - what the... is it legit approximation?
   * (44) - hmm, is it physically error of quaternion derivative?
+  * (49) - Is it really needed? the complementary filter in (36) already has low pass accelerometer correction. In addition, `dq_e` is purely derived from an accelerometer sensor, but (49) considers it as gyro drift. nonsense!
