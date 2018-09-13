@@ -480,3 +480,9 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
   * (39) - what the... is it legit approximation?
   * (44) - hmm, is it physically error of quaternion derivative?
   * (49) - Is it really needed? the complementary filter in (36) already has low pass accelerometer correction. In addition, `dq_e` is purely derived from an accelerometer sensor, but (49) considers it as gyro drift. nonsense!
+
+## Extended Kalman filter on quaternion and queaternion derivative `(q, dq)` 
+* Madgwick is defacto standard of IMU sensor fusion. However, imo, there are lots of jumps physically nonsense. 
+* Mahony chooses Complementary Filters because he thinks Kalman filter needs more complicated mathematics. However, I think he already provide mathematics enough to derive Extended Kalman filter on `(q, dq)`
+* I cannot find this approach in internet. I may try this approach first time.
+* TBD
