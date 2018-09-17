@@ -1,5 +1,6 @@
 # Background
 * Recently I had a chance to implement Asynchronous reprojection (a.k.a Asynchronous timewarp) for VR runtime. It requires more than Affine transform, so I had to invest few days to figure out what I have to know and how I can use them in my code. I could inject quite nice math into my brain. Before volatilizing everything, let me record them. 
+* [webvr](https://sites.google.com/a/intel.com/web-tech-team/home/webvr)
 
 # OpenGL matrix
 * [clear explanation of column major matrix for OpenGL](https://www.scratchapixel.com/lessons/mathematics-physics-for-computer-graphics/geometry/row-major-vs-column-major-vector)
