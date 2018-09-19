@@ -500,10 +500,10 @@ class OmegaVRDevice::AHRS {
   enum Algorithm { Madgwick, Mahony } static constexpr kAlgorithm = Madgwick;
   // the divergence rate of a quaternion derivative corresponding to the
   // gyroscope measurement error
-  float beta_ = 0.1f;
+  float beta_ = 0.01f;
 
   // ζ: the gain of gyroscope measurements error (i.e. gyro drift)
-  float zeta_ = 0.03f;
+  float zeta_ = 0.1f;
 
   // http://www.olliw.eu/2013/imu-data-fusing/#chapter34
   float Kp_ = 0.5f;
@@ -608,16 +608,16 @@ void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
 * Observation
   * it doesn't fix gyro drift no matter |zeta_| or not. Note: my WinMR device has gyro bias.
   * after many iterations, quaternion becomes very skewed rotation.
-  * Madgwick is a bit better than Mahony in my case (i.e. only gravity correction by acceleration)
+  * Mahony is a bit better than Madgwick in my case (i.e. only gravity correction by acceleration). Madgwick's quaternion is getting rotating by z-axis (i.e. eye vector in VR) no matter different gain.
 * Questions:
   * (13) - why not `dq = q1*·q2`?
-  * (36) - can complementary filter be applied to quaternion? quaternion operation is not linear `dq = q1*·q2` 
+  * (36) - can the complementary filter be applied to a quaternion? quaternion operation is not linear `dq = q1*·q2` 
   * (39) - what the... is it legit approximation?
   * (44) - hmm, is it physically error of quaternion derivative?
   * (49) - Is it really needed? the complementary filter in (36) already has low pass accelerometer correction. In addition, `dq_e` is purely derived from an accelerometer sensor, but (49) considers it as gyro drift. nonsense!
 
-## Extended Kalman filter on quaternion and queaternion derivative `(q, dq)` 
-* Madgwick is defacto standard of IMU sensor fusion. However, imo, there are lots of jumps physically nonsense. 
-* Mahony chooses Complementary Filters because he thinks Kalman filter needs more complicated mathematics. However, I think he already provide mathematics enough to derive Extended Kalman filter on `(q, dq)`
-* I cannot find this approach in internet. I may try this approach first time.
+## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
+* Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
+* Mahony chooses Complementary Filters because he thinks Kalman filter needs more complicated mathematics. However, I think he already provides mathematics enough to derive Extended Kalman filter on `(q, dq)`
+* I cannot find this approach on the internet. I may try this approach first time.
 * TBD
