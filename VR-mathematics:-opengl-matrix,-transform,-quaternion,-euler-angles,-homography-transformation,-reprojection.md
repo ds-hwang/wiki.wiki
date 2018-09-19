@@ -560,7 +560,7 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
   // the rate of change of orientation measured by the gyroscopes, dq/dt
   gfx::Quaternion dq = 0.5f * q_ * w;
   q_ = q_ + dq * dt;
-  q_.Normalized();
+  q_ = q_.Normalized();
 }
 
 void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
@@ -585,7 +585,7 @@ void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
   SkVector4 s = jacobian_tranpose.matrix() * f;
   // NOTE: 0 index is w
   gfx::Quaternion dq_e(s.fData[1], s.fData[2], s.fData[3], s.fData[0]);
-  dq_e.Normalized();
+  dq_e = dq_e.Normalized();
   gfx::Quaternion w(angular_velocity.x(), angular_velocity.y(),
                     angular_velocity.z(), 0);
 
@@ -602,7 +602,7 @@ void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
   gfx::Quaternion dq_est = dq_w - beta_ * dq_e;
 
   q_ = q_ + dq_est * dt;
-  q_.Normalized();
+  q_ = q_.Normalized();
 }
 ```
 * Observation
