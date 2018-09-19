@@ -477,44 +477,109 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 * [Madgwick - which I used](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf)
   * my Madgwick code for chromium
 ```
-class MadgwickAHRS {
+class OmegaVRDevice::AHRS {
  public:
-  MadgwickAHRS() = default;
-  ~MadgwickAHRS() = default;
+  AHRS() = default;
+  ~AHRS() = default;
 
+  void reset();
   gfx::Quaternion getOrientation() const { return q_; }
   void update(const gfx::Vector3dF& angular_velocity,
               const gfx::Vector3dF& acceleration,
               float dt);
 
  private:
+  void updateMadgwick(const gfx::Vector3dF& angular_velocity,
+                      const gfx::Vector3dF& acceleration,
+                      float dt);
+
+  void updateMahony(const gfx::Vector3dF& angular_velocity,
+                    const gfx::Vector3dF& acceleration,
+                    float dt);
+
+  enum Algorithm { Madgwick, Mahony } static constexpr kAlgorithm = Madgwick;
   // the divergence rate of a quaternion derivative corresponding to the
   // gyroscope measurement error
-  float beta_ = 0.01f;
+  float beta_ = 0.1f;
 
   // ζ: the gain of gyroscope measurements error (i.e. gyro drift)
-  float zeta_ = 0.003f;
+  float zeta_ = 0.03f;
+
+  // http://www.olliw.eu/2013/imu-data-fusing/#chapter34
+  float Kp_ = 0.5f;
+  float Ki_ = Kp_ * Kp_ * 0.08f;
+  gfx::Vector3dF e_I_;
+
   gfx::Quaternion q_;
 };
 
-void MadgwickAHRS::update(const gfx::Vector3dF& angular_velocity,
+void AHRS::reset() {
+  q_ = gfx::Quaternion();
+}
+
+void AHRS::update(const gfx::Vector3dF& angular_velocity,
+                                 const gfx::Vector3dF& acceleration,
+                                 float dt) {
+  switch (kAlgorithm) {
+    case Algorithm::Madgwick:
+      updateMadgwick(angular_velocity, acceleration, dt);
+      return;
+    case Algorithm::Mahony:
+      updateMahony(angular_velocity, acceleration, dt);
+      return;
+  }
+}
+
+void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
+                                       const gfx::Vector3dF& acceleration,
+                                       float dt) {
+  gfx::Vector3dF unit_a;
+  if (!acceleration.GetNormalized(&unit_a))
+    return;
+
+  // q_*·e_q·q_
+  // The gravity vector is (0, -1, 0)
+  gfx::Vector3dF gravity_direction(
+      -2 * (q_.w() * q_.z() + q_.x() * q_.y()),
+      -2 * (1.f / 2 - q_.x() * q_.x() - q_.z() * q_.z()),
+      -2 * (q_.y() * q_.z() - q_.w() * q_.x()));
+
+  gfx::Vector3dF error_vector(unit_a);
+  error_vector.Cross(gravity_direction);
+
+  gfx::Vector3dF error_I = error_vector;
+  error_I.Scale(Ki_ * dt);
+  e_I_ += error_I;
+
+  gfx::Vector3dF error_P = error_vector;
+  error_P.Scale(Kp_);
+
+  gfx::Vector3dF corrected_w = angular_velocity + error_P + e_I_;
+  gfx::Quaternion w(corrected_w.x(), corrected_w.y(), corrected_w.z(), 0);
+
+  // the rate of change of orientation measured by the gyroscopes, dq/dt
+  gfx::Quaternion dq = 0.5f * q_ * w;
+  q_ = q_ + dq * dt;
+  q_.Normalized();
+}
+
+void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
                                          const gfx::Vector3dF& acceleration,
                                          float dt) {
   gfx::Vector3dF unit_a;
   if (!acceleration.GetNormalized(&unit_a))
     return;
 
-  /* clang-format off */
+  // The gravity vector is (0, -1, 0)
   const gfx::Transform jacobian_tranpose = gfx::Transform(
-      -2 * q_.y(), 2 * q_.x(), 0, 0,
-       2 * q_.z(), 2 * q_.w(), -4 * q_.x(), 0,
-      -2 * q_.w(), 2 * q_.z(), -4 * q_.y(), 0,
-       2 * q_.x(), 2 * q_.y(), 0, 0);
-  SkVector4 f(2 * (q_.x() * q_.z() - q_.w() * q_.y()) - unit_a.x(),
-              2 * (q_.w() * q_.x() + q_.y() * q_.z()) - unit_a.y(),
-              2 * (1 / 2 - q_.x() * q_.x() - q_.y() * q_.y()) - unit_a.z(),
+      -2 * q_.z(), 0, 2 * q_.x(), 0,
+      -2 * q_.y(), 4 * q_.x(), 2 * q_.w(), 0,
+      -2 * q_.x(), 0, -2 * q_.z(), 0,
+      -2 * q_.w(), 4 * q_.z(), -2 * q_.y(), 0);
+  SkVector4 f(-2 * (q_.w() * q_.z() + q_.x() * q_.y()) - unit_a.x(),
+              -2 * (1.f / 2 - q_.x() * q_.x() - q_.z() * q_.z()) - unit_a.y(),
+              -2 * (q_.y() * q_.z() - q_.w() * q_.x()) - unit_a.z(),
               0);
-  /* clang-format on */
 
   // the direction of the error, dq_e/dt
   SkVector4 s = jacobian_tranpose.matrix() * f;
