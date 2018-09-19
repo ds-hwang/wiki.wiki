@@ -606,8 +606,9 @@ void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
 }
 ```
 * Observation
-  * it doesn't fix gyro drift no matter |zeta_| or not.
-  * it causes strange drift.
+  * it doesn't fix gyro drift no matter |zeta_| or not. Note: my WinMR device has gyro bias.
+  * after many iterations, quaternion becomes very skewed rotation.
+  * Madgwick is a bit better than Mahony in my case (i.e. only gravity correction by acceleration)
 * Questions:
   * (13) - why not `dq = q1*·q2`?
   * (36) - can complementary filter be applied to quaternion? quaternion operation is not linear `dq = q1*·q2` 
