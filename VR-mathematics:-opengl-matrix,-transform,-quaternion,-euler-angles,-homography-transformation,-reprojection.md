@@ -413,6 +413,13 @@ this.rotationVec_ = vec3.create();
 ### Extract yaw quaternion
 * note: y-axis is head axis in the code
 ```
+gfx::Quaternion VRTransforms::ExtractYaw(const gfx::Quaternion& q) {
+  double norm = sqrt(q.w()*q.w() + q.y()*q.y());
+  return gfx::Quaternion(0, q.y() / norm, 0, q.w() / norm);
+}
+```
+* above code works, but hard to analize mathematically. When I try to do below which is more understandable in geometry, I got same result. However, formula looks so different. How do they same? lol
+```
 gfx::Quaternion ExtractYaw(const gfx::Quaternion& q) {
   gfx::Quaternion eye(0, 0, 1.f, 0);
   gfx::Quaternion eye_world = q * eye * q.inverse();
