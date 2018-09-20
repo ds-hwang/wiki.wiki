@@ -427,13 +427,15 @@ gfx::Quaternion ExtractYaw(const gfx::Quaternion& q) {
   // https://en.wikipedia.org/wiki/List_of_trigonometric_identities#Half-angle_formulae
   float sin_half = sqrt((1.f - cos_yaw) / 2.f);
   float cos_half = sqrt((1.f + cos_yaw) / 2.f);
+  // Check the below picture why
   if (sin_yaw < 0)
     cos_half *= -1.f
 
   return gfx::Quaternion(0, sin_half, 0, cos_half);
 }
 ```
-
+* It's why the above code change the sign of `cos_half`.
+![sin half theta](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/sin_half_sign.jpg)
 
 ### SLERP
 * [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
