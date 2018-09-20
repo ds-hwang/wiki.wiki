@@ -281,6 +281,7 @@ void CalculateHomographyMatrix(
 * `q = a + bi + cj + dk`
 * `i^2 = j^2 = k^2 = ijk = −1`
 * `(a, v_a)·(b, v_b) = (ab - v_a·v_b, a·v_b + b·v_a + v_a x v_b)`
+* [understanding quaternions](https://www.3dgep.com/understanding-quaternions/)
 
 ## Rotation
 ### 3D Rotations and Quaternion Exponentials
