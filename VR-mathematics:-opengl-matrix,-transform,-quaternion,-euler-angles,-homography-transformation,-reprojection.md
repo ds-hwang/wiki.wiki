@@ -507,6 +507,7 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 ## Complementary filter
 * [Complementary filter theory](https://sites.google.com/site/myimuestimationexperience/filters/complementary-filter)
 * [IMU Complementary filter - simple](http://www.pieter-jan.com/node/11)
+* [VR Sensor fusion and motion prediction using Quaternion slept](https://smus.com/sensor-fusion-prediction-webvr/)
 
 ## Advanced
 * [Mahony - Nonlinear Complementary Filters](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4608934&tag=1)
