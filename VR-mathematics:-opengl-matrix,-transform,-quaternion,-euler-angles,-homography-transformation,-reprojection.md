@@ -297,7 +297,8 @@ void CalculateHomographyMatrix(
 ![Rodrigues Formula](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/rodrigues_to_quaternion.png)
 
 ### Convert to Affine transform
-* [Quaternion-derived_rotation_matrix](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation#Quaternion-derived_rotation_matrix)
+* [wiki Quaternion-derived_rotation_matrix](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation#Quaternion-derived_rotation_matrix)
+* [wiki Conversion between quaternions and Euler angles](https://en.wikipedia.org/wiki/Conversion_between_quaternions_and_Euler_angles)
 * [Prove](https://engineering.purdue.edu/CE/Academics/Groups/Geomatics/DPRG/Slides/Chapter7_Quaternion)
 * Let say `q = (con(0/2), sin(0/2) * n_v) = (w, x, y, z)`
 ```
