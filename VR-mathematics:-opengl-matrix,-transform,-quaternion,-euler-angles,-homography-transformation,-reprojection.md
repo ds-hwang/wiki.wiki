@@ -410,6 +410,31 @@ this.rotationVec_ = vec3.create();
   }
 ```
 
+### Extract yaw quaternion
+* note: y-axis is head axis in the code
+```
+gfx::Quaternion ExtractYaw(const gfx::Quaternion& q) {
+  gfx::Quaternion eye(0, 0, 1.f, 0);
+  gfx::Quaternion eye_world = q * eye * q.inverse();
+
+  // project |eye_world| on the zx plane.
+  float cos_yaw = eye_world.z();
+  float sin_yaw = eye_world.x();
+  float norm = sqrt(cos_yaw * cos_yaw + sin_yaw * sin_yaw);
+  cos_yaw /= norm;
+  sin_yaw /= norm;
+
+  // https://en.wikipedia.org/wiki/List_of_trigonometric_identities#Half-angle_formulae
+  float sin_half = sqrt((1.f - cos_yaw) / 2.f);
+  float cos_half = sqrt((1.f + cos_yaw) / 2.f);
+  if (sin_yaw < 0)
+    cos_half *= -1.f
+
+  return gfx::Quaternion(0, sin_half, 0, cos_half);
+}
+```
+
+
 ### SLERP
 * [Youtube: SLERP (Quaternions)](https://www.youtube.com/watch?v=BXajpAy5-UI)
 * [Slerp in wiki](https://en.wikipedia.org/wiki/Slerp) 
