@@ -347,9 +347,16 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 * It doesn't make sense `dq` from either `q1` perspective or `q2` perspective.
 * so we should derive formula based on `v_s1 = q1*·w1·q1` and `v_s2 = q2*·w2·q2`.
 
+**`dq` from gyro**
 * In same sense, `dq` from gyro sensor must be operated like `q2 = q1·dq`, because `dq` is physically meaningful from world perspective.
 * gyro sensor provides angular velocity `w`. `dq = Quaterion(w*dt)`
 * `q2 = q1·dq`
+
+**camera matrix**
+* eventually, `q` is used for camera orientation matrix
+* camera orientation matrix is view matrix among `P·V·M`
+* `V` is inverse matrix of sensor orientation `q`, because we want to watch the scene from camera (i.e. sensor) perspective.
+* it's why [blink xr code](https://cs.chromium.org/chromium/src/third_party/blink/renderer/modules/xr/xr_device_pose.cc?sq=package:chromium&g=0&l=31) gives inverse matrix of `q` as `pose.getViewMatrix(view)`.
 
 ### `dq = q1*·q2` for VR
 * `dq` from `q1` to `q2` is `q1*·q2`, because
