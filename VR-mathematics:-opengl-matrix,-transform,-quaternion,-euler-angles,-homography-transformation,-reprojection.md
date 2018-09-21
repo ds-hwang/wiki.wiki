@@ -341,11 +341,12 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 
 ### Why orientation `q` in VR is quaternion for the coordinate frame?
 * Let the orientation of the sensor is `q1` at `t1` and `q2` at `t2`
-* Let `v_s1` (i.e. `(1,0,0)`) is the vector in sensor coordinates. The corresponding `v_w` in world coordinates is `v_w = q1·v_s1·q1*`.
+* Let `v_1` (i.e. `(1,0,0)`) is the vector in sensor coordinates. The corresponding `w` in world coordinates is `w = q1·v_1·q1*`.
 * Why we use `L(f) = q*·f·q` even though it looks like `q` working on a vector in sensor coordinates.
-* When `q1` and `q2` are combined, the fixed reference is only world coordinates. So `dq` must be derived from world coordinates. `dq` means the difference of orientation between `q1` and `q2` from world coordinate perspective.
+* When `q1` and `q2` are combined, the fixed reference is only world coordinates. The normal vector of `q1` and `q2` is defined in world coordinates. So `dq` must be derived from world coordinates. `dq` means the difference of orientation between `q1` and `q2` from world coordinate perspective.
 * It doesn't make sense `dq` from either `q1` perspective or `q2` perspective.
-* so we should derive formula based on `v_s1 = q1*·w1·q1` and `v_s2 = q2*·w2·q2`.
+* so we should derive formula based on `v_1 = q1*·w1·q1` and `v_2 = q2*·w2·q2`. Note, the normal vector of `q1` and `w1` are defined in same world coordinates. In `w = q1·v_1·q1*`, the normal vector of `q1` and `v_1` are totally not related.
+* Check [2 Quaternion representation](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf) for more rigorous analysis.
 
 **`dq` from gyro**
 * In same sense, `dq` from gyro sensor must be operated like `q2 = q1·dq`, because `dq` is physically meaningful from world perspective.
