@@ -600,39 +600,6 @@ void AHRS::update(const gfx::Vector3dF& angular_velocity,
   }
 }
 
-void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
-                                       const gfx::Vector3dF& acceleration,
-                                       float dt) {
-  gfx::Vector3dF unit_a;
-  if (!acceleration.GetNormalized(&unit_a))
-    return;
-
-  // q_*·e_q·q_
-  // The gravity vector is (0, -1, 0)
-  gfx::Vector3dF gravity_direction(
-      -2 * (q_.w() * q_.z() + q_.x() * q_.y()),
-      -2 * (1.f / 2 - q_.x() * q_.x() - q_.z() * q_.z()),
-      -2 * (q_.y() * q_.z() - q_.w() * q_.x()));
-
-  gfx::Vector3dF error_vector(unit_a);
-  error_vector.Cross(gravity_direction);
-
-  gfx::Vector3dF error_I = error_vector;
-  error_I.Scale(Ki_ * dt);
-  e_I_ += error_I;
-
-  gfx::Vector3dF error_P = error_vector;
-  error_P.Scale(Kp_);
-
-  gfx::Vector3dF corrected_w = angular_velocity + error_P + e_I_;
-  gfx::Quaternion w(corrected_w.x(), corrected_w.y(), corrected_w.z(), 0);
-
-  // the rate of change of orientation measured by the gyroscopes, dq/dt
-  gfx::Quaternion dq = 0.5f * q_ * w;
-  q_ = q_ + dq * dt;
-  q_ = q_.Normalized();
-}
-
 void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
                                          const gfx::Vector3dF& acceleration,
                                          float dt) {
@@ -674,7 +641,77 @@ void AHRS::updateMadgwick(const gfx::Vector3dF& angular_velocity,
   q_ = q_ + dq_est * dt;
   q_ = q_.Normalized();
 }
+
+void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
+                                       const gfx::Vector3dF& acceleration,
+                                       float dt) {
+  gfx::Vector3dF unit_a;
+  if (!acceleration.GetNormalized(&unit_a))
+    return;
+
+  // q_*·e_q·q_
+  // The gravity vector is (0, -1, 0)
+  gfx::Vector3dF gravity_direction(
+      -2 * (q_.w() * q_.z() + q_.x() * q_.y()),
+      -2 * (1.f / 2 - q_.x() * q_.x() - q_.z() * q_.z()),
+      -2 * (q_.y() * q_.z() - q_.w() * q_.x()));
+
+  gfx::Vector3dF error_vector(unit_a);
+  error_vector.Cross(gravity_direction);
+
+  gfx::Vector3dF error_I = error_vector;
+  error_I.Scale(Ki_ * dt);
+  e_I_ += error_I;
+
+  gfx::Vector3dF error_P = error_vector;
+  error_P.Scale(Kp_);
+
+  gfx::Vector3dF corrected_w = angular_velocity + error_P + e_I_;
+  gfx::Quaternion w(corrected_w.x(), corrected_w.y(), corrected_w.z(), 0);
+
+  // the rate of change of orientation measured by the gyroscopes, dq/dt
+  gfx::Quaternion dq = 0.5f * q_ * w;
+  q_ = q_ + dq * dt;
+  q_ = q_.Normalized();
+}
 ```
+
+* above `updateMahony` uses 1-order taylor approximation as the paper says. However, it's not necessary.
+```
+// With given theta vector v_theta, rotation quaternion q is
+// q = exp(v_theta/2)
+//   = (con(abs(v_theta)/2), v_theta/abs(v_theta)sin(abs(v_theta)/2)
+gfx::Quaternion RotationQuaternion(const gfx::Vector3dF& v_theta) {
+  float abs_theta = v_theta.Length();
+  // lim(abs_theta->0)(scale) = 0.5
+  double scale = 0.5;
+  constexpr double kEpsilon = 1e-5;
+  if (abs_theta > kEpsilon) {
+    scale = sin(abs_theta * .5f) / abs_theta;
+  }
+
+  gfx::Quaternion destination;
+  destination.set_x(scale * v_theta.x());
+  destination.set_y(scale * v_theta.y());
+  destination.set_z(scale * v_theta.z());
+  destination.set_w(cos(abs_theta * .5f));
+  return destination;
+}
+
+void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
+                                       const gfx::Vector3dF& acceleration,
+                                       float dt) {
+  ...
+  error_P.Scale(Kp_);
+
+  gfx::Vector3dF d_theta = angular_velocity + error_P + e_I_;
+  d_theta.Scale(dt);
+  gfx::Quaternion dq = RotationQuaternion(d_theta);
+  q_ = q_ * dq;
+  q_ = q_.Normalized();
+}
+```
+
 * Observation
   * it doesn't fix gyro drift no matter |zeta_| or not. Note: my WinMR device has gyro bias.
   * after many iterations, quaternion becomes very skewed rotation.
