@@ -327,6 +327,54 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 * `dq = q2·q1*`
 * `q2 = dq·q1`
 
+### rotation of the coordinate frame
+* When your IMU (i.e. Inertial measurement unit) sensor gives orientation as a quaternion, you should consider it.
+* In the case, the quaternion represents the rotation of the coordinate frame.
+* frame rotation commutes quaternion operation because it's kind of opposite rotation.
+* `L(f) = q*·f·q`
+* Check chapter 8 in [Quaternions in detail](https://www.emis.de/proceedings/Varna/vol1/GEOM09.pdf)
+* `dq = q1*·q2`, which has also opposite commutation.
+* Let me explain briefly why commutation is opposite.
+  * Given point orientation `q`
+  * Frame orientation is inverse `p = q*`
+  * `L(v) = q·v·q* = p*·v·p`
+
+### Why orientation `q` in VR is quaternion for the coordinate frame?
+* Let the orientation of the sensor is `q1` at `t1` and `q2` at `t2`
+* Let `v_s1` (i.e. `(1,0,0)`) is the vector in sensor coordinates. The corresponding `v_w` in world coordinates is `v_w = q1·v_s1·q1*`.
+* Why we use `L(f) = q*·f·q` even though it looks like `q` working on a vector in sensor coordinates.
+* When `q1` and `q2` are combined, the fixed reference is only world coordinates. So `dq` must be derived from world coordinates. `dq` means the difference of orientation between `q1` and `q2` from world coordinate perspective.
+* It doesn't make sense `dq` from either `q1` perspective or `q2` perspective.
+* so we should derive formula based on `v_s1 = q1*·w1·q1` and `v_s2 = q2*·w2·q2`.
+
+* In same sense, `dq` from gyro sensor must be operated like `q2 = q1·dq`, because `dq` is physically meaningful from world perspective.
+* gyro sensor provides angular velocity `w`. `dq = Quaterion(w*dt)`
+* `q2 = q1·dq`
+
+### `dq = q1*·q2` for VR
+* `dq` from `q1` to `q2` is `q1*·q2`, because
+```
+v' = q*·v·q
+v1 = q1*·v0·q1
+v2 = q2*·v0·q2 = q2*·q1·q1*·v0·q1·q1*·q2
+```
+
+* `dq = q1*·q2`
+* `q2 = q1·dq`
+
+### Expected `q(t)` with given orientation quaternion `q0` and angular velocity `w`
+* Let say IMU sensor gives orientation quaternion `q0` and angular velocity `w`
+* Wanna know `q(t)` after `t`
+* IMU sensor give value from frame rotation perspective, so `dq = q0*·q1 -> q1 = q0·dq`
+* `dθ(t) = w*t`
+* `dq(t) = exp(dθ(t)/2) = exp(w*t/2)`
+* `q(t) = q0·dq(t) = q0·exp(w*t/2)`
+
+### Quaternion differentiation `dq(t)/dt`
+* [Quaternion differentiation](https://fgiesen.wordpress.com/2012/08/24/quaternion-differentiation/)
+* Above `q(t)` is derived for frame rotation. In general, with constant angular velocity `w`, `q(t) = dq(t)·q0 = exp(w*t/2)·q0`.
+* `dq(t)/dt = d/dt(exp(w*t/2)·q0) = d(exp(w*t/2))/dt·q0 = w/2 * exp(w*t/2)·q0 = 1/2 w q(t)`
+
 ### Rotation by mouse or touch using quaternion
 * difference between previous mouse position and current position is converted to `dq`
 * `dx` is kind of angle for `y` axis, and `dy` is for `x` axis.
@@ -468,31 +516,6 @@ cos Ω = doc(q1, q2)
 Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 ```
 * Note: `sin(Ω-θ) = sinΩ*cosθ - cosΩ*sinθ`
-
-### rotation of the coordinate frame
-* When your IMU (i.e. Inertial measurement unit) sensor gives orientation by quaternion, you should consider it.
-* In the case, the quaternion represents rotation of the coordinate frame.
-* frame rotation commutes quaternion operation, because it's kind of opposite rotation.
-* `L(f) = q*·f·q`
-* Check chapter 8 in [Quaternions in detail](https://www.emis.de/proceedings/Varna/vol1/GEOM09.pdf)
-* `dq = q1*·q2`, which has also opposite commutation.
-* Let me explain briefly why commutation is opposite.
-  * Given point orientation `q`
-  * Frame orientation is inverse `p = q*`
-  * `L(v) = q·v·q* = p*·v·p`
-
-### Expected `q(t)` with given orientation quaternion `q0` and angular velocity `w`
-* Let say IMU sensor gives orientation quaternion `q0` and angular velocity `w`
-* Wanna know `q(t)` after `t`
-* IMU sensor give value from frame rotation perspective, so `dq = q0*·q1 -> q1 = q0·dq`
-* `dθ(t) = w*t`
-* `dq(t) = exp(dθ(t)/2) = exp(w*t/2)`
-* `q(t) = q0·dq(t) = q0·exp(w*t/2)`
-
-### Quaternion differentiation `dq(t)/dt`
-* [Quaternion differentiation](https://fgiesen.wordpress.com/2012/08/24/quaternion-differentiation/)
-* Above `q(t)` is derived for frame rotation. In general, with constant angular velocity `w`, `q(t) = dq(t)·q0 = exp(w*t/2)·q0`.
-* `dq(t)/dt = d/dt(exp(w*t/2)·q0) = d(exp(w*t/2))/dt·q0 = w/2 * exp(w*t/2)·q0 = 1/2 w q(t)`
 
 # Sensor fusion
 * [IMU data fusing](http://www.olliw.eu/2013/imu-data-fusing/) - everthing together
