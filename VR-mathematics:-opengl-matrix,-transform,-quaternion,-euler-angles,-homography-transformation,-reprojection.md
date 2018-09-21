@@ -383,6 +383,8 @@ v2 = q2*·v0·q2 = q2*·q1·q1*·v0·q1·q1*·q2
 * Above `q(t)` is derived for frame rotation. In general, with constant angular velocity `w`, `q(t) = dq(t)·q0 = exp(w*t/2)·q0`.
 * `dq(t)/dt = d/dt(q0·exp(w*t/2)) = q0·d(exp(w*t/2))/dt = q0·exp(w*t/2)·w/2 = 1/2 q(t)·w`
 
+![dq/dt](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/dq_dt.jpg)
+
 ### Rotation by mouse or touch using quaternion
 * difference between previous mouse position and current position is converted to `dq`
 * `dx` is kind of angle for `y` axis, and `dy` is for `x` axis.
