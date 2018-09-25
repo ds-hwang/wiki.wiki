@@ -341,22 +341,24 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 
 ### Why orientation `q` in VR is quaternion for the coordinate frame?
 * Let the orientation of the sensor is `q1` at `t1` and `q2` at `t2`
-* Let `v_1` (i.e. `(1,0,0)`) is the vector in sensor coordinates. The corresponding `w` in world coordinates is `w = q1·v_1·q1*`.
-* Why we use `L(f) = q*·f·q` even though it looks like `q` working on a vector in sensor coordinates.
-* When `q1` and `q2` are combined, the fixed reference is only world coordinates. The normal vector of `q1` and `q2` is defined in world coordinates. So `dq` must be derived from world coordinates. `dq` means the difference of orientation between `q1` and `q2` from world coordinate perspective.
-* It doesn't make sense `dq` from either `q1` perspective or `q2` perspective.
-* so we should derive formula based on `v_1 = q1*·w1·q1` and `v_2 = q2*·w2·q2`. Note, the normal vector of `q1` and `w1` are defined in same world coordinates. In `w = q1·v_1·q1*`, the normal vector of `q1` and `v_1` are totally not related.
+* Let `v1` (i.e. `(1,0,0)`) is the vector in sensor coordinates. The corresponding `w` in world coordinates is `w = q1·v1·q1*`.
+* Why we use `L(f) = q*·f·q` (i.e. frame transform) even though it looks like `q` working on a vector in sensor coordinates. It's because the unit vector of `q1` is described in `w` coordinates.
+* Let say map `w` to `v1` to `v2`, it can be described `v1 = q1*·w·q1` and then `v2 = q2*·v1·q2`. Note: the unit vector of `q2` is described in `q1` coordinates, which is actually angular velocity `ω`. `q1` is the map to world to `v1` and `q2` is the map to `v1` to `v2`.
+* `q2 = exp(ω dt / 2) = dq` Note: ω is described in `q1` coordinates. **It's the key point why dq is applied behind. **
+* so `v2 = dq*·q1*·w·q1·dq`
+* so `q(t) = q0·dq`
 * Check [2 Quaternion representation](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf) for more rigorous analysis.
 
 **`dq` from gyro**
-* In same sense, `dq` from gyro sensor must be operated like `q2 = q1·dq`, because `dq` is physically meaningful from world perspective.
-* gyro sensor provides angular velocity `w`. `dq = Quaterion(w*dt)`
+* In same sense, `dq` from gyro sensor must be operated like `q2 = q1·dq`, because `dq` is physically meaningful in `q1` sensor coordinates.
+* gyro sensor provides angular velocity `ω`. `dq = Quaterion(ω*dt/2)`
 * `q2 = q1·dq`
 
 **camera matrix**
 * eventually, `q` is used for camera orientation matrix
 * camera orientation matrix is view matrix among `P·V·M`
 * `V` is inverse matrix of sensor orientation `q`, because we want to watch the scene from camera (i.e. sensor) perspective.
+* We already use `q` to map world to sensor, which is kind of inverse matrix.
 * it's why [blink xr code](https://cs.chromium.org/chromium/src/third_party/blink/renderer/modules/xr/xr_device_pose.cc?sq=package:chromium&g=0&l=31) gives inverse matrix of `q` as `pose.getViewMatrix(view)`.
 
 ### `dq = q1*·q2` for VR
@@ -364,9 +366,10 @@ v2 = q2·v0·q2* = q2·q1*·q1·v0·q1*·q1·q2*
 ```
 v' = q*·v·q
 v1 = q1*·v0·q1
-v2 = q2*·v0·q2 = q2*·q1·q1*·v0·q1·q1*·q2
+v2 = q2*·v0·q2 = q2*·q1·q1*·v0·q1·q1*·q2 = q2*·q1·v1·q1*·q2
 ```
 
+* the unit vector of `dq` is expressed in `v1` coordinates.
 * `dq = q1*·q2`
 * `q2 = q1·dq`
 
