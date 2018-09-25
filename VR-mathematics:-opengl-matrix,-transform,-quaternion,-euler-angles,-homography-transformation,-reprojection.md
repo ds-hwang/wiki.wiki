@@ -280,7 +280,7 @@ void CalculateHomographyMatrix(
 ## Basic
 * `q = a + bi + cj + dk`
 * `i^2 = j^2 = k^2 = ijk = −1`
-* `(a, v_a)·(b, v_b) = (ab - v_a·v_b, a·v_b + b·v_a + v_a x v_b)`
+* `(v_a, a)·(v_b, b) = (a·v_b + b·v_a + v_a x v_b, ab - v_a·v_b)`
 * [understanding quaternions](https://www.3dgep.com/understanding-quaternions/)
 
 ## Rotation
@@ -547,6 +547,7 @@ Slerp(q1,q2;t)=sin((1-t)Ω)/sinΩ * q1 + sin(tΩ)/sinΩ * q2
 
 ## Advanced
 * [Mahony - Nonlinear Complementary Filters](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4608934&tag=1)
+* [Mahony - quaternion form](http://www.olliw.eu/2013/imu-data-fusing/#codes)
 * [Madgwick - which I used](https://www.samba.org/tridge/UAV/madgwick_internal_report.pdf)
   * my Madgwick code for chromium
 ```
@@ -725,6 +726,31 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
   * (39) - what the... is it legit approximation?
   * (44) - hmm, is it physically error of quaternion derivative?
   * (49) - Is it really needed? the complementary filter in (36) already has low pass accelerometer correction. In addition, `dq_e` is purely derived from an accelerometer sensor, but (49) considers it as gyro drift. nonsense!
+
+## Complementary Filter on Quaternion
+### Background
+* Let me introduce Complementary Filter on Quaternion when gyro provides angular velocity and accelerometer provides acceleration.
+* I've read many complementary filters on the internet but all of them applies complementary filter to roll, pitch, yaw respectively. It's not correct because sensor roll can affect pitch and yaw in world coordinates.
+* Complementary filters consist of low pass filter for acceleromether and high pass filter for gyro.
+* `θ' = (1-α)(θ + ωdt) + αθg`
+* However, we cannot find single solution `θg` by `g` acceleration because gravity cannot determin yaw angle.
+* Mahony and Madrick has different approach. They calculare angular velocity correct term by gravity with gyro `ω` and finds ground truth angular velocity `ω`. The difference of the methods is how to approximate it. Mahony uses PID and Madrick uses gradient descent. However, I fail to understand **how gravity is related to angular velocity in physics**. It doesn't physically make sense.
+* See more detail of [Mahony and Madrick](http://www.olliw.eu/2013/imu-data-fusing/#codes)
+* Fortunately, Mahony and Madrick provides awesome math foundation. Let me introduce new complementary filter which makes sense in physics.
+
+### Quaternion wrap up ###
+* Let say we have quaternion `q(n, θ)` which represents the orientation of the sensor by unit vector `n` and angle `θ` in Rodrigues Rotation Formula. `n` is represented in world coordinates.
+* so `w = q·v·q*`. When `v` is x-axis `(1,0,0)`, we can know `w` in world coordinates.
+* however we use `v = q*·w·q` equation more, because the unit vector `n` is represented in `w` coordinates and it makes it possible to derive this eq in chain. (i.e. `w` to `v1` to `v2`)
+* In general,
+
+  ![quaternion map](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/quaternion_map.png)
+
+### Complementary filter for quaternion ###
+![complementary_q](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/complementary_q.png)
+* now only one thing we have to have is `q_a`. how can we have it?
+
+
 
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
 * Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
