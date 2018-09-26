@@ -760,6 +760,7 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 ### calculate `dφ`
 ![qaq](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/qaq.jpg)
 * oops, notation of sensor vector is changed...
+* now we know `dφ` and `ω`, so we can update previous `q` to brand new `q`.
 
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
 * Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
