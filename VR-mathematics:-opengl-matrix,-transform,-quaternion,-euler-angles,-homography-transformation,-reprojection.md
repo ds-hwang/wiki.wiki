@@ -751,19 +751,27 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 * now only one thing we have to have is `q_a`. how can we have it?
 
 ### all together with `q_a` solution ###
-* Let `^eg` is the gravity vector in world coordinates. we want to have `^sg`, which is the gravity vector in sensor coordinates. It can be get via `^sg = q*·^eg·q`.
-* `^sg` should be similar to `^sa` which is measured value by the accelerometer. We want to compensate the diff to orientation quaternion `q`.
+* Let `g_E` is the gravity vector in world coordinates. we want to have `g_S`, which is the gravity vector in sensor coordinates. It can get via `g_S = q*·g_E·q`.
+* `g_S` should be similar to `a_R` which is measured value by the accelerometer. We want to compensate the diff to orientation quaternion `q`.
 
 ![complementary_q_imu](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/complementary_q_imu.jpg)
 
-* The quaternion `exp(dφ/2)` makes sense in the sense that the quaterion of `ω` is `exp(ω dt/2)`.
-* In physics, it can be explained as follows. We transform gravity vector from world to sensor. Although yaw angle of gravity vector is degenerated in world coordinated, `q` knows how to transform it to sensor coordinates, which is `g_s`.
-* our `q` transforms `g_e` to `g_s` (i.e. expected), but we wish `q` can transform `g_e` to `a_s` (i.e. real), which is measured by accelerometer. So `q` should be rotated more by `dφ`
+* The quaternion `exp(dφ/2)` makes sense in the sense that the quaternion of `ω` is `exp(ω dt/2)`.
+* In physics, it can be explained as follows. We transform the gravity vector from world to sensor. Although the yaw angle of gravity vector is degenerated in world coordinated, `q` knows how to transform it to sensor coordinates, which is `g_S`.
+* our `q` transforms `g_E` to `g_S` (i.e. expected), but we wish `q` can transform `g_E` to `a_R` (i.e. real), which is measured by accelerometer. So `q` should be rotated more by `dφ`
 
 ### calculate `dφ`
 ![qaq](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/qaq.jpg)
-* oops, notation of sensor vector is changed...
 * now we know `dφ` and `ω`, so we can update previous `q` to brand new `q`.
+
+### Why `φ = v_R x v_S` rather than `φ = v_S x v_R`
+* As you can see the correction in the above pic, I thought `φ = v_S x v_R` in the first time, but it was wrong.
+* Let's make similar problem in earth to sensor mapping, which we already know.
+* In this problem, we know `v_E` and `v_S` but we don't know `q`, in which `v_S = q*·v_E·q`.
+* If `q ~ v_S x v_E`, we can say `φ = v_R x v_S`. It's explained in the below pic.
+
+![comp_s_to_r.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/comp_s_to_r.jpg)
+
 
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
 * Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
