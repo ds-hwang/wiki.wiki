@@ -757,6 +757,10 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 * In physics, it can be explained as follows. We transform gravity vector from world to sensor. Although yaw angle of gravity vector is degenerated in world coordinated, `q` knows how to transform it to sensor coordinates, which is `g_s`.
 * our `q` transforms `g_e` to `g_s` (i.e. expected), but we wish `q` can transform `g_e` to `a_s` (i.e. real), which is measured by accelerometer. So `q` should be rotated more by `dφ`
 
+### calculate `dφ`
+![qaq](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/qaq.jpg)
+* oops, notation of sensor vector is changed...
+
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
 * Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
 * Mahony chooses Complementary Filters because he thinks Kalman filter needs more complicated mathematics. However, I think he already provides mathematics enough to derive Extended Kalman filter on `(q, dq)`
