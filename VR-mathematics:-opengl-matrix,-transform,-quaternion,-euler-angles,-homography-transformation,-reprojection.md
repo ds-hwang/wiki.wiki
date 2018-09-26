@@ -741,7 +741,7 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 ### Quaternion wrap up ###
 * Let say we have quaternion `q(n, θ)` which represents the orientation of the sensor by unit vector `n` and angle `θ` in Rodrigues Rotation Formula. `n` is represented in world coordinates.
 * so `w = q·v·q*`. When `v` is x-axis `(1,0,0)`, we can know `w` in world coordinates.
-* however we use `v = q*·w·q` equation more, because the unit vector `n` is represented in `w` coordinates and it makes it possible to derive this eq in chain. (i.e. `w` to `v1` to `v2`)
+* however, we use `v = q*·w·q` equation more, because the unit vector `n` is represented in `w` coordinates and it makes it possible to derive this eq in the chain. (i.e. `w` to `v1` to `v2`)
 * In general,
 
   ![quaternion map](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/quaternion_map.png)
@@ -750,7 +750,12 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 ![complementary_q](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/complementary_q.png)
 * now only one thing we have to have is `q_a`. how can we have it?
 
+### all together with `q_a` solution ###
+![complementary_q_imu](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/complementary_q_imu.jpg)
 
+* The quaternion `exp(dφ/2)` makes sense in the sense that the quaterion of `ω` is `exp(ω dt/2)`.
+* In physics, it can be explained as follows. We transform gravity vector from world to sensor. Although yaw angle of gravity vector is degenerated in world coordinated, `q` knows how to transform it to sensor coordinates, which is `g_s`.
+* our `q` transforms `g_e` to `g_s` (i.e. expected), but we wish `q` can transform `g_e` to `a_s` (i.e. real), which is measured by accelerometer. So `q` should be rotated more by `dφ`
 
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
 * Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
