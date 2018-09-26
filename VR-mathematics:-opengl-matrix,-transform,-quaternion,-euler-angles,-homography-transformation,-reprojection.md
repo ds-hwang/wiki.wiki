@@ -751,6 +751,9 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 * now only one thing we have to have is `q_a`. how can we have it?
 
 ### all together with `q_a` solution ###
+* Let `^eg` is the gravity vector in world coordinates. we want to have `^sg`, which is the gravity vector in sensor coordinates. It can be get via `^sg = q*·^eg·q`.
+* `^sg` should be similar to `^sa` which is measured value by the accelerometer. We want to compensate the diff to orientation quaternion `q`.
+
 ![complementary_q_imu](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/complementary_q_imu.jpg)
 
 * The quaternion `exp(dφ/2)` makes sense in the sense that the quaterion of `ω` is `exp(ω dt/2)`.
