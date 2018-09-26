@@ -110,6 +110,19 @@ See below section how to launch the image on qemu
 chroot $ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
 ```
 
+## Install image to device
+* boot via usb
+```
+$ chromeos-install
+```
+
+## Make the usb from the device
+* we can make the bootable chromeos usb from the device.
+* Possible scenario; install CPFE image, switch kernel and make usb stick to share with coworkers.
+```
+chromeos-install --skip_src_removable --skip_dst_removable --dst /dev/sdb
+```
+
 ## After repo sync
 * You don't need to run setup_board every time.
 ```
