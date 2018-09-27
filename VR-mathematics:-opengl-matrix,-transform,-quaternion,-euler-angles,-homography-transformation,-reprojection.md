@@ -834,3 +834,8 @@ void AHRS::updateComplemetary(
 ![my_kalman1.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/my_kalman1.jpg)
 
 ![my_kalman2_H.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/my_kalman2_H.jpg)
+
+* Now we know `F_k_8x8` and `H_k_6x8` so easily calculates `S_k_6x6` and `K_k_8x6`.
+
+### Code
+* TBD. 8x8 matrix discourages me to implement it lol
