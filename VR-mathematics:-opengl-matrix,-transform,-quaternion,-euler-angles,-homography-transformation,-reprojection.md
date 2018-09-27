@@ -811,10 +811,25 @@ void AHRS::updateComplemetary(
 ```
 * The experience is quite similar to Mahony and Magwick.
 * I still have gyro drift.
-* I prefer this way more than Mahony and Magwick, because it more makes sense in physics and easier to adjust coefficients, which is only |alpha_|.
+* I prefer this way more than Mahony and Madgwick, because it more makes sense in physics and easier to adjust coefficients, which is only |alpha_|.
 
-## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
-* Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
-* Mahony chooses Complementary Filters because he thinks Kalman filter needs more complicated mathematics. However, I think he already provides mathematics enough to derive Extended Kalman filter on `(q, dq)`
-* I cannot find this approach on the internet. I may try this approach first time.
-* TBD
+### Limitation of complementary filter
+* `dq` is not unique. However, as it's an iterative process, `q_R` is eventually quite close to the ground truth.
+* It cannot find the ground truth of the angular momenta. It just trusts `ω` from gyro. If it has quite white noise, the final orientation will have quite white noise.
+* It cannot fix gyro drift in the same sense.
+
+## Extended Kalman filter on quaternion and quaternion derivative `(q, dq/dt)`
+### Background
+* The above complementary filter as well as Madgwick and Mahony don't do anything to white noise of `ω` from gyro.
+* The rational next stop is using extended kalman filter on `(q, dq/dt)`. I cannot find this approach on the internet. It may be because of mathematically challenging. I may try this approach first time.
+* Fortunately, Madgwick and Mahony provide enough mathematics already. Let's move on.
+
+### Kalman filter wrap up
+* I copy those from wikipedia.
+
+![kalman_filter.png](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/kalman_filter.png)
+
+### Extended Kalman filter on `(q, dq/dt)`
+
+![my_kalman1.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/my_kalman1.jpg)
+![my_kalman2_H.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/my_kalman2_H.jpg)
