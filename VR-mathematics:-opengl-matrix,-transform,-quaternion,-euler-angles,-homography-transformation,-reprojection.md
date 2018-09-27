@@ -821,7 +821,7 @@ void AHRS::updateComplemetary(
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq/dt)`
 ### Background
 * The above complementary filter as well as Madgwick and Mahony don't do anything to white noise of `ω` from gyro.
-* The rational next stop is using extended kalman filter on `(q, dq/dt)`. I cannot find this approach on the internet. It may be because of mathematically challenging. I may try this approach first time.
+* The rational next step is using extended kalman filter on `(q, dq/dt)`. I cannot find this approach on the internet. It may be because of mathematically challenging. I may try this approach first time.
 * Fortunately, Madgwick and Mahony provide enough mathematics already. Let's move on.
 
 ### Kalman filter wrap up
