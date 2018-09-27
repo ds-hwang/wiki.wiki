@@ -832,4 +832,5 @@ void AHRS::updateComplemetary(
 ### Extended Kalman filter on `(q, dq/dt)`
 
 ![my_kalman1.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/my_kalman1.jpg)
+
 ![my_kalman2_H.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/my_kalman2_H.jpg)
