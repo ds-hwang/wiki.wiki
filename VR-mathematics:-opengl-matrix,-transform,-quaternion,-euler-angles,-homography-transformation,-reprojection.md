@@ -772,6 +772,46 @@ void AHRS::updateMahony(const gfx::Vector3dF& angular_velocity,
 
 ![comp_s_to_r.jpg](https://raw.github.com/ds-hwang/wiki/master/VR-mathematics/comp_s_to_r.jpg)
 
+### Code and observation
+* when |alpha_| is 0.002, it shows pretty good results.
+```
+void AHRS::updateComplemetary(
+    const gfx::Vector3dF& angular_velocity,
+    const gfx::Vector3dF& acceleration,
+    float dt) {
+  gfx::Vector3dF unit_a;
+  if (!acceleration.GetNormalized(&unit_a))
+    return;
+
+  gfx::Vector3dF d_theta = angular_velocity;
+  d_theta.Scale(dt);
+  gfx::Quaternion q_theta = RotationQuaternion(d_theta);
+
+  // gravity_vector in sensor, q_*·g_w·q_
+  // The gravity vector |g_w| is (0, -1, 0)
+  gfx::Vector3dF gravity_vector(
+      -2 * (q_.w() * q_.z() + q_.x() * q_.y()),
+      -2 * (1.f / 2 - q_.x() * q_.x() - q_.z() * q_.z()),
+      -2 * (q_.y() * q_.z() - q_.w() * q_.x()));
+
+  gfx::Vector3dF phi_vector(unit_a);
+  phi_vector.Cross(gravity_vector);
+  float d_phi = phi_vector.Length();
+  constexpr double kEpsilon = 1e-5;
+  if (d_phi > kEpsilon) {
+    float norm = asin(d_phi) / d_phi;
+    phi_vector.Scale(norm);
+  }
+  phi_vector.Scale(alpha_);
+  gfx::Quaternion q_phi = RotationQuaternion(phi_vector);
+
+  q_ = (q_ * q_theta) * q_phi;
+  q_ = q_.Normalized();
+}
+```
+* The experience is quite similar to Mahony and Magwick.
+* I still have gyro drift.
+* I prefer this way more than Mahony and Magwick, because it more makes sense in physics and easier to adjust coefficients, which is only |alpha_|.
 
 ## Extended Kalman filter on quaternion and quaternion derivative `(q, dq)` 
 * Madgwick is defacto standard of IMU sensor fusion. However, IMO, there are lots of jumps physically nonsense. 
