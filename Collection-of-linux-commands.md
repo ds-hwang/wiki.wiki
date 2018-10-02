@@ -1,6 +1,7 @@
 # Bagic
 * [hardware info](http://www.binarytides.com/linux-commands-hardware-info/)
-
+![](https://chrome.google.com/webstore/detail/gmknccjepdifpfalllpcffbmcpchhjln)
+[asd](https://www.youtube.com/watch?v=YQmTAasQqys)
 ## Memory measure
 * `smem`
 
