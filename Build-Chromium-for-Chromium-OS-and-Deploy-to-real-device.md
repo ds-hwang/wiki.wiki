@@ -343,7 +343,7 @@ chroot $ ninja -C c/Release chrome
  * Currently (7/Apr/15), it works only for amd64-generic. Unfortunately, eve doesn't work :(
  * However, deploy amd64-generic chrome to eve devices sometimes (with high probability) works lol
 ```
-> cros chrome-sdk --board=amd64-generic --nogoma --clang --gn-extra-args='is_component_build=true proprietary_codecs=true ffmpeg_branding="Chrome" use_v4l2_codec=false google_api_key="xxx" google_default_client_id="xxx.apps.googleusercontent.com" google_default_client_secret="xxx"' --gn-gen --chroot=/home/dshwang/chromiumos/chroot ./autoninja.sh
+> cros chrome-sdk --board=amd64-generic --nogoma --clang --gn-extra-args='proprietary_codecs=true ffmpeg_branding="Chrome" use_v4l2_codec=false google_api_key="xxx" google_default_client_id="xxx.apps.googleusercontent.com" google_default_client_secret="xxx"' --gn-gen --chroot=/home/dshwang/chromiumos/chroot ./autoninja.sh
 ```
  * `cros chrome-sdk` can execute only executable name without any options. It's why `./autoninja.sh` exists.
 ```
