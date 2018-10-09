@@ -57,3 +57,10 @@ iptables -A INPUT -p tcp --dport <port> -j ACCEPT
 
 ## image diff
 * use [beyond compare](http://www.scootersoftware.com/download.php)
+
+# ChromeOS
+## crostini
+```
+vmc start dev
+run_container.sh –container_name=stretch –user=<username> –shell
+```
