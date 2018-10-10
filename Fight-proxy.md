@@ -43,6 +43,7 @@ Acquire::https::proxy "https://proxy/";
 Acquire::ftp::proxy "ftp://proxy/";
 Acquire::socks::proxy "socks://proxy/";
 ```
+* [check this troubleshooting tips](https://askubuntu.com/a/1025366/440378)
 
 # chromium
 ## depot-tools
