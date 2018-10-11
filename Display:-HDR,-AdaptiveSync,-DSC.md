@@ -13,7 +13,7 @@
 * [Android HDR Video Playback](https://source.android.com/devices/tech/display/hdr.html)
 * [Youtube Upload High Dynamic Range (HDR) videos](https://support.google.com/youtube/answer/7126552?hl=en)
 * [Youtube HDR Creators Guide](https://docs.google.com/document/u/1/d/1OHGOE4Ihv6SKazfiub_DP1lJbR9PdMMPOQYxPJQAES4/pub#h.3v06o2et6qxw)
-
+* [mpv impl](https://chromium.xieyaokun.com/mpv/+/e4bc563fd2dcff1059624efb7b948b2886a382ab/video/out/opengl/video.c#3193)
 
 ## tone mapping
 * [tonemap example](https://www.mathworks.com/help/images/ref/tonemap.html)
