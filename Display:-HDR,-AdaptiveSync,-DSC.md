@@ -5,4 +5,16 @@
 * [High-dynamic-range video](https://en.wikipedia.org/wiki/High-dynamic-range_video)
 * [Rec. 2020](https://en.wikipedia.org/wiki/Rec._2020)
 * [VK_EXT_hdr_metadata](http://kiwitree.net/~chadv/vulkan/1.0-VK_EXT_image_drm_format_modifier/html/vkspec.html#VK_EXT_hdr_metadata)
+* [HDR Demystified EMERGING UHDTV SYSTEMS](http://files.spectracal.com/Documents/White%20Papers/HDR_Demystified.pdf)
 
+## HDR Video
+* [HIGH DYNAMIC RANGE (HDR) VIDEO](https://www.nyu.edu/tisch/preservation/program/student_work/2017fall/17f_1807_Dowlatshahi_a2_presentation_reduced.pdf) including vulkan metadata example (BT.2020 case)
+* [VP9 HDR Encoding](https://developers.google.com/media/vp9/hdr-encoding/)
+* [Android HDR Video Playback](https://source.android.com/devices/tech/display/hdr.html)
+* [Youtube Upload High Dynamic Range (HDR) videos](https://support.google.com/youtube/answer/7126552?hl=en)
+* [Youtube HDR Creators Guide](https://docs.google.com/document/u/1/d/1OHGOE4Ihv6SKazfiub_DP1lJbR9PdMMPOQYxPJQAES4/pub#h.3v06o2et6qxw)
+
+
+## tone mapping
+* [tonemap example](https://www.mathworks.com/help/images/ref/tonemap.html)
+* [tonemap code](https://imdoingitwrong.wordpress.com/tag/tone-mapping/)
