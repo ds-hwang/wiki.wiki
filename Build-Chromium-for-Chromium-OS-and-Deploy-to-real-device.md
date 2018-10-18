@@ -135,6 +135,22 @@ chroot $ setup_board --board=${BOARD}
 * Trouble shooting: after `gclient sync` your chromium, I recommend to bake an image again. Otherwise, you might waste your several hours like me :(
 
 ## Trouble shooting.
+### sshfs fails
+* Issue
+```
+chronos@localhost /opt/google/chrome $ sshfs dshwang@10.7.200.64:/home/dshwang/chromium/src/out_amd64-generic/Release /opt/google/chrome/out/
+fuse: failed to exec fusermount: No such file or directory
+```
+
+* Solve copy `fusermount` to `/usr/bin/fusermount` and
+```
+chmod +rx /usr/bin/fusermount
+chmod u+s /usr/bin/fusermount
+```
+
+* you may need to add `chronos` in some groups in `/etc/group`
+
+
 ### outdated toolchain
 * e.g.
 ```
