@@ -22,3 +22,10 @@
 ## tone mapping
 * [tonemap example](https://www.mathworks.com/help/images/ref/tonemap.html)
 * [tonemap code](https://imdoingitwrong.wordpress.com/tag/tone-mapping/)
+
+## Color management
+* [Understanding Color (Google I/O '17)](https://www.youtube.com/watch?v=r8NeG0wmFXM)
+* [360|AnDev – Chet Haase & Romain Guy: U and I](https://www.youtube.com/watch?v=gONmCOsiiFA)
+* [Android: Enhance graphics with wide color content](https://developer.android.com/training/wide-color-gamut/)
+* [Android: Color Management](https://source.android.com/devices/tech/display/color-mgmt)
+* [ChromeOS impl](https://cs.chromium.org/chromium/src/ui/ozone/platform/drm/gpu/hardware_display_plane_manager_atomic.cc?type=cs&q=HardwareDisplayPlaneManagerAtomic::CommitColorMatrix&g=0&l=274)
