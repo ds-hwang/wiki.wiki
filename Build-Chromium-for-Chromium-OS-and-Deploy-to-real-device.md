@@ -775,6 +775,11 @@ TERM=xterm watch -n 1 ./power.sh 1.txt
 TERM=xterm watch -n1 -d 'power_supply_info 2>&1 | grep "energy rate" | tee -a 1.txt'
 ```
 
+* there is new tool which shows SoC, LCD, dram respectively [dump_intel_rapl_consumption](https://chromium.googlesource.com/chromiumos/platform2/+/91a110cc8ae6c5d280e4fb39169e1178e7d359d8)
+```
+alias dump_power='while true ; do  a=`power_supply_info | grep rate`; echo -n "$a " ; dump_intel_rapl_consumption | tail -1 ; done'
+```
+
 ## GPU debug
 * `intel_gpu_top`
 * mesa debug message: `export INTEL_DEBUG=perf`
