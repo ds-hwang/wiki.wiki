@@ -800,7 +800,8 @@ Send me at dongseong.hwang(at)intel.com if you know a better way.
 * [Directory Structure](https://www.chromium.org/chromium-os/developer-guide/directory-structure)
 * [Debugging tips](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/debugging-tips)
 * [Running a Chromium OS image under KVM](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/running-chromeos-image-under-virtual-machines)
-* [ChromeOS contribution](https://www.chromium.org/chromium-os/developer-guide/gerrit-guide)
+* [ChromeOS contribution](https://chromium.googlesource.com/chromiumos/docs/+/master/contributing.md#upload-changes)
+  * `repo upload --cbr . --no-verify`
 * Internal
   * [How to Update a Single Package](https://wiki.ith.intel.com/display/ChromeOS/How+to+Update+a+Single+Package)
   * [Walkthrough- Debugging Chrome's processes with remote gdb](https://wiki.ith.intel.com/display/ChromeOS/Walkthrough-+Debugging+Chrome%27s+processes+with+remote+gdb)
