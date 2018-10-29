@@ -68,3 +68,15 @@ run_container.sh –container_name=stretch –user=<username> –shell
 # Android
 ## usb permission
 * [android adb devices on linux](https://android.stackexchange.com/questions/122644/getting-and-no-permissions-when-using-adb-devices-on-linux/195443#195443)
+```
+adb connect 10.7.201.18:5555
+adb devices
+adb -s 10.7.201.18:5555 root
+adb devices
+adb connect 10.7.201.18:5555
+adb -s 10.7.201.18:5555 remount
+adb -s 10.7.201.18:5555 shell
+adb -s 10.7.201.18:5555 push out/x64/dm /data/local/tmp
+adb -s 10.7.201.18:5555 push resources /data/local/tmp
+adb -s 10.7.201.18:5555 shell "cd /data/local/tmp; ./dm --src gm --config gles"
+```
