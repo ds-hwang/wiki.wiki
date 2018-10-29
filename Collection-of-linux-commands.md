@@ -64,3 +64,7 @@ iptables -A INPUT -p tcp --dport <port> -j ACCEPT
 vmc start dev
 run_container.sh –container_name=stretch –user=<username> –shell
 ```
+
+# Android
+## usb permission
+* [android adb devices on linux](https://android.stackexchange.com/questions/122644/getting-and-no-permissions-when-using-adb-devices-on-linux/195443#195443)
