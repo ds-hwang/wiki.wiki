@@ -22,6 +22,7 @@
 ## tone mapping
 * [tonemap example](https://www.mathworks.com/help/images/ref/tonemap.html)
 * [tonemap code](https://imdoingitwrong.wordpress.com/tag/tone-mapping/)
+* [OpenGL Bible](https://docs.google.com/document/d/1sm4i8KfpizQxz2I3t1LoovwV7lZEEcdQFq7cZu--P08/edit#)
 
 ## Color management
 * [Understanding Color (Google I/O '17)](https://www.youtube.com/watch?v=r8NeG0wmFXM)
