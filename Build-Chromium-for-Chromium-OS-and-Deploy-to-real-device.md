@@ -107,7 +107,7 @@ See below section how to launch the image on qemu
 
 ## Make a bootable usb drive
 ```
-chroot $ cros flash usb:// $(./get_latest_image.sh --board=${BOARD})/chromiumos_test_image.bin
+chroot $ cros flash usb:// ~/trunk/src/build/images/${BOARD}/latest/chromiumos_test_image.bin
 ```
 
 ## Install image to device
