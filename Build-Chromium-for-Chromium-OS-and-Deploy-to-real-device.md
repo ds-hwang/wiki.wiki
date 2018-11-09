@@ -323,6 +323,20 @@ index c81dce7..0d850ea 100755
    fi
 ```
 
+### kernel build failure
+* problem
+```
+make: Target '_all' not remade because of errors.
+ * ERROR: sys-kernel/chromeos-kernel-4_14-4.14.78-r572::chromiumos failed (compile phase):
+ *   emake failed
+
+ * Could not find a Makefile in the kernel source directory.
+ * Please ensure that  points to a complete set of Linux sources
+ * Unable to calculate Linux Kernel version for build, attempting to use running version
+```
+
+* solution: removing `/build/$BOARD/var/cache/portage/sys-kernel` and rebuild
+
 ### Enabling debugging features
 When we create a image, we pass the --noenable_rootfs_verification flag in order to disable the rootfs verification, but it enables automatically once we change chrome file or reboot CrOS.
 
