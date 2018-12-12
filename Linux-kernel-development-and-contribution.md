@@ -17,6 +17,16 @@ git format-patch -v2 HEAD^ (depending on version)
 git format-patch -v3 HEAD^
 ```
 
+* check style error
+```
+./scripts/checkpatch.pl 0001-oooo
+```
+
+* check where you need to submit
+```
+./scripts/get_maintainer.pl 0001-drm-
+```
+
 * In `~/.gitconfig`, edit and add the below, replace with your own credentials:
 ```
 [user]
