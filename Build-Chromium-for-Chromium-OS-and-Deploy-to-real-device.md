@@ -1,7 +1,6 @@
-* My opinion: It's so burdensome.
+* Very burdensome.
  * Major reasons:
  * It's very hard to launch your custom chrome in command line.
- * Gentoo build tool which ChromeOS uses is so slow to build packages.
 * Target listener: chromium developers who want to test their changes on real devices.
 * Why this wiki is needed?: [Build Chromium for Chromium OS](http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/building-chromium-browser) covers only generic x86/amd64/arm, not real device. and there is no document about it.
  * Although Ryan Cui improve [ChromeSDK and --sdk-path option](http://code.metager.de/source/history/google/chromiumos/chromite/lib/gs.py), there is not official document.
