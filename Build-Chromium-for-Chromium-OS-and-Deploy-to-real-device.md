@@ -14,7 +14,7 @@
 
 ## Get the source code
 ```
-host $ cd ${HOME}/chromiumos
+host $ mkdir ${HOME}/chromiumos && cd ${HOME}/chromiumos
 host $ repo init -u https://chromium.googlesource.com/chromiumos/manifest.git --repo-url https://chromium.googlesource.com/external/repo.git [-g minilayout]
 host $ repo sync
 ```
@@ -46,14 +46,14 @@ Install Build tools for ubuntu:
  * See `~/chromiumos/src/third_party/chromiumos-overlay/chromeos-base/chromeos-chrome/chromeos-chrome-9999.ebuild`
  * Enter chroot with --chrome_root option to inform the location of your chromium checkout, and chroot mount the directory as `~/chrome_root`
 ```
-host $ cd $HOME/chromiumos
-host $ cros_sdk --enter --chrome_root=$HOME/chromium
+host $ cd ${HOME}/chromiumos
+host $ cros_sdk --enter --chrome_root=${HOME}/chromium
 chroot $ export BOARD=amd64-generic  # or peppy or peppy_freon or strago
 ```
 * For more overlays, refer to `./src/overlays`
  * Personally, I'm interested in `amd64-generic`, `peppy`, `peppy_freon`, `strago`
 * You can change build configuration by `USE`
- * e.g. `host $ USE=chrome_media cros_sdk --enter --chrome_root=$HOME/chromium`
+ * e.g. `host $ USE=chrome_media cros_sdk --enter --chrome_root=${HOME}/chromium`
 
 ### Setup board
 * setup board per each target board.
