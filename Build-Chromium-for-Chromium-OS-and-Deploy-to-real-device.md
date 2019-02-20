@@ -109,10 +109,15 @@ See below section how to launch the image on qemu
 chroot $ cros flash usb:// ~/trunk/src/build/images/${BOARD}/latest/chromiumos_test_image.bin
 ```
 
-## Install image to device
-* boot via usb
+## Install image to device 
+* Boot via usb
+* Press `CTRL` + `ALT` + `F2` to enter shell
+* Login as user `chronos` if you didn't set a password when building the default is `test0000`
+* Change [Your Drive Path] to your HDD/SSD. This is probably `/dev/sda`
+
+**NOTE: Running the following command will format your entire disk, make sure to backup any data that you would like to keep.**
 ```
-$ chromeos-install
+$ /usr/sbin/chromeos-install --dst [Your Drive Path] 
 ```
 
 ## Make the usb from the device
